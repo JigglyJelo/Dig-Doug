@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://bgdms7t6aa44w"]
 
-[ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://tile.png" id="1_s35ub"]
-[ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://world.gd" id="2_8aqai"]
+[ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Sprites/tile.png" id="1_s35ub"]
+[ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://Scripts/world.gd" id="2_8aqai"]
 [ext_resource type="PackedScene" uid="uid://s3yajjgqia6w" path="res://Scenes/player.tscn" id="2_h2bm4"]
 [ext_resource type="Script" uid="uid://cd2o5e252nl32" path="res://Scripts/ghost.gd" id="3_h2bm4"]
 
