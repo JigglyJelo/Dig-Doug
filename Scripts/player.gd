@@ -4,7 +4,7 @@ class_name Player
 const SPEED: float = 200.0
 const JUMP_VELOCITY: float = -400.0
 const GRAVITY: float = 1000.0
-const BREAK_RANGE: float = 48.0
+const BREAK_RANGE: float = 96.0
 const MAX_POSITIONS: int = 1000
 
 # Jump control
@@ -20,7 +20,7 @@ var positions: Array[Vector2i] = []
 var last_tile_pos: Vector2i = Vector2i(-9999, -9999)
 
 func _ready() -> void:
-	tile_layer = get_parent().get_node("TileMapLayer")
+	tile_layer = get_parent().get_node("TileMapDual")
 
 func _physics_process(delta: float) -> void:
 	# === Gravity ===

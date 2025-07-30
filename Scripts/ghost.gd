@@ -10,7 +10,7 @@ var start_delay_timer: float = 0.0
 
 func _ready() -> void:
 	player = get_parent().get_node("Player")
-	tile_layer = get_parent().get_node("TileMapLayer")
+	tile_layer = get_parent().get_node("TileMapDual")
 
 func _physics_process(delta: float) -> void:
 	if start_delay_timer < start_delay:
