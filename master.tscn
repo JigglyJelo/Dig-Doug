@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://bgdms7t6aa44w"]
+
+[ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://tile.png" id="1_s35ub"]
+[ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://world.gd" id="2_8aqai"]
+[ext_resource type="PackedScene" uid="uid://s3yajjgqia6w" path="res://Scenes/player.tscn" id="2_h2bm4"]
+[ext_resource type="Script" uid="uid://cd2o5e252nl32" path="res://Scripts/ghost.gd" id="3_h2bm4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8aqai"]
+texture = ExtResource("1_s35ub")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_viqro"]
+physics_layer_0/collision_layer = 1
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+sources/1 = SubResource("TileSetAtlasSource_8aqai")
+
+[node name="Master" type="Node"]
+
+[node name="GameScene" type="Node" parent="."]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="GameScene"]
+tile_set = SubResource("TileSet_viqro")
+script = ExtResource("2_8aqai")
+
+[node name="Player" parent="GameScene" instance=ExtResource("2_h2bm4")]
+position = Vector2(307, -44)
+
+[node name="Ghost" type="Sprite2D" parent="GameScene"]
+self_modulate = Color(0, 0, 0, 0.741176)
+texture = ExtResource("1_s35ub")
+script = ExtResource("3_h2bm4")
