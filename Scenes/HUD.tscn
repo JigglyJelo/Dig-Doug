@@ -33,3 +33,23 @@ text = "Keys: 1"
 label_settings = ExtResource("1_sd512")
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="PickaxeStrengthText" type="Label" parent="."]
+offset_left = 341.0
+offset_top = 2.0
+offset_right = 638.0
+offset_bottom = 25.0
+text = "Strength: 1"
+label_settings = ExtResource("1_sd512")
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="PickaxeShardText" type="Label" parent="."]
+offset_left = 345.0
+offset_top = 310.0
+offset_right = 642.0
+offset_bottom = 333.0
+text = "Shards: 0"
+label_settings = ExtResource("1_sd512")
+horizontal_alignment = 2
+vertical_alignment = 2

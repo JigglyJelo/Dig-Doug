@@ -22,6 +22,8 @@ var stamina : int = 100: set = update_stamina_bar
 
 var gold: int = 0: set = add_gold
 var keys: int = 1
+var pickaxe_shards   : int = 0: set = update_shard_hud
+var pickaxe_strength : int = 1: set = update_strength_hud
 
 var obtained_chest : bool = false
 
@@ -64,6 +66,7 @@ func _physics_process(delta: float) -> void:
 		jump_buffer_timer -= delta
 
 func clicked() -> void:
+	#print(tile_layer.tile_set.get_source_count())
 	if stamina <= 0:
 		return
 
@@ -76,6 +79,8 @@ func clicked() -> void:
 	if tile_layer.get_cell_tile_data(cell) == null:
 		return
 	if is_surrounded(cell):
+		return
+	if tile_layer.get_cell_source_id(cell) > pickaxe_strength:
 		return
 	tile_layer.erase_cell(cell)
 	if Global.world.ores.get_cell_tile_data(ore) != null:
@@ -116,6 +121,14 @@ func reset_stamina_at_surface(new_stamina : int = 100):
 	stamina = new_stamina
 	obtained_chest = false
 	print("reached the surface")
+
+func update_shard_hud(new_pickaxe_shards : int) -> void:
+	pickaxe_shards = new_pickaxe_shards
+	Global.hud.pickaxe_shard_text.text = "Shards: " + str(pickaxe_shards)
+
+func update_strength_hud(new_strength_level : int) -> void:
+	pickaxe_strength = new_strength_level
+	Global.hud.pickaxe_strength_text.text = "Strength: " + str(pickaxe_strength)
 
 func player_death():
 	#do death logic
