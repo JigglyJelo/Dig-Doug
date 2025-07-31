@@ -14,6 +14,10 @@ config/name="Loop"
 run/main_scene="res://master.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
+[autoload]
+
+Global="*res://Scripts/global.gd"
+
 [display]
 
 window/size/viewport_width=640
