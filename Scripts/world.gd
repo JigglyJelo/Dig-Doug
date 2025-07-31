@@ -43,7 +43,7 @@ func generate_chests() -> void:
 	var active_list: Array[Vector2i] = []
 	
 	# Define the bounding box for generation
-	var spawn_area := Rect2i(COLUMN_X, Y_START, X_END - COLUMN_X, Y_END - Y_START)
+	var spawn_area := Rect2i(COLUMN_X, Y_START, X_END, Y_END - Y_START)
 	var min_dist_sq := min_chest_distance * min_chest_distance
 
 	# --- Step 1: Create the first point ---
