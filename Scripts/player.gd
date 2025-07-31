@@ -80,7 +80,7 @@ func clicked() -> void:
 	tile_layer.erase_cell(cell)
 	if Global.world.ores.get_cell_tile_data(ore) != null:
 		Global.world.ores.erase_cell(ore)
-		print("You have obtained a gold!")
+		gold += 1
 	stamina -= stamina_loss_per_block
 
 func is_surrounded(cell: Vector2i) -> bool:
@@ -101,7 +101,7 @@ func update_stamina_bar(new_stamina_value : int):
 		player_death()
 		
 func add_gold(gold_increase: int):
-	gold += gold_increase
+	gold = gold_increase
 	Global.hud.gold_text.text = str(gold)+"G"
 	
 func add_key() -> void:
