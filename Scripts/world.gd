@@ -4,6 +4,8 @@ extends Node
 # Replace with actual values from your TileSet
 const DIRT_TILE_SOURCE_ID := 1
 const STONE_TILE_SOURCE_ID := 2
+const LAPIS_TILE_SOURCE_ID := 3
+const CORE_TILE_SOURCE_ID := 4
 const ATLAS_COORDS := Vector2i(2, 1)
 const ALT_TILE := 0  # usually 0 unless you use alternative tiles
 const CHEST = preload("res://Scenes/chest.tscn")
@@ -24,6 +26,8 @@ func _ready() -> void:
 	for i in range(X_END):
 		generate_dirt_column(COLUMN_X + i, Y_START, Y_END)
 		generate_stone_column(COLUMN_X + i, Y_START, Y_END)
+		generate_lapis_column(COLUMN_X + i, Y_START, Y_END)
+		generate_core_column(COLUMN_X + i, Y_START, Y_END)
 	generate_chests()
 
 func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
@@ -35,6 +39,17 @@ func generate_stone_column(x : int, y_start: int, y_end:int) -> void:
 	for y in range(y_start, y_end + 1):
 		var coords := Vector2i(x, y + 64)
 		tile_map.set_cell(coords, STONE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
+func generate_lapis_column(x: int, y_start: int, y_end: int) -> void:
+	for y in range(y_start, y_end + 1):
+		var coords := Vector2i(x, y + 128)
+		tile_map.set_cell(coords, LAPIS_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
+func generate_core_column(x: int, y_start: int, y_end: int) -> void:
+	for y in range(y_start, y_end + 1):
+		var coords := Vector2i(x, y + 192)
+		tile_map.set_cell(coords, CORE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
 		
 
 func generate_chests() -> void:
