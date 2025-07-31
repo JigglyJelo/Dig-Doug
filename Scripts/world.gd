@@ -2,7 +2,8 @@ class_name World
 extends Node
 
 # Replace with actual values from your TileSet
-const TILE_SOURCE_ID := 1
+const DIRT_TILE_SOURCE_ID := 1
+const STONE_TILE_SOURCE_ID := 2
 const ATLAS_COORDS := Vector2i(2, 1)
 const ALT_TILE := 0  # usually 0 unless you use alternative tiles
 const CHEST = preload("res://Scenes/chest.tscn")
@@ -21,13 +22,19 @@ var chest_positions : Array[Vector2i]
 func _ready() -> void:
 	tile_map = get_node("TileMapDual")
 	for i in range(X_END):
-		generate_column(COLUMN_X + i, Y_START, Y_END)
+		generate_dirt_column(COLUMN_X + i, Y_START, Y_END)
+		generate_stone_column(COLUMN_X + i, Y_START, Y_END)
 	generate_chests()
 
-func generate_column(x: int, y_start: int, y_end: int) -> void:
+func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
 	for y in range(y_start, y_end + 1):
 		var coords := Vector2i(x, y)
-		tile_map.set_cell(coords, TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+		tile_map.set_cell(coords, DIRT_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
+func generate_stone_column(x : int, y_start: int, y_end:int) -> void:
+	for y in range(y_start, y_end + 1):
+		var coords := Vector2i(x, y + 64)
+		tile_map.set_cell(coords, STONE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
 		
 
 func generate_chests() -> void:
