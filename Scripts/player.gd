@@ -4,7 +4,7 @@ class_name Player
 const SPEED: float = 200.0
 const JUMP_VELOCITY: float = -400.0
 const GRAVITY: float = 1000.0
-const BREAK_RANGE: float = 48.0
+const BREAK_RANGE: float = 96.0
 const MAX_POSITIONS: int = 1000
 
 # Jump control
@@ -19,8 +19,12 @@ var tile_layer: TileMapLayer
 var positions: Array[Vector2i] = []
 var last_tile_pos: Vector2i = Vector2i(-9999, -9999)
 
+var stamina_progress_bar : ProgressBar
+var stamina : int = 100: set = update_stamina_bar
+
 func _ready() -> void:
-	tile_layer = get_parent().get_node("TileMapLayer")
+	tile_layer = Global.world.tile_map
+	stamina_progress_bar = get_node("ProgressBar")
 
 func _physics_process(delta: float) -> void:
 	# === Gravity ===
@@ -87,3 +91,13 @@ func track_tile_position() -> void:
 		last_tile_pos = current_tile
 		if positions.size() > MAX_POSITIONS:
 			positions.pop_front()
+
+func update_stamina_bar(new_stamina_value : int):
+	stamina = new_stamina_value
+	stamina_progress_bar.value = stamina
+	if stamina <= 0:
+		player_death()
+
+func player_death():
+	#do death logic
+	stamina = 100

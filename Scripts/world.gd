@@ -1,19 +1,115 @@
-extends TileMapLayer
+class_name World
+extends Node
 
 # Replace with actual values from your TileSet
 const TILE_SOURCE_ID := 1
-const ATLAS_COORDS := Vector2i(0, 0)
+const ATLAS_COORDS := Vector2i(2, 1)
 const ALT_TILE := 0  # usually 0 unless you use alternative tiles
+const CHEST = preload("res://Scenes/chest.tscn")
 
 const Y_START := 0
 const Y_END := 16 * 4
 const COLUMN_X := -10
+const X_END = 100
+const K_SAMPLES_BEFORE_REJECTION := 30
+
+var tile_map : TileMapDual
+var chest_positions : Array[Vector2i]
+@export var chest_counter : int = 5
+@export var min_chest_distance : int = 50
 
 func _ready() -> void:
-	for i in range(100):
+	tile_map = get_node("TileMapDual")
+	for i in range(X_END):
 		generate_column(COLUMN_X + i, Y_START, Y_END)
+	generate_chests()
 
 func generate_column(x: int, y_start: int, y_end: int) -> void:
 	for y in range(y_start, y_end + 1):
 		var coords := Vector2i(x, y)
-		set_cell(coords, TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+		tile_map.set_cell(coords, TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+		
+
+func generate_chests() -> void:
+	chest_positions.clear()
+	if chest_counter == 0:
+		return
+	
+	# --- Step 0: Initialization ---
+	# The grid is the key to this algorithm's performance.
+	# Its cell size ensures we only have to check immediate neighbors.
+	var cell_size := min_chest_distance / sqrt(2.0)
+	var grid: Dictionary = {} # Key: grid coord (Vector2i), Value: chest pos (Vector2i)
+	var active_list: Array[Vector2i] = []
+	
+	# Define the bounding box for generation
+	var spawn_area := Rect2i(COLUMN_X, Y_START, X_END - COLUMN_X, Y_END - Y_START)
+	var min_dist_sq := min_chest_distance * min_chest_distance
+
+	# --- Step 1: Create the first point ---
+	# It must be within the spawn area
+	var first_point := Vector2i(
+		randi_range(spawn_area.position.x, spawn_area.end.x),
+		randi_range(spawn_area.position.y, spawn_area.end.y)
+	)
+	
+	active_list.append(first_point)
+	chest_positions.append(first_point)
+	grid[_world_to_grid(first_point, cell_size)] = first_point
+
+	# --- Step 2: Main processing loop ---
+	# Keep going until we run out of places to spawn from OR we've placed enough chests.
+	while not active_list.is_empty() and chest_positions.size() < chest_counter:
+		var active_index := randi() % active_list.size()
+		var current_point := active_list[active_index]
+		var found_valid_sample_in_annulus := false
+
+		# Try 'k' times to find a valid sample in the annulus around the current point
+		for i in range(K_SAMPLES_BEFORE_REJECTION):
+			# Generate a random candidate point in a ring shape
+			var angle := randf() * 2.0 * PI
+			var radius := randf_range(min_chest_distance, 2.0 * min_chest_distance)
+			var offset := Vector2(cos(angle), sin(angle)) * radius
+			var candidate := current_point + Vector2i(offset)
+
+			# Validate the candidate
+			if spawn_area.has_point(candidate) and _is_valid_candidate(candidate, grid, cell_size, min_dist_sq):
+				# Success! Add the point to our lists and grid.
+				chest_positions.append(candidate)
+				active_list.append(candidate)
+				grid[_world_to_grid(candidate, cell_size)] = candidate
+				found_valid_sample_in_annulus = true
+				break # Exit the 'k' sample loop and process the next active point
+
+		# If we couldn't find a valid point after 'k' tries, this active point is likely saturated.
+		# Remove it to prevent checking it again.
+		if not found_valid_sample_in_annulus:
+			active_list.remove_at(active_index)
+			
+	# --- Step 3: Instancing ---
+	# (Same as before)
+	for pos in chest_positions:
+		var new_chest = CHEST.instantiate()
+		new_chest.global_position = tile_map.map_to_local(pos)
+		add_child(new_chest)
+
+## --- Helper Functions for the Algorithm ---
+
+# Checks for collisions using the fast grid search
+func _is_valid_candidate(candidate: Vector2i, grid: Dictionary, cell_size: float, min_dist_sq: float) -> bool:
+	var candidate_grid_pos := _world_to_grid(candidate, cell_size)
+	
+	# Check a 5x5 grid area around the candidate's cell for neighbors
+	for y_offset in range(-2, 3):
+		for x_offset in range(-2, 3):
+			var neighbor_grid_pos := candidate_grid_pos + Vector2i(x_offset, y_offset)
+			if grid.has(neighbor_grid_pos):
+				var neighbor_point: Vector2i = grid[neighbor_grid_pos]
+				if candidate.distance_squared_to(neighbor_point) < min_dist_sq:
+					return false # Too close to a neighbor! Invalid.
+	
+	return true # No close neighbors found. Valid.
+
+# Converts a world/tile coordinate to its corresponding grid cell coordinate
+func _world_to_grid(world_pos: Vector2i, cell_size: float) -> Vector2i:
+	return Vector2i(floor(world_pos.x / cell_size), floor(world_pos.y / cell_size))

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dug681yvno402"]
+
+[ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Sprites/tile.png" id="1_e3r4w"]
+[ext_resource type="Script" uid="uid://cd2o5e252nl32" path="res://Scripts/ghost.gd" id="2_108wt"]
+
+[node name="Ghost" type="Sprite2D"]
+self_modulate = Color(0, 0, 0, 0.741176)
+texture = ExtResource("1_e3r4w")
+script = ExtResource("2_108wt")
