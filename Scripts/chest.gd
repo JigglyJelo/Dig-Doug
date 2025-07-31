@@ -1,11 +1,16 @@
-extends Node2D
+extends Interactable
+const CHEST_VALUE: int = 100
 
-func attacked():
+func opened():
 	$ChestTop.texture = load("res://Sprites/Chest/ChestTopOpen.png")
 	$ChestTop.position.y = -16.0
 	$Area2D.queue_free()
-	Global.player.obtained_chest = true
+	Global.player.add_gold(CHEST_VALUE)
+	Global.player.key_used()
 
-func _on_area_2d_body_entered(body:Node2D) -> void:
-	if body.is_in_group("player") and Global.player.obtained_chest == false:
-		attacked()
+func interact() -> void:
+	if Global.player.keys > 0:
+		opened()
+	else:
+		#play sfx and display text saying no keys
+		pass

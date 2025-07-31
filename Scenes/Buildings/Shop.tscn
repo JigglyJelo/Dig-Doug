@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://76c860rgp3xo"]
+
+[ext_resource type="Script" uid="uid://wdu7u6kpglab" path="res://Scripts/Interactables/shop.gd" id="1_iidq5"]
+[ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Font/RasterForgeRegular-JpBgm.ttf" id="1_kjfcx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iidq5"]
+font = ExtResource("1_kjfcx")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lagin"]
+size = Vector2(43, 45)
+
+[node name="Shop" type="Node2D"]
+script = ExtResource("1_iidq5")
+
+[node name="building" type="Polygon2D" parent="."]
+color = Color(0.354153, 0.155655, 0, 1)
+polygon = PackedVector2Array(0, 0, 128, 0, 128, -128, 0, -128)
+
+[node name="logo" type="Label" parent="."]
+offset_left = 42.0
+offset_top = -106.0
+offset_right = 90.0
+offset_bottom = -83.0
+text = "SHOP"
+label_settings = SubResource("LabelSettings_iidq5")
+
+[node name="door" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(45, 0, 45, -45, 88, -45, 88, 0)
+
+[node name="DoorArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorArea"]
+position = Vector2(66.5, -22.5)
+shape = SubResource("RectangleShape2D_lagin")
+
+[node name="InteractableIcon" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(61, -52, 71, -52, 71, -63, 76, -63, 66, -75, 56, -63, 61, -63)
+
+[connection signal="body_entered" from="DoorArea" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="DoorArea" to="." method="_on_body_exited"]

@@ -1,0 +1,6 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://c2yc1mvs22dxg"]
+
+[ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Font/RasterForgeRegular-JpBgm.ttf" id="1_ignj7"]
+
+[resource]
+font = ExtResource("1_ignj7")

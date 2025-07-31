@@ -26,4 +26,9 @@ position = Vector2(-15, -1)
 texture = ExtResource("2_pmguq")
 centered = false
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[node name="InteractableIcon" type="Polygon2D" parent="."]
+position = Vector2(-66, 38)
+polygon = PackedVector2Array(61, -52, 71, -52, 71, -63, 76, -63, 66, -75, 56, -63, 61, -63)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]

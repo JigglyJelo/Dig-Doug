@@ -20,14 +20,15 @@ var positions: Array[Vector2i] = []
 var last_tile_pos: Vector2i = Vector2i(-9999, -9999)
 
 @export var stamina_loss_per_block : int = 5
-var stamina_progress_bar : ProgressBar
 var stamina : int = 100: set = update_stamina_bar
+
+var gold: int = 0: set = add_gold
+var keys: int = 1
 
 var obtained_chest : bool = false
 
 func _ready() -> void:
 	tile_layer = Global.world.tile_map
-	stamina_progress_bar = get_node("ProgressBar")
 
 func _physics_process(delta: float) -> void:
 	# === Gravity ===
@@ -101,9 +102,21 @@ func track_tile_position() -> void:
 
 func update_stamina_bar(new_stamina_value : int):
 	stamina = new_stamina_value
-	stamina_progress_bar.value = stamina
+	Global.hud.stamina_progress_bar.value = stamina
 	if stamina <= 0:
 		player_death()
+		
+func add_gold(gold_increase: int):
+	gold += gold_increase
+	Global.hud.gold_text.text = str(gold)+"G"
+	
+func add_key() -> void:
+	keys += 1
+	Global.hud.key_text.text = "Keys: " + str(keys)
+	
+func key_used() -> void:
+	keys -= 1
+	Global.hud.key_text.text = "Keys: " + str(keys)
 
 func reset_stamina_at_surface(new_stamina : int = 100):
 	stamina = new_stamina

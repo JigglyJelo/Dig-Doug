@@ -1,25 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://bgdms7t6aa44w"]
+[gd_scene load_steps=6 format=3 uid="uid://bgdms7t6aa44w"]
 
 [ext_resource type="Script" uid="uid://dco8l7xm1oqm8" path="res://Scripts/game_scene.gd" id="1_h2bm4"]
-[ext_resource type="Script" uid="uid://ctm03vswhujfk" path="res://Scripts/surface.gd" id="2_s35ub"]
 [ext_resource type="PackedScene" uid="uid://cfo47r2vfnt5e" path="res://Scenes/chest.tscn" id="3_h2bm4"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_te040"]
-size = Vector2(350, 20)
+[ext_resource type="PackedScene" uid="uid://76c860rgp3xo" path="res://Scenes/Buildings/Shop.tscn" id="4_8aqai"]
+[ext_resource type="PackedScene" uid="uid://dhk5e5sddasn7" path="res://Scenes/Buildings/Inn.tscn" id="5_viqro"]
+[ext_resource type="PackedScene" uid="uid://wujct6w7tdwc" path="res://Scenes/HUD.tscn" id="6_8usfs"]
 
 [node name="Master" type="Node"]
 
 [node name="GameScene" type="Node" parent="."]
 script = ExtResource("1_h2bm4")
 
-[node name="Area2D" type="Area2D" parent="GameScene"]
-script = ExtResource("2_s35ub")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GameScene/Area2D"]
-position = Vector2(175, -11)
-shape = SubResource("RectangleShape2D_te040")
-
 [node name="Chest" parent="GameScene" instance=ExtResource("3_h2bm4")]
 position = Vector2(387, -16)
 
-[connection signal="body_entered" from="GameScene/Area2D" to="GameScene/Area2D" method="_on_body_entered"]
+[node name="Inn" parent="GameScene" instance=ExtResource("5_viqro")]
+position = Vector2(2, 0)
+
+[node name="Shop" parent="GameScene" instance=ExtResource("4_8aqai")]
+position = Vector2(466, 1)
+
+[node name="HUD" parent="GameScene" instance=ExtResource("6_8usfs")]
