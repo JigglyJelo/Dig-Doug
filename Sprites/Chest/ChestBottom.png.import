@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v2eq8hos4gt2"
-path="res://.godot/imported/chest.png-da208b5b303545dedbe19248ec4a4b3e.ctex"
+uid="uid://bjvwqwbg2w10t"
+path="res://.godot/imported/ChestBottom.png-bc0e251a141b046beb6d2cce8cf506bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/chest.png"
-dest_files=["res://.godot/imported/chest.png-da208b5b303545dedbe19248ec4a4b3e.ctex"]
+source_file="res://Sprites/Chest/ChestBottom.png"
+dest_files=["res://.godot/imported/ChestBottom.png-bc0e251a141b046beb6d2cce8cf506bb.ctex"]
 
 [params]
 

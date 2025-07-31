@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://Scripts/world.gd" id="1_8j60k"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="2_fo5ed"]
-[ext_resource type="Texture2D" uid="uid://infj40bpci82" path="res://Sprites/DirtTileMap.png" id="3_5ukr8"]
+[ext_resource type="Texture2D" uid="uid://infj40bpci82" path="res://Sprites/Tilesets/DirtTileMap.png" id="3_5ukr8"]
 [ext_resource type="Script" uid="uid://cjk8nronimk5r" path="res://addons/TileMapDual/TileMapDual.gd" id="4_o06y3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ofr4s"]
