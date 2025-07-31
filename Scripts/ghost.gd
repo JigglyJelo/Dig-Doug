@@ -7,24 +7,17 @@ var start_delay: float = 1.0
 var step_delay: float = 0.1
 var step_timer: float = 0.0
 var start_delay_timer: float = 0.0
-
-var is_active : bool = false
-
-
+const DAMAGE: int = 10
 
 func _physics_process(delta: float) -> void:
-	if not is_active:
-		return
-
 	if start_delay_timer < start_delay:
 		start_delay_timer += delta
 		return
+	if(Global.player.global_position.y <= 0):
+		queue_free()
+	else:
+		global_position += (Global.player.global_position - global_position).normalized() * 50.0 * delta
 
-	step_timer += delta
-	if step_timer >= step_delay and Global.player.positions.size() > 0:
-		step_timer = 0.0
-		var tile_pos: Vector2i = Global.player.positions.pop_front()
-		global_position = tile_layer.to_global(tile_layer.map_to_local(tile_pos))
-		# Aligned Values so ghost will not be on corner of the dual tile system
-		global_position.x += 4 
-		global_position.y += 8
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		Global.player.stamina -= DAMAGE

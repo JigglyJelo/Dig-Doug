@@ -7,6 +7,9 @@ func opened():
 	$Area2D.queue_free()
 	Global.player.add_gold(CHEST_VALUE)
 	Global.player.key_used()
+	var ghost: Node2D = load("res://Scenes/ghost.tscn").instantiate()
+	ghost.global_position = Vector2(global_position.x,global_position.y - 32)
+	Global.game_scene.add_child(ghost)
 
 func interact() -> void:
 	if Global.player.keys > 0:

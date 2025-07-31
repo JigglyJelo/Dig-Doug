@@ -16,8 +16,6 @@ var jump_buffer_timer: float = 0.0
 var is_jump_pressed: bool = false
 
 var tile_layer: TileMapLayer
-var positions: Array[Vector2i] = []
-var last_tile_pos: Vector2i = Vector2i(-9999, -9999)
 
 @export var stamina_loss_per_block : int = 5
 var stamina : int = 100: set = update_stamina_bar
@@ -60,7 +58,6 @@ func _physics_process(delta: float) -> void:
 		clicked()
 
 	move_and_slide()
-	track_tile_position()
 
 	# Decrease jump buffer timer
 	if jump_buffer_timer > 0.0:
@@ -91,14 +88,6 @@ func is_surrounded(cell: Vector2i) -> bool:
 		if tile_layer.get_cell_tile_data(neighbor) == null:
 			return false
 	return true
-
-func track_tile_position() -> void:
-	var current_tile: Vector2i = tile_layer.local_to_map(tile_layer.to_local(global_position))
-	if current_tile != last_tile_pos:
-		positions.push_back(current_tile)
-		last_tile_pos = current_tile
-		if positions.size() > MAX_POSITIONS:
-			positions.pop_front()
 
 func update_stamina_bar(new_stamina_value : int):
 	stamina = new_stamina_value
