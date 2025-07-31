@@ -2,10 +2,14 @@ class_name World
 extends Node
 
 # Replace with actual values from your TileSet
-const TILE_SOURCE_ID := 1
+const DIRT_TILE_SOURCE_ID := 1
+const STONE_TILE_SOURCE_ID := 2
+const LAPIS_TILE_SOURCE_ID := 3
+const CORE_TILE_SOURCE_ID := 4
 const ATLAS_COORDS := Vector2i(2, 1)
 const ALT_TILE := 0  # usually 0 unless you use alternative tiles
 const CHEST = preload("res://Scenes/chest.tscn")
+const GOLD = preload("res://Scenes/gold.tscn")
 
 const Y_START := 0
 const Y_END := 16 * 4
@@ -14,20 +18,45 @@ const X_END = 100
 const K_SAMPLES_BEFORE_REJECTION := 30
 
 var tile_map : TileMapDual
+var ores     : TileMapLayer
 var chest_positions : Array[Vector2i]
 @export var chest_counter : int = 5
 @export var min_chest_distance : int = 50
 
+var gold_positions : Array[Vector2i]
+@export var gold_counter : int = 100
+
 func _ready() -> void:
 	tile_map = get_node("TileMapDual")
+	ores     = get_node("Ores")
 	for i in range(X_END):
-		generate_column(COLUMN_X + i, Y_START, Y_END)
+		generate_dirt_column(COLUMN_X + i, Y_START, Y_END)
+		generate_stone_column(COLUMN_X + i, Y_START, Y_END)
+		generate_lapis_column(COLUMN_X + i, Y_START, Y_END)
+		generate_core_column(COLUMN_X + i, Y_START, Y_END)
 	generate_chests()
+	generate_gold()
 
-func generate_column(x: int, y_start: int, y_end: int) -> void:
+func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
 	for y in range(y_start, y_end + 1):
 		var coords := Vector2i(x, y)
-		tile_map.set_cell(coords, TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+		tile_map.set_cell(coords, DIRT_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
+func generate_stone_column(x : int, y_start: int, y_end:int) -> void:
+	for y in range(y_start, y_end + 1):
+		var coords := Vector2i(x, y + 64)
+		tile_map.set_cell(coords, STONE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
+func generate_lapis_column(x: int, y_start: int, y_end: int) -> void:
+	for y in range(y_start, y_end + 1):
+		var coords := Vector2i(x, y + 128)
+		tile_map.set_cell(coords, LAPIS_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
+func generate_core_column(x: int, y_start: int, y_end: int) -> void:
+	for y in range(y_start, y_end + 1):
+		var coords := Vector2i(x, y + 192)
+		tile_map.set_cell(coords, CORE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
 		
 
 func generate_chests() -> void:
@@ -92,6 +121,13 @@ func generate_chests() -> void:
 		var new_chest = CHEST.instantiate()
 		new_chest.global_position = tile_map.map_to_local(pos)
 		add_child(new_chest)
+
+func generate_gold() -> void:
+	for i in range(gold_counter):
+		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
+		#ores.set_cell(coords, 1, Vector2i(0,0), 0)
+		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(0,1))
+		ores.set_pattern(coords, pattern)
 
 ## --- Helper Functions for the Algorithm ---
 
