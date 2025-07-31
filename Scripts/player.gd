@@ -71,11 +71,16 @@ func clicked() -> void:
 	if mouse_pos.distance_squared_to(global_position) > BREAK_RANGE * BREAK_RANGE:
 		return
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
+	var ore : Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
+
 	if tile_layer.get_cell_tile_data(cell) == null:
 		return
 	if is_surrounded(cell):
 		return
 	tile_layer.erase_cell(cell)
+	if Global.world.ores.get_cell_tile_data(ore) != null:
+		Global.world.ores.erase_cell(ore)
+		print("You have obtained a gold!")
 	stamina -= stamina_loss_per_block
 
 func is_surrounded(cell: Vector2i) -> bool:
