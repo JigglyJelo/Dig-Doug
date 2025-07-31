@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://bgdms7t6aa44w"]
+[gd_scene load_steps=7 format=3 uid="uid://bgdms7t6aa44w"]
 
 [ext_resource type="Script" uid="uid://dco8l7xm1oqm8" path="res://Scripts/game_scene.gd" id="1_h2bm4"]
 [ext_resource type="PackedScene" uid="uid://cfo47r2vfnt5e" path="res://Scenes/chest.tscn" id="3_h2bm4"]
 [ext_resource type="PackedScene" uid="uid://76c860rgp3xo" path="res://Scenes/Buildings/Shop.tscn" id="4_8aqai"]
 [ext_resource type="PackedScene" uid="uid://dhk5e5sddasn7" path="res://Scenes/Buildings/Inn.tscn" id="5_viqro"]
 [ext_resource type="PackedScene" uid="uid://wujct6w7tdwc" path="res://Scenes/HUD.tscn" id="6_8usfs"]
+[ext_resource type="PackedScene" uid="uid://caasmit4jh68k" path="res://Scenes/Buildings/Blacksmith.tscn" id="6_ofr4s"]
 
 [node name="Master" type="Node"]
 
@@ -21,3 +22,6 @@ position = Vector2(2, 0)
 position = Vector2(466, 1)
 
 [node name="HUD" parent="GameScene" instance=ExtResource("6_8usfs")]
+
+[node name="Blacksmith" parent="GameScene" instance=ExtResource("6_ofr4s")]
+position = Vector2(784, 0)
