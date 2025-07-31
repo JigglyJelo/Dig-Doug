@@ -8,3 +8,5 @@ func _ready() -> void:
 	add_child(Global.world)
 	add_child(Global.player)
 	add_child(ghost.instantiate())
+
+

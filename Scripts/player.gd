@@ -19,8 +19,11 @@ var tile_layer: TileMapLayer
 var positions: Array[Vector2i] = []
 var last_tile_pos: Vector2i = Vector2i(-9999, -9999)
 
+@export var stamina_loss_per_block : int = 5
 var stamina_progress_bar : ProgressBar
 var stamina : int = 100: set = update_stamina_bar
+
+var obtained_chest : bool = false
 
 func _ready() -> void:
 	tile_layer = Global.world.tile_map
@@ -63,6 +66,9 @@ func _physics_process(delta: float) -> void:
 		jump_buffer_timer -= delta
 
 func clicked() -> void:
+	if stamina <= 0:
+		return
+
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	if mouse_pos.distance_squared_to(global_position) > BREAK_RANGE * BREAK_RANGE:
 		return
@@ -72,6 +78,7 @@ func clicked() -> void:
 	if is_surrounded(cell):
 		return
 	tile_layer.erase_cell(cell)
+	stamina -= stamina_loss_per_block
 
 func is_surrounded(cell: Vector2i) -> bool:
 	var directions: Array[Vector2i] = [
@@ -98,6 +105,12 @@ func update_stamina_bar(new_stamina_value : int):
 	if stamina <= 0:
 		player_death()
 
+func reset_stamina_at_surface(new_stamina : int = 100):
+	stamina = new_stamina
+	obtained_chest = false
+	print("reached the surface")
+
 func player_death():
 	#do death logic
-	stamina = 100
+	pass
+	#stamina = 100

@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cfo47r2vfnt5e"]
 
-[ext_resource type="Script" path="res://Scripts/chest.gd" id="2_bagqn"]
+[ext_resource type="Script" uid="uid://b5pic6mtb305k" path="res://Scripts/chest.gd" id="2_bagqn"]
 [ext_resource type="Texture2D" uid="uid://bjvwqwbg2w10t" path="res://Sprites/Chest/ChestBottom.png" id="2_pmguq"]
 [ext_resource type="Texture2D" uid="uid://bclx10v8swla4" path="res://Sprites/Chest/ChestTop.png" id="3_dq33m"]
 
