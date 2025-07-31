@@ -32,6 +32,10 @@ project/assembly_name="Loop"
 
 enabled=PackedStringArray("res://addons/TileMapDual/plugin.cfg")
 
+[global_group]
+
+player=""
+
 [input]
 
 "Left Click"={
