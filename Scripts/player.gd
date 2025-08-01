@@ -35,8 +35,8 @@ var stamina : int = 100: set = update_stamina_bar
 
 var gold: int = 600: set = add_gold
 var keys: int = 1
-var ladders: int = 0
-var platforms: int = 0
+var ladders: int = 0: set = update_ladder_count
+var platforms: int = 0: set = update_platform_count
 
 enum JUMP_UPGRADE {Single, Double, Jetpack}
 var jump_upgrade: JUMP_UPGRADE = JUMP_UPGRADE.Single
@@ -133,14 +133,18 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_released("Scroll Down"):
 		Global.hud.inventory_slot_selected -= 1
 
-	if Input.is_action_just_pressed("Left Click"):
+	if Input.is_action_just_pressed("Left Click") and player_controllable:
 		match Global.hud.inventory_slot_selected:
 			0:
 				pickaxe_click()
 			1:
-				place_ladder()
+				if ladders > 0:
+					place_ladder()
+					ladders -= 1
 			2:
-				place_platform()
+				if platforms > 0:
+					place_platform()
+					platforms -= 1
 
 	move_and_slide()
 
@@ -186,8 +190,15 @@ func place_ladder():
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
 	if tile_layer.get_cell_tile_data(cell) != null:
 		return
+
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	for node in tile_layer.get_parent().get_children():
+		if node is Node2D and node.position.distance_to(cell_world_pos) < 1.0 and node.scene_file_path == "res://Scenes/ladder.tscn":
+			return  # Already a ladder here
+
 	var ladder: Node2D = load("res://Scenes/ladder.tscn").instantiate()
-	ladder.global_position = tile_layer.to_global(tile_layer.map_to_local(cell))
+	ladder.global_position = cell_world_pos
 	tile_layer.get_parent().add_child(ladder)
 
 func place_platform():
@@ -197,9 +208,24 @@ func place_platform():
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
 	if tile_layer.get_cell_tile_data(cell) != null:
 		return
+
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	for node in tile_layer.get_parent().get_children():
+		if node is Node2D and node.position.distance_to(cell_world_pos) < 1.0 and node.scene_file_path == "res://Scenes/platform.tscn":
+			return  # Already a platform here
+
 	var platform: Node2D = load("res://Scenes/platform.tscn").instantiate()
-	platform.global_position = tile_layer.to_global(tile_layer.map_to_local(cell))
+	platform.global_position = cell_world_pos
 	tile_layer.get_parent().add_child(platform)
+	
+func update_platform_count(new_platform_count: int) -> void:
+	platforms = new_platform_count
+	Global.hud.inventory_slots[2].counter.text = str(platforms)
+	
+func update_ladder_count(new_ladder_count: int) -> void:
+	ladders = new_ladder_count
+	Global.hud.inventory_slots[1].counter.text = str(ladders)
 
 func is_surrounded(cell: Vector2i) -> bool:
 	var directions = [Vector2i(1,0), Vector2i(-1,0), Vector2i(0,1), Vector2i(0,-1)]
