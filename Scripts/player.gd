@@ -6,6 +6,7 @@ const JUMP_VELOCITY: float = -400.0
 const GRAVITY: float = 1000.0
 const BREAK_RANGE: float = 96.0
 const MAX_POSITIONS: int = 1000
+const TERMINAL_VELOCITY = GRAVITY * 2
 
 # Jump control
 const COYOTE_TIME: float = 0.1  # seconds
@@ -14,6 +15,9 @@ const JUMP_BUFFER_TIME: float = 0.1
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 var is_jump_pressed: bool = false
+var was_in_air: bool = false
+
+var vertical_velocity : float
 
 var tile_layer: TileMapLayer
 
@@ -31,12 +35,26 @@ func _ready() -> void:
 	tile_layer = Global.world.tile_map
 
 func _physics_process(delta: float) -> void:
+
+
 	# === Gravity ===
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 		coyote_timer -= delta
+		was_in_air = true
+		vertical_velocity = velocity.y
 	else:
+		var just_landed: bool = is_on_floor() and was_in_air
+		if just_landed:
+			print(vertical_velocity)
+			handle_fall_damage(vertical_velocity)
+			vertical_velocity = 0
+		was_in_air = false
+		
 		coyote_timer = COYOTE_TIME  # Reset coyote time when grounded
+
+	if velocity.y > TERMINAL_VELOCITY:
+		velocity.y = TERMINAL_VELOCITY
 
 	# === Jump Buffer ===
 	if Input.is_action_just_pressed("Jump"):
@@ -45,7 +63,7 @@ func _physics_process(delta: float) -> void:
 	if jump_buffer_timer > 0.0 and coyote_timer > 0.0:
 		velocity.y = JUMP_VELOCITY
 		jump_buffer_timer = 0.0  # Consume buffer
-		coyote_timer = 0.0       # Prevent double jump
+		coyote_timer = 0.0	   # Prevent double jump
 
 	# === Variable jump height ===
 	if Input.is_action_just_released("Jump") and velocity.y < 0.0:
@@ -130,6 +148,13 @@ func update_shard_hud(new_pickaxe_shards : int) -> void:
 func update_strength_hud(new_strength_level : int) -> void:
 	pickaxe_strength = new_strength_level
 	Global.hud.pickaxe_strength_text.text = "Strength: " + str(pickaxe_strength)
+
+#TODO: FIX
+func handle_fall_damage(falling_velocity : float) -> void:
+	if falling_velocity > TERMINAL_VELOCITY * 0.5:
+		stamina -= int((falling_velocity / TERMINAL_VELOCITY) * 10)
+		return
+	
 
 func player_death():
 	#do death logic
