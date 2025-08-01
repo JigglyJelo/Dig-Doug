@@ -132,6 +132,10 @@ func _physics_process(delta: float) -> void:
 		Global.hud.inventory_slot_selected += 1
 	elif Input.is_action_just_released("Scroll Down"):
 		Global.hud.inventory_slot_selected -= 1
+	
+	if Input.is_action_just_pressed("One"): Global.hud.inventory_slot_selected = 0
+	elif Input.is_action_just_pressed("Two"): Global.hud.inventory_slot_selected = 1
+	elif Input.is_action_just_pressed("Three"): Global.hud.inventory_slot_selected = 2
 
 	if Input.is_action_just_pressed("Left Click") and player_controllable:
 		match Global.hud.inventory_slot_selected:
