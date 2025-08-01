@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://wujct6w7tdwc"]
+[gd_scene load_steps=8 format=3 uid="uid://wujct6w7tdwc"]
 
 [ext_resource type="Script" uid="uid://do8xpmf33ajnr" path="res://Scripts/hud.gd" id="1_jo1ms"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="1_sd512"]
 [ext_resource type="PackedScene" uid="uid://ebxb1857awwa" path="res://Scenes/InventorySlot.tscn" id="3_psnte"]
 [ext_resource type="Texture2D" uid="uid://dsuicljqdr6rf" path="res://Sprites/Items/PickaxeStick.png" id="4_c3eba"]
 [ext_resource type="Texture2D" uid="uid://didc6expnimia" path="res://Sprites/Items/PickaxeTop.png" id="5_g8s2e"]
+[ext_resource type="Texture2D" uid="uid://hutw0kodra25" path="res://Sprites/Items/Ladder.png" id="6_t385i"]
+[ext_resource type="Texture2D" uid="uid://3u1cu00cu2bh" path="res://Sprites/Items/Platform.png" id="7_nfm57"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_jo1ms")
@@ -80,10 +82,18 @@ texture = ExtResource("5_g8s2e")
 [node name="Count" parent="InventorySlots/PickaxeSlot/Background" index="1"]
 visible = false
 
-[node name="InventorySlot2" parent="InventorySlots" instance=ExtResource("3_psnte")]
+[node name="LadderSlot" parent="InventorySlots" instance=ExtResource("3_psnte")]
 position = Vector2(320, 311)
 
-[node name="InventorySlot3" parent="InventorySlots" instance=ExtResource("3_psnte")]
+[node name="Icon" parent="InventorySlots/LadderSlot/Background" index="0"]
+texture = ExtResource("6_t385i")
+
+[node name="PlatformSlot" parent="InventorySlots" instance=ExtResource("3_psnte")]
 position = Vector2(379, 312)
 
+[node name="Icon" parent="InventorySlots/PlatformSlot/Background" index="0"]
+texture = ExtResource("7_nfm57")
+
 [editable path="InventorySlots/PickaxeSlot"]
+[editable path="InventorySlots/LadderSlot"]
+[editable path="InventorySlots/PlatformSlot"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://ch10mev6cu4ex"]
+
+[ext_resource type="Texture2D" uid="uid://hutw0kodra25" path="res://Sprites/Items/Ladder.png" id="1_75hc7"]
+[ext_resource type="Script" uid="uid://rboeew2etp1o" path="res://Scripts/ladder.gd" id="1_fnw1j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5262"]
+size = Vector2(32, 32)
+
+[node name="Ladder" type="Area2D"]
+gravity_space_override = 3
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+gravity = 0.0
+script = ExtResource("1_fnw1j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_n5262")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_75hc7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

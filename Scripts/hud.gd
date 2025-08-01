@@ -24,6 +24,17 @@ func _ready() -> void:
 	Global.hud = self
 
 func update_selected_slot(new_slot: int) -> void:
+	var total := inventory_slots.size()
+	if total == 0:
+		return
+
+	# Wrap around logic
+	if new_slot < 0:
+		new_slot = total - 1
+	elif new_slot >= total:
+		new_slot = 0
+
 	inventory_slot_selected = new_slot
-	for i in range(inventory_slots.size()):
-		inventory_slots[i].selected = i == inventory_slot_selected
+
+	for i in range(total):
+		inventory_slots[i].selected = (i == inventory_slot_selected)
