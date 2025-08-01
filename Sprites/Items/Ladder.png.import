@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jf2li4n7v5g4"
-path="res://.godot/imported/Gold1.png-5c74997c0d6a63b8a3d351b91382da33.ctex"
+uid="uid://hutw0kodra25"
+path="res://.godot/imported/Ladder.png-e98b730b38c06571d999e0fb95f7c600.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Gold/Gold1.png"
-dest_files=["res://.godot/imported/Gold1.png-5c74997c0d6a63b8a3d351b91382da33.ctex"]
+source_file="res://Sprites/Items/Ladder.png"
+dest_files=["res://.godot/imported/Ladder.png-e98b730b38c06571d999e0fb95f7c600.ctex"]
 
 [params]
 

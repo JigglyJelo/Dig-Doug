@@ -23,6 +23,7 @@ offset_right = 90.0
 offset_bottom = -83.0
 text = "SHOP"
 label_settings = SubResource("LabelSettings_iidq5")
+metadata/_edit_use_anchors_ = true
 
 [node name="door" type="Polygon2D" parent="."]
 color = Color(0, 0, 0, 1)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dvk0iwl1vik42"]
+[gd_scene load_steps=26 format=3 uid="uid://dvk0iwl1vik42"]
 
 [ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://Scripts/world.gd" id="1_8j60k"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="2_fo5ed"]
@@ -7,7 +7,11 @@
 [ext_resource type="Script" uid="uid://cjk8nronimk5r" path="res://addons/TileMapDual/TileMapDual.gd" id="4_o06y3"]
 [ext_resource type="Texture2D" uid="uid://1yi5p6kgt6ab" path="res://Sprites/Tilesets/LapisTileMap.png" id="5_5ukr8"]
 [ext_resource type="Texture2D" uid="uid://bil54seyufgnp" path="res://Sprites/Tilesets/CoreTileMap.png" id="6_o06y3"]
-[ext_resource type="Texture2D" uid="uid://jf2li4n7v5g4" path="res://Sprites/Gold/Gold1.png" id="8_k7acu"]
+[ext_resource type="Texture2D" uid="uid://qs8kipt1kdol" path="res://Sprites/Tilesets/DirtStoneTileMap.png" id="7_7yui6"]
+[ext_resource type="Texture2D" uid="uid://dpvjl13gwnlgb" path="res://Sprites/Ores/Gold.png" id="8_ikia7"]
+[ext_resource type="Texture2D" uid="uid://b4sdxgpjdyka6" path="res://Sprites/Ores/SoftRock.png" id="9_7yui6"]
+[ext_resource type="Texture2D" uid="uid://dw06k87mcxd3l" path="res://Sprites/Ores/HardRock.png" id="10_c5t2i"]
+[ext_resource type="Texture2D" uid="uid://d01fb1w60xxag" path="res://Sprites/Ores/Bedrock.png" id="11_e0ngr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ofr4s"]
 texture = ExtResource("3_5ukr8")
@@ -33,6 +37,7 @@ texture_region_size = Vector2i(32, 32)
 0:2/0/terrains_peering_bit/bottom_left_corner = 0
 0:2/0/terrains_peering_bit/top_left_corner = 0
 0:2/0/terrains_peering_bit/top_right_corner = 2
+1:2/next_alternative_id = 2
 1:2/0 = 0
 1:2/0/terrain_set = 0
 1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 0, -16, 0)
@@ -485,6 +490,108 @@ texture_region_size = Vector2i(32, 32)
 2:1/0/terrains_peering_bit/top_left_corner = 5
 2:1/0/terrains_peering_bit/top_right_corner = 5
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c5t2i"]
+texture = ExtResource("7_7yui6")
+texture_region_size = Vector2i(32, 32)
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 0
+0:3/0/terrains_peering_bit/bottom_right_corner = 0
+0:3/0/terrains_peering_bit/bottom_left_corner = 0
+0:3/0/terrains_peering_bit/top_left_corner = 0
+0:3/0/terrains_peering_bit/top_right_corner = 0
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrains_peering_bit/bottom_right_corner = 0
+3:3/0/terrains_peering_bit/bottom_left_corner = 0
+3:3/0/terrains_peering_bit/top_left_corner = 6
+3:3/0/terrains_peering_bit/top_right_corner = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrains_peering_bit/bottom_right_corner = 0
+0:2/0/terrains_peering_bit/bottom_left_corner = 0
+0:2/0/terrains_peering_bit/top_left_corner = 0
+0:2/0/terrains_peering_bit/top_right_corner = 6
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrains_peering_bit/bottom_right_corner = 0
+1:2/0/terrains_peering_bit/bottom_left_corner = 0
+1:2/0/terrains_peering_bit/top_left_corner = 6
+1:2/0/terrains_peering_bit/top_right_corner = 6
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+0:0/0/terrains_peering_bit/bottom_left_corner = 6
+0:0/0/terrains_peering_bit/top_left_corner = 0
+0:0/0/terrains_peering_bit/top_right_corner = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrains_peering_bit/bottom_right_corner = 0
+3:2/0/terrains_peering_bit/bottom_left_corner = 6
+3:2/0/terrains_peering_bit/top_left_corner = 6
+3:2/0/terrains_peering_bit/top_right_corner = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrains_peering_bit/bottom_right_corner = 0
+2:3/0/terrains_peering_bit/bottom_left_corner = 6
+2:3/0/terrains_peering_bit/top_left_corner = 0
+2:3/0/terrains_peering_bit/top_right_corner = 6
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrains_peering_bit/bottom_right_corner = 0
+3:1/0/terrains_peering_bit/bottom_left_corner = 6
+3:1/0/terrains_peering_bit/top_left_corner = 6
+3:1/0/terrains_peering_bit/top_right_corner = 6
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrains_peering_bit/bottom_right_corner = 6
+1:3/0/terrains_peering_bit/bottom_left_corner = 0
+1:3/0/terrains_peering_bit/top_left_corner = 0
+1:3/0/terrains_peering_bit/top_right_corner = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 6
+0:1/0/terrains_peering_bit/bottom_left_corner = 0
+0:1/0/terrains_peering_bit/top_left_corner = 6
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 6
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+1:0/0/terrains_peering_bit/top_left_corner = 0
+1:0/0/terrains_peering_bit/top_right_corner = 6
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrains_peering_bit/bottom_right_corner = 6
+2:2/0/terrains_peering_bit/bottom_left_corner = 0
+2:2/0/terrains_peering_bit/top_left_corner = 6
+2:2/0/terrains_peering_bit/top_right_corner = 6
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrains_peering_bit/bottom_right_corner = 6
+3:0/0/terrains_peering_bit/bottom_left_corner = 6
+3:0/0/terrains_peering_bit/top_left_corner = 0
+3:0/0/terrains_peering_bit/top_right_corner = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrains_peering_bit/bottom_right_corner = 6
+2:0/0/terrains_peering_bit/bottom_left_corner = 6
+2:0/0/terrains_peering_bit/top_left_corner = 6
+2:0/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 6
+1:1/0/terrains_peering_bit/bottom_left_corner = 6
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_right_corner = 6
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 6
+2:1/0/terrains_peering_bit/bottom_right_corner = 6
+2:1/0/terrains_peering_bit/bottom_left_corner = 6
+2:1/0/terrains_peering_bit/top_left_corner = 6
+2:1/0/terrains_peering_bit/top_right_corner = 6
+
 [sub_resource type="TileSet" id="TileSet_8usfs"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
@@ -501,6 +608,9 @@ terrain_set_0/terrain_4/name = "FG -LapisTileMap.png"
 terrain_set_0/terrain_4/color = Color(0.28125, 0.5, 0.25, 1)
 terrain_set_0/terrain_5/name = "FG -CoreTileMap.png"
 terrain_set_0/terrain_5/color = Color(0.25, 0.5, 0.3125, 1)
+terrain_set_0/terrain_6/name = "FG -DirtStoneTileMap.png"
+terrain_set_0/terrain_6/color = Color(0.25, 0.5, 0.40625, 1)
+sources/5 = SubResource("TileSetAtlasSource_c5t2i")
 sources/1 = SubResource("TileSetAtlasSource_ofr4s")
 sources/2 = SubResource("TileSetAtlasSource_5ukr8")
 sources/3 = SubResource("TileSetAtlasSource_o06y3")
@@ -512,14 +622,38 @@ tile_data = PackedInt32Array(0, 1, 0, 131073, 1, 0, 65539, 1, 0)
 [sub_resource type="TileMapPattern" id="TileMapPattern_5v1tr"]
 tile_data = PackedInt32Array(0, 1, 0, 65536, 1, 0, 65537, 1, 0)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5v1tr"]
-texture = ExtResource("8_k7acu")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kn0ld"]
+texture = ExtResource("8_ikia7")
+texture_region_size = Vector2i(32, 32)
+0:0/next_alternative_id = 4
+0:0/0 = 0
+0:0/1 = 1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hgpy0"]
+texture = ExtResource("9_7yui6")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0pcbe"]
+texture = ExtResource("11_e0ngr")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t2t4p"]
+texture = ExtResource("10_c5t2i")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="TileSet" id="TileSet_0fj1v"]
 tile_size = Vector2i(32, 32)
-sources/1 = SubResource("TileSetAtlasSource_5v1tr")
+physics_layer_0/collision_layer = 1
+sources/2 = SubResource("TileSetAtlasSource_hgpy0")
+sources/3 = SubResource("TileSetAtlasSource_t2t4p")
+sources/1 = SubResource("TileSetAtlasSource_kn0ld")
+sources/20 = SubResource("TileSetAtlasSource_0pcbe")
 pattern_0 = SubResource("TileMapPattern_k7acu")
 pattern_1 = SubResource("TileMapPattern_5v1tr")
 
