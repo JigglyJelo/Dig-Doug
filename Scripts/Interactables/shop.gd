@@ -7,5 +7,6 @@ func _ready() -> void:
 
 
 func interact() -> void:
-	print("Im shopping all over the place")
-	Global.player.add_key()
+	Global.player.player_controllable = false
+	add_child(load("res://Scenes/shop_interface.tscn").instantiate())
+	#Global.player.add_key()

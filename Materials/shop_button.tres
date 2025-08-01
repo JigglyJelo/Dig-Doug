@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b0t0c4cd7xtpl"]
+
+[ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Font/RasterForgeRegular-JpBgm.ttf" id="1_iub5u"]
+
+[resource]
+default_font = ExtResource("1_iub5u")

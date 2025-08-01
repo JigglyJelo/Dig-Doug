@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://ebxb1857awwa"]
+
+[ext_resource type="Script" uid="uid://dvwamau87yfe2" path="res://Scripts/inventory_slot.gd" id="1_aw7i0"]
+[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="1_ia5d8"]
+
+[node name="InventorySlot" type="Node2D"]
+script = ExtResource("1_aw7i0")
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.230315, 0.230315, 0.230315, 0.498039)
+polygon = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+
+[node name="Icon" type="Sprite2D" parent="Background"]
+
+[node name="Count" type="Label" parent="Background"]
+offset_right = 25.0
+offset_bottom = 25.0
+text = "0"
+label_settings = ExtResource("1_ia5d8")
+horizontal_alignment = 2
+vertical_alignment = 2

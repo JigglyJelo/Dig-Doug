@@ -18,6 +18,7 @@ script = ExtResource("1_h2bm4")
 
 [node name="Chest" parent="GameScene" instance=ExtResource("3_h2bm4")]
 position = Vector2(387, -16)
+script = null
 
 [node name="Inn" parent="GameScene" instance=ExtResource("5_viqro")]
 position = Vector2(2, 0)

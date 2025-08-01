@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://wujct6w7tdwc"]
+[gd_scene load_steps=6 format=3 uid="uid://wujct6w7tdwc"]
 
 [ext_resource type="Script" uid="uid://do8xpmf33ajnr" path="res://Scripts/hud.gd" id="1_jo1ms"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="1_sd512"]
+[ext_resource type="PackedScene" uid="uid://ebxb1857awwa" path="res://Scenes/InventorySlot.tscn" id="3_psnte"]
+[ext_resource type="Texture2D" uid="uid://dsuicljqdr6rf" path="res://Sprites/Items/PickaxeStick.png" id="4_c3eba"]
+[ext_resource type="Texture2D" uid="uid://didc6expnimia" path="res://Sprites/Items/PickaxeTop.png" id="5_g8s2e"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_jo1ms")
@@ -11,6 +14,15 @@ offset_left = 5.0
 offset_top = 7.0
 offset_right = 157.0
 offset_bottom = 34.0
+value = 100.0
+show_percentage = false
+
+[node name="JetpackBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = 5.0
+offset_top = 40.0
+offset_right = 157.0
+offset_bottom = 67.0
 value = 100.0
 show_percentage = false
 
@@ -53,3 +65,25 @@ text = "Shards: 0"
 label_settings = ExtResource("1_sd512")
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="InventorySlots" type="Node" parent="."]
+
+[node name="PickaxeSlot" parent="InventorySlots" instance=ExtResource("3_psnte")]
+position = Vector2(262, 312)
+
+[node name="Icon" parent="InventorySlots/PickaxeSlot/Background" index="0"]
+texture = ExtResource("4_c3eba")
+
+[node name="Sprite2D" type="Sprite2D" parent="InventorySlots/PickaxeSlot/Background/Icon" index="0"]
+texture = ExtResource("5_g8s2e")
+
+[node name="Count" parent="InventorySlots/PickaxeSlot/Background" index="1"]
+visible = false
+
+[node name="InventorySlot2" parent="InventorySlots" instance=ExtResource("3_psnte")]
+position = Vector2(320, 311)
+
+[node name="InventorySlot3" parent="InventorySlots" instance=ExtResource("3_psnte")]
+position = Vector2(379, 312)
+
+[editable path="InventorySlots/PickaxeSlot"]
