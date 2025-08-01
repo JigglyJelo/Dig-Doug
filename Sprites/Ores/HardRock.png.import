@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jf2li4n7v5g4"
-path="res://.godot/imported/Gold1.png-5c74997c0d6a63b8a3d351b91382da33.ctex"
+uid="uid://dw06k87mcxd3l"
+path="res://.godot/imported/HardRock.png-0c4c5ac7e23a60838e8a92fcea68c501.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Gold/Gold1.png"
-dest_files=["res://.godot/imported/Gold1.png-5c74997c0d6a63b8a3d351b91382da33.ctex"]
+source_file="res://Sprites/Ores/HardRock.png"
+dest_files=["res://.godot/imported/HardRock.png-0c4c5ac7e23a60838e8a92fcea68c501.ctex"]
 
 [params]
 

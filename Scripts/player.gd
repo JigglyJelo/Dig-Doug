@@ -83,9 +83,9 @@ func clicked() -> void:
 	if tile_layer.get_cell_source_id(cell) > pickaxe_strength:
 		return
 	tile_layer.erase_cell(cell)
-	if Global.world.ores.get_cell_tile_data(ore) != null:
+	if Global.world.ores.get_cell_tile_data(ore) != null and pickaxe_strength > Global.world.ores.get_cell_source_id(ore):
 		Global.world.ores.erase_cell(ore)
-		gold += 1
+		if Global.world.ores.get_cell_source_id(ore) == 1: gold += 1
 	stamina -= stamina_loss_per_block
 
 func is_surrounded(cell: Vector2i) -> bool:

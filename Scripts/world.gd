@@ -9,7 +9,6 @@ const CORE_TILE_SOURCE_ID := 4
 const ATLAS_COORDS := Vector2i(2, 1)
 const ALT_TILE := 0  # usually 0 unless you use alternative tiles
 const CHEST = preload("res://Scenes/chest.tscn")
-const GOLD = preload("res://Scenes/gold.tscn")
 
 const Y_START := 0
 const Y_END := 16 * 4
