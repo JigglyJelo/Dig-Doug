@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://b30sc437742gq"]
+
+[ext_resource type="Script" uid="uid://dvyop1k5yiy8j" path="res://Scripts/Main Menu/main_menu.gd" id="1_armea"]
+[ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Font/RasterForgeRegular-JpBgm.ttf" id="2_7xkbd"]
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_armea")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 361.0
+
+[node name="ExtraButton" type="Button" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_7xkbd")
+theme_override_font_sizes/font_size = 12
+text = "Extra Button if needed"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="GameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+theme_override_font_sizes/font_size = 32
+text = "LOOP GAME"
+
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+text = "PLAY GAME"
+
+[node name="Controls" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+text = "CONTROLS"
+
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+text = "CREDITS"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
