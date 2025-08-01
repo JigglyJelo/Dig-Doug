@@ -8,7 +8,8 @@ const LAPIS_TILE_SOURCE_ID := 3
 const CORE_TILE_SOURCE_ID := 4
 const ATLAS_COORDS := Vector2i(2, 1)
 const ALT_TILE := 0  # usually 0 unless you use alternative tiles
-const CHEST = preload("res://Scenes/chest.tscn")
+const CHEST        = preload("res://Scenes/chest.tscn")
+const FALLING_ROCK = preload("res://Scenes/falling_rock.tscn")
 
 const Y_START := 0
 const Y_END := 16 * 4
@@ -25,6 +26,8 @@ var chest_positions : Array[Vector2i]
 var gold_positions : Array[Vector2i]
 @export var gold_counter : int = 100
 
+@export var falling_rock_counter : int = 20
+
 func _ready() -> void:
 	tile_map = get_node("TileMapDual")
 	ores     = get_node("Ores")
@@ -35,7 +38,7 @@ func _ready() -> void:
 		generate_core_column(COLUMN_X + i, Y_START, Y_END)
 	generate_chests()
 	generate_gold()
-
+	generate_falling_rock()
 func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
 	for y in range(y_start, y_end + 1):
 		var coords := Vector2i(x, y)
@@ -55,7 +58,14 @@ func generate_core_column(x: int, y_start: int, y_end: int) -> void:
 	for y in range(y_start, y_end + 1):
 		var coords := Vector2i(x, y + 192)
 		tile_map.set_cell(coords, CORE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
-
+func generate_falling_rock() -> void:
+	for i in range(falling_rock_counter):
+		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
+		tile_map.erase_cell(coords)
+		ores.erase_cell(coords)
+		var new_rock = FALLING_ROCK.instantiate()
+		new_rock.global_position = tile_map.to_global(tile_map.map_to_local(coords))
+		add_child(new_rock)
 		
 
 func generate_chests() -> void:

@@ -158,5 +158,5 @@ func handle_fall_damage(falling_velocity : float) -> void:
 
 func player_death():
 	#do death logic
-	pass
+	print("you have died!")
 	#stamina = 100
