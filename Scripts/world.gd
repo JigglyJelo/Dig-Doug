@@ -27,6 +27,8 @@ var spawned_chests : Array[Chest] = []
 @export var gold_counter : int = 100
 @export var falling_rock_counter : int = 20
 @export var layer_one_patterns : int = 10
+@export var layer_two_patterns : int = 10
+@export var layer_three_patterns : int = 10
 
 func _ready() -> void:
 	tile_map = get_node("TileMapLayer")
@@ -40,6 +42,8 @@ func _ready() -> void:
 	generate_chests()
 	generate_falling_rock()
 	generate_layer_one_patterns()
+	generate_layer_two_patterns()
+	generate_layer_three_patterns()
 	generate_gold()
 
 func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
@@ -126,7 +130,27 @@ func generate_layer_one_patterns() -> void:
 			cell += coords
 			tile_map.erase_cell(cell)
 			ores.erase_cell(cell)
-	
+
+func generate_layer_two_patterns() -> void:
+	for i in range(layer_two_patterns):
+		var coords := Vector2i(randi_range(COLUMN_X, X_END), 64 + randi_range(Y_START, Y_END))
+		var pattern : TileMapPattern = tile_map.tile_set.get_pattern(randi_range(10,19))
+		tile_map.set_pattern(coords, pattern)
+		for cell in pattern.get_used_cells():
+			cell += coords
+			tile_map.erase_cell(cell)
+			ores.erase_cell(cell)
+
+func generate_layer_three_patterns() -> void:
+	for i in range(layer_three_patterns):
+		var coords := Vector2i(randi_range(COLUMN_X, X_END), 128 + randi_range(Y_START, Y_END))
+		var pattern : TileMapPattern = tile_map.tile_set.get_pattern(randi_range(20,29))
+		tile_map.set_pattern(coords, pattern)
+		for cell in pattern.get_used_cells():
+			cell += coords
+			tile_map.erase_cell(cell)
+			ores.erase_cell(cell)
+
 
 func generate_falling_rock() -> void:
 	for i in range(falling_rock_counter):
