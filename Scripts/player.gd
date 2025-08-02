@@ -144,12 +144,9 @@ func _physics_process(delta: float) -> void:
 			1:
 				if ladders > 0:
 					place_ladder()
-					ladders -= 1
 			2:
 				if platforms > 0:
 					place_platform()
-					platforms -= 1
-
 	move_and_slide()
 
 	if jump_buffer_timer > 0.0:
@@ -204,6 +201,7 @@ func place_ladder():
 	var ladder: Node2D = load("res://Scenes/ladder.tscn").instantiate()
 	ladder.global_position = cell_world_pos
 	tile_layer.get_parent().add_child(ladder)
+	ladders -= 1
 
 func place_platform():
 	var mouse_pos: Vector2 = get_global_mouse_position()
@@ -222,6 +220,7 @@ func place_platform():
 	var platform: Node2D = load("res://Scenes/platform.tscn").instantiate()
 	platform.global_position = cell_world_pos
 	tile_layer.get_parent().add_child(platform)
+	platforms -= 1
 	
 func update_platform_count(new_platform_count: int) -> void:
 	platforms = new_platform_count
