@@ -9,7 +9,7 @@ const MAX_JETPACK_FUEL: float = 100.0
 const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -600.0
-const SPAWN_POINT: Vector2 = Vector2(0,0)
+const SPAWN_POINT: Vector2 = Vector2(128,0)
 var break_range: float = 96.0
 const MAX_POSITIONS: int = 1000
 
@@ -31,7 +31,9 @@ var vertical_velocity: float = 0.0
 var tile_layer: TileMapLayer
 
 @export var stamina_loss_per_block : int = 5
-var stamina : int = 100: set = update_stamina_bar
+var max_stamina: int = 100: set = update_stamina_bar
+var stamina : int = max_stamina: set = update_stamina_bar
+
 
 var gold: int = 99999999999999999: set = add_gold
 var ladders: int = 0: set = update_ladder_count
@@ -47,12 +49,23 @@ var obtained_chest : bool = false
 # Ladder climbing
 var ladder_overlap_count: int = 0
 var on_ladder: bool = false
+var camera_move_speed: float = 200.0
+var camera_offset: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	global_position = SPAWN_POINT
 	tile_layer = Global.world.tile_map
 
+func handle_camera_movement(delta: float) -> void:
+	var cam_input := Input.get_vector("CameraLeft", "CameraRight", "CameraUp", "CameraDown")
+	if cam_input != Vector2.ZERO:
+		camera_offset += cam_input * camera_move_speed * delta
+		$Camera2D.offset = camera_offset
+
 func _physics_process(delta: float) -> void:
+	handle_camera_movement(delta)
+	if not player_controllable:
+		return
 	var jump_pressed := Input.is_action_pressed("Jump")
 	var jump_just_pressed := Input.is_action_just_pressed("Jump")
 	var jump_just_released := Input.is_action_just_released("Jump")
@@ -138,7 +151,7 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_pressed("Two"): Global.hud.inventory_slot_selected = 1
 	elif Input.is_action_just_pressed("Three"): Global.hud.inventory_slot_selected = 2
 
-	if Input.is_action_just_pressed("Left Click") and player_controllable:
+	if Input.is_action_just_pressed("Left Click"):
 		match Global.hud.inventory_slot_selected:
 			0:
 				pickaxe_click()
@@ -242,6 +255,7 @@ func is_surrounded(cell: Vector2i) -> bool:
 func update_stamina_bar(new_stamina: int):
 	stamina = new_stamina
 	Global.hud.stamina_progress_bar.value = stamina
+	Global.hud.stamina_progress_bar.max_value = max_stamina
 	if stamina <= 0:
 		player_death()
 
@@ -275,7 +289,7 @@ func handle_fall_damage(falling_velocity: float):
 func player_death():
 	print("you have died!")
 	global_position = SPAWN_POINT
-	stamina = 100
+	stamina = max_stamina
 	ladders = 0
 	platforms = 0
 	Global.world.reset_chests()

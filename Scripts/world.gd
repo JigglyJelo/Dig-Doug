@@ -13,17 +13,14 @@ const FALLING_ROCK = preload("res://Scenes/falling_rock.tscn")
 
 const Y_START := 0
 const Y_END := 16 * 4
-const COLUMN_X := -10
+const COLUMN_X := 0
 const X_END = 100
 const K_SAMPLES_BEFORE_REJECTION := 30
 
 var tile_map : TileMapDual
 var ores     : TileMapLayer
 var chest_positions : Array[Vector2i]
-var layer_one_chests : Array[Chest]
-var layer_two_chests : Array[Chest]
-var layer_three_chests : Array[Chest]
-var layer_four_chests : Array[Chest]
+var spawned_chests : Array[Chest]
 @export var chest_counter : int = 5
 @export var min_chest_distance : float = 50
 
@@ -73,63 +70,63 @@ func generate_falling_rock() -> void:
 		
 func reset_chests() -> void:
 	Global.player.pickaxe_shards = 0
-	match Global.player.pickaxe_strength:
-		1:
-			for chest: Chest in layer_one_chests:
-				chest.is_open = false
-		2:
-			for chest: Chest in layer_two_chests:
-				chest.is_open = false
-		3:
-			for chest: Chest in layer_three_chests:
-				chest.is_open = false
-		4:
-			for chest: Chest in layer_four_chests:
-				chest.is_open = false
+	for chest: Chest in spawned_chests:
+		if chest.layer == Global.player.pickaxe_strength:
+			chest.is_open = false
 
 func generate_chests() -> void:
-	layer_one_chests.clear()
+	spawned_chests.clear()
 	chest_positions.clear()
 
-	if chest_counter == 0:
+	if chest_counter <= 0:
 		return
 
-	# ↓ Relax the minimum spacing
-	var relaxed_min_dist: float = max(min_chest_distance / 2.0, 8.0)
-	var relaxed_min_dist_sq: float = relaxed_min_dist * relaxed_min_dist
+	var base_y_offsets := [0, 64, 128, 192] # Y offsets per layer
+	var total_layers := 4
 
-	var spawn_area := Rect2i(COLUMN_X, Y_START, X_END, Y_END - Y_START)
-	var max_attempts := chest_counter * 50
-	var attempts := 0
+	for i in range(total_layers):
+		var y_offset = base_y_offsets[i]
+		var layer_id := i + 1
+		var count := chest_counter + i
 
-	while chest_positions.size() < chest_counter and attempts < max_attempts:
-		var x := randi_range(spawn_area.position.x, spawn_area.end.x)
-		var y := randi_range(spawn_area.position.y, spawn_area.end.y)
-		var candidate := Vector2i(x, y)
+		var local_positions: Array[Vector2i] = []
+		var relaxed_min_dist: float = max(min_chest_distance / 2.0, 8.0)
+		var relaxed_min_dist_sq: float = relaxed_min_dist * relaxed_min_dist
+		var spawn_area := Rect2i(COLUMN_X, Y_START, X_END, Y_END - Y_START)
+		var max_attempts := count * 50
+		var attempts := 0
 
-		var too_close := false
-		for existing in chest_positions:
-			if candidate.distance_squared_to(existing) < relaxed_min_dist_sq:
-				too_close = true
-				break
+		while local_positions.size() < count and attempts < max_attempts:
+			var x := randi_range(spawn_area.position.x, spawn_area.end.x - 1)
+			var y := randi_range(spawn_area.position.y, spawn_area.end.y - 1)
+			var candidate := Vector2i(x, y + y_offset)
 
-		if not too_close:
-			chest_positions.append(candidate)
+			var too_close := false
+			for existing in local_positions:
+				if candidate.distance_squared_to(existing) < relaxed_min_dist_sq:
+					too_close = true
+					break
 
-		attempts += 1
+			if not too_close:
+				local_positions.append(candidate)
 
-	# If we didn’t reach the count, just add random ones with **no spacing check**
-	while chest_positions.size() < chest_counter:
-		var x := randi_range(spawn_area.position.x, spawn_area.end.x)
-		var y := randi_range(spawn_area.position.y, spawn_area.end.y)
-		chest_positions.append(Vector2i(x, y))
+			attempts += 1
 
-	# Instantiate chests
-	for pos in chest_positions:
-		var new_chest := CHEST.instantiate()
-		new_chest.global_position = tile_map.to_global(tile_map.map_to_local(pos))
-		layer_one_chests.append(new_chest)
-		add_child(new_chest)
+		# Fill in remaining spots without spacing restriction
+		while local_positions.size() < count:
+			var x := randi_range(spawn_area.position.x, spawn_area.end.x - 1)
+			var y := randi_range(spawn_area.position.y, spawn_area.end.y - 1)
+			local_positions.append(Vector2i(x, y + y_offset))
+
+		# Instantiate chests and track
+		for pos in local_positions:
+			var new_chest := CHEST.instantiate()
+			new_chest.global_position = tile_map.to_global(tile_map.map_to_local(pos))
+			new_chest.layer = layer_id
+			spawned_chests.append(new_chest)
+			chest_positions.append(pos)
+			add_child(new_chest)
+
 
 
 func generate_gold() -> void:

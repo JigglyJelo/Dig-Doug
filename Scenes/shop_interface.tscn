@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cohwyhjcy1uq7"]
 
-[ext_resource type="Script" path="res://Scripts/shop_interface.gd" id="1_j7nf8"]
+[ext_resource type="Script" uid="uid://fcgor1wbu1e0" path="res://Scripts/shop_interface.gd" id="1_j7nf8"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="1_t8rnt"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_j7nf8"]
 [ext_resource type="Texture2D" uid="uid://hutw0kodra25" path="res://Sprites/Items/Ladder.png" id="4_gj47l"]
@@ -52,6 +52,27 @@ label_settings = ExtResource("1_t8rnt")
 horizontal_alignment = 1
 
 [node name="BuyButton" type="Button" parent="UpgradeText/RangeText"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 26.0
+offset_right = 129.0
+offset_bottom = 57.0
+theme = ExtResource("3_j7nf8")
+theme_type_variation = &"FlatButton"
+text = "Buy: 300G"
+
+[node name="StaminaText" type="Label" parent="UpgradeText"]
+layout_mode = 0
+offset_left = -42.0
+offset_top = 159.0
+offset_right = 124.0
+offset_bottom = 190.0
+text = "Increase 
+Stamina"
+label_settings = ExtResource("1_t8rnt")
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="UpgradeText/StaminaText"]
 layout_mode = 0
 offset_left = 25.0
 offset_top = 26.0
@@ -126,6 +147,7 @@ text = "X"
 
 [connection signal="pressed" from="UpgradeText/JumpText/BuyButton" to="." method="upgrade_jump"]
 [connection signal="pressed" from="UpgradeText/RangeText/BuyButton" to="." method="upgrade_mining_range"]
+[connection signal="pressed" from="UpgradeText/StaminaText/BuyButton" to="." method="upgrade_mining_range"]
 [connection signal="pressed" from="ItemsText/LadderText/BuyButton" to="." method="buy_ladder"]
 [connection signal="pressed" from="ItemsText/PlatformText/BuyButton2" to="." method="buy_platform"]
 [connection signal="pressed" from="XButton" to="." method="close_screen"]
