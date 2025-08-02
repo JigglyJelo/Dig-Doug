@@ -4,17 +4,16 @@ class_name HUD
 var stamina_progress_bar  : ProgressBar
 var jetpack_bar           : ProgressBar
 var gold_text             : Label
-var pickaxe_strength_text : Label
 var pickaxe_shard_text    : Label
 var inventory_slot_selected: int: set = update_selected_slot
 var inventory_slots       : Array[InventorySlot]
-
+var pickaxe_head
 func _ready() -> void:
 	stamina_progress_bar = $ProgressBar
 	jetpack_bar = $JetpackBar
 	gold_text = $GoldText
-	pickaxe_strength_text = $PickaxeStrengthText
 	pickaxe_shard_text    = $PickaxeShardText
+	pickaxe_head = $InventorySlots/PickaxeSlot/Background/Icon/PickaxeHead
 	for node in $InventorySlots.get_children():
 		if node is InventorySlot:
 			inventory_slots.append(node)
@@ -36,3 +35,7 @@ func update_selected_slot(new_slot: int) -> void:
 
 	for i in range(total):
 		inventory_slots[i].selected = (i == inventory_slot_selected)
+
+
+		
+		

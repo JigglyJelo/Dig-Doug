@@ -304,7 +304,6 @@ func update_shard_hud(new_shards: int):
 
 func update_strength_hud(new_strength: int):
 	pickaxe_strength = new_strength
-	Global.hud.pickaxe_strength_text.text = "Strength: " + str(pickaxe_strength)
 
 func handle_fall_damage(falling_velocity: float):
 	const THRESHOLD: float = 600.0
