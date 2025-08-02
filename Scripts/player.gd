@@ -38,6 +38,9 @@ var keys: int = 1
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
 
+var ladders_array   : Array[Node2D]
+var platforms_array : Array[Node2D]
+
 enum JUMP_UPGRADE {Single, Double, Jetpack}
 var jump_upgrade: JUMP_UPGRADE = JUMP_UPGRADE.Single
 var pickaxe_shards : int = 0: set = update_shard_hud
@@ -171,6 +174,19 @@ func pickaxe_click() -> void:
 		return
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
 	var ore : Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
+
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	for node in ladders_array:
+		if node.position.distance_to(cell_world_pos) < 1.0:
+			node.queue_free()
+			return 
+
+	for node in platforms_array:
+		if node.position.distance_to(cell_world_pos) < 1.0:
+			node.queue_free()
+			return  # Already a platform here
+
 	if tile_layer.get_cell_tile_data(cell) == null:
 		return
 	if is_surrounded(cell):
@@ -194,14 +210,16 @@ func place_ladder():
 
 	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
 
-	for node in tile_layer.get_parent().get_children():
-		if node is Node2D and node.position.distance_to(cell_world_pos) < 1.0 and node.scene_file_path == "res://Scenes/ladder.tscn":
+	for node in ladders_array:
+		if node.position.distance_to(cell_world_pos) < 1.0:
 			return  # Already a ladder here
 
 	var ladder: Node2D = load("res://Scenes/ladder.tscn").instantiate()
 	ladder.global_position = cell_world_pos
+	ladders_array.push_back(ladder)
 	tile_layer.get_parent().add_child(ladder)
 	ladders -= 1
+
 
 func place_platform():
 	var mouse_pos: Vector2 = get_global_mouse_position()
@@ -213,12 +231,13 @@ func place_platform():
 
 	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
 
-	for node in tile_layer.get_parent().get_children():
-		if node is Node2D and node.position.distance_to(cell_world_pos) < 1.0 and node.scene_file_path == "res://Scenes/platform.tscn":
+	for node in platforms_array:
+		if node.position.distance_to(cell_world_pos) < 1.0:
 			return  # Already a platform here
 
 	var platform: Node2D = load("res://Scenes/platform.tscn").instantiate()
 	platform.global_position = cell_world_pos
+	platforms_array.push_back(platform)
 	tile_layer.get_parent().add_child(platform)
 	platforms -= 1
 	
