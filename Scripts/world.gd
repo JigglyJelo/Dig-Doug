@@ -32,15 +32,15 @@ func _ready() -> void:
 	tile_map = get_node("TileMapLayer")
 	ores     = get_node("Ores")
 
-	for i in range(X_END):
+	#for i in range(X_END):
 		#generate_dirt_column(COLUMN_X + i, Y_START, Y_END)
-		generate_stone_column(COLUMN_X + i, Y_START, Y_END)
-		generate_core_column(COLUMN_X + i, Y_START, Y_END)
+		#generate_stone_column(COLUMN_X + i, Y_START, Y_END)
+		#generate_core_column(COLUMN_X + i, Y_START, Y_END)
 
 	generate_chests()
-	generate_gold()
 	generate_falling_rock()
 	generate_layer_one_patterns()
+	generate_gold()
 
 func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
 	for y in range(y_start, y_end + 1):
@@ -111,12 +111,16 @@ func generate_gold() -> void:
 	for i in range(gold_counter):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
 		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(0,3))
+		for cell in pattern.get_used_cells():
+			cell += coords
+			if tile_map.get_cell_tile_data(cell) == null:
+				tile_map.set_cell(coords, DIRT_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
 		ores.set_pattern(coords, pattern)
 
 func generate_layer_one_patterns() -> void:
 	for i in range(layer_one_patterns):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
-		var pattern : TileMapPattern = tile_map.tile_set.get_pattern(randi_range(0,10))
+		var pattern : TileMapPattern = tile_map.tile_set.get_pattern(randi_range(0,9))
 		tile_map.set_pattern(coords, pattern)
 		for cell in pattern.get_used_cells():
 			cell += coords
