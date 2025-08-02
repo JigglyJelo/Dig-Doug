@@ -25,7 +25,7 @@ var layer_two_chests : Array[Chest]
 var layer_three_chests : Array[Chest]
 var layer_four_chests : Array[Chest]
 @export var chest_counter : int = 5
-@export var min_chest_distance : int = 50
+@export var min_chest_distance : float = 50
 
 var gold_positions : Array[Vector2i]
 @export var gold_counter : int = 100
@@ -90,67 +90,47 @@ func reset_chests() -> void:
 func generate_chests() -> void:
 	layer_one_chests.clear()
 	chest_positions.clear()
+
 	if chest_counter == 0:
 		return
-	
-	# --- Step 0: Initialization ---
-	# The grid is the key to this algorithm's performance.
-	# Its cell size ensures we only have to check immediate neighbors.
-	var cell_size := min_chest_distance / sqrt(2.0)
-	var grid: Dictionary = {} # Key: grid coord (Vector2i), Value: chest pos (Vector2i)
-	var active_list: Array[Vector2i] = []
-	
-	# Define the bounding box for generation
+
+	# ↓ Relax the minimum spacing
+	var relaxed_min_dist: float = max(min_chest_distance / 2.0, 8.0)
+	var relaxed_min_dist_sq: float = relaxed_min_dist * relaxed_min_dist
+
 	var spawn_area := Rect2i(COLUMN_X, Y_START, X_END, Y_END - Y_START)
-	var min_dist_sq := min_chest_distance * min_chest_distance
+	var max_attempts := chest_counter * 50
+	var attempts := 0
 
-	# --- Step 1: Create the first point ---
-	# It must be within the spawn area
-	var first_point := Vector2i(
-		randi_range(spawn_area.position.x, spawn_area.end.x),
-		randi_range(spawn_area.position.y, spawn_area.end.y)
-	)
-	
-	active_list.append(first_point)
-	chest_positions.append(first_point)
-	grid[_world_to_grid(first_point, cell_size)] = first_point
+	while chest_positions.size() < chest_counter and attempts < max_attempts:
+		var x := randi_range(spawn_area.position.x, spawn_area.end.x)
+		var y := randi_range(spawn_area.position.y, spawn_area.end.y)
+		var candidate := Vector2i(x, y)
 
-	# --- Step 2: Main processing loop ---
-	# Keep going until we run out of places to spawn from OR we've placed enough chests.
-	while not active_list.is_empty() and chest_positions.size() < chest_counter:
-		var active_index := randi() % active_list.size()
-		var current_point := active_list[active_index]
-		var found_valid_sample_in_annulus := false
+		var too_close := false
+		for existing in chest_positions:
+			if candidate.distance_squared_to(existing) < relaxed_min_dist_sq:
+				too_close = true
+				break
 
-		# Try 'k' times to find a valid sample in the annulus around the current point
-		for i in range(K_SAMPLES_BEFORE_REJECTION):
-			# Generate a random candidate point in a ring shape
-			var angle := randf() * 2.0 * PI
-			var radius := randf_range(min_chest_distance, 2.0 * min_chest_distance)
-			var offset := Vector2(cos(angle), sin(angle)) * radius
-			var candidate := current_point + Vector2i(round(offset.x), round(offset.y))
+		if not too_close:
+			chest_positions.append(candidate)
 
-			# Validate the candidate
-			if spawn_area.has_point(candidate) and _is_valid_candidate(candidate, grid, cell_size, min_dist_sq):
-				# Success! Add the point to our lists and grid.
-				chest_positions.append(candidate)
-				active_list.append(candidate)
-				grid[_world_to_grid(candidate, cell_size)] = candidate
-				found_valid_sample_in_annulus = true
-				break # Exit the 'k' sample loop and process the next active point
+		attempts += 1
 
-		# If we couldn't find a valid point after 'k' tries, this active point is likely saturated.
-		# Remove it to prevent checking it again.
-		if not found_valid_sample_in_annulus:
-			active_list.remove_at(active_index)
-			
-	# --- Step 3: Instancing ---
-	# (Same as before)
+	# If we didn’t reach the count, just add random ones with **no spacing check**
+	while chest_positions.size() < chest_counter:
+		var x := randi_range(spawn_area.position.x, spawn_area.end.x)
+		var y := randi_range(spawn_area.position.y, spawn_area.end.y)
+		chest_positions.append(Vector2i(x, y))
+
+	# Instantiate chests
 	for pos in chest_positions:
-		var new_chest = CHEST.instantiate()
+		var new_chest := CHEST.instantiate()
 		new_chest.global_position = tile_map.to_global(tile_map.map_to_local(pos))
 		layer_one_chests.append(new_chest)
 		add_child(new_chest)
+
 
 func generate_gold() -> void:
 	for i in range(gold_counter):
