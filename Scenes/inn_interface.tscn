@@ -40,9 +40,9 @@ theme_override_fonts/font = ExtResource("1_q2fw8")
 text = "Yes"
 
 [node name="NoButton" type="Button" parent="."]
-offset_left = 406.0
+offset_left = 417.0
 offset_top = 138.0
-offset_right = 475.0
+offset_right = 486.0
 offset_bottom = 169.0
 theme = ExtResource("2_kim5y")
 theme_type_variation = &"FlatButton"
@@ -57,10 +57,21 @@ offset_right = 205.0
 offset_bottom = 162.0
 
 [node name="HSeparator2" type="HSeparator" parent="."]
-offset_left = 418.0
+offset_left = 429.0
 offset_top = 158.0
-offset_right = 458.0
+offset_right = 469.0
 offset_bottom = 162.0
+
+[node name="CloseButton" type="Button" parent="."]
+self_modulate = Color(1, 0, 0, 1)
+offset_left = 554.0
+offset_top = 40.0
+offset_right = 574.0
+offset_bottom = 62.0
+theme = ExtResource("2_kim5y")
+theme_type_variation = &"FlatButton"
+text = "X"
 
 [connection signal="pressed" from="YesButton" to="." method="_on_yes_button_pressed"]
 [connection signal="pressed" from="NoButton" to="." method="_on_no_button_pressed"]
+[connection signal="pressed" from="CloseButton" to="." method="_on_no_button_pressed"]

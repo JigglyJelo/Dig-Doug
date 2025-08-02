@@ -3,6 +3,10 @@ extends CanvasLayer
 func _ready() -> void:
 	update_texts()
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Escape"):
+		close_screen()
+
 func buy_ladder() -> void:
 	if Global.player.gold >= 10:
 		Global.player.ladders += 1
