@@ -1,21 +1,34 @@
 extends Interactable
+class_name Chest
 const CHEST_VALUE: int = 100
-const PICKAXE_SHARDS_TO_ADD = 20
+const PICKAXE_SHARDS_TO_ADD = 1
+var is_open: bool = false: set = set_open
+var ghost: Node2D = null
+var layer: int = 1
 
-func opened():
-	$ChestTop.texture = load("res://Sprites/Chest/ChestTopOpen.png")
-	$ChestTop.position.y = -16.0
-	$Area2D.queue_free()
-	Global.player.add_gold(CHEST_VALUE)
-	Global.player.key_used()
-	Global.player.pickaxe_shards += PICKAXE_SHARDS_TO_ADD
-	var ghost: Node2D = load("res://Scenes/ghost.tscn").instantiate()
-	ghost.global_position = Vector2(global_position.x,global_position.y - 32)
-	Global.game_scene.add_child(ghost)
+func set_open(new_open: bool):
+	is_open = new_open
+
+	if is_open:
+		$ChestTop.texture = load("res://Sprites/Chest/ChestTopOpen.png")
+		$ChestTop.position.y = -16
+		if Global.player.pickaxe_strength == layer:
+			Global.player.pickaxe_shards += PICKAXE_SHARDS_TO_ADD
+			# Only create ghost if not already present
+			if ghost == null:
+				ghost = load("res://Scenes/ghost.tscn").instantiate()
+				ghost.global_position = Vector2(global_position.x, global_position.y - 32)
+				Global.game_scene.add_child(ghost)
+		else:
+			Global.player.gold += CHEST_VALUE
+	else:
+		$ChestTop.texture = load("res://Sprites/Chest/ChestTop.png")
+		$ChestTop.position.y = -7
+		if ghost != null:
+			ghost.queue_free()
+			ghost = null
+			print("Deleting ghost")
 
 func interact() -> void:
-	if Global.player.keys > 0:
-		opened()
-	else:
-		#play sfx and display text saying no keys
-		pass
+	if not is_open:
+		is_open = true

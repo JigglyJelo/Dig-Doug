@@ -7,17 +7,27 @@ var start_delay: float = 1.0
 var step_delay: float = 0.1
 var step_timer: float = 0.0
 var start_delay_timer: float = 0.0
-const DAMAGE: int = 10
+var damage: int = 10*Global.player.pickaxe_strength
 
 func _physics_process(delta: float) -> void:
 	if start_delay_timer < start_delay:
 		start_delay_timer += delta
 		return
-	if(Global.player.global_position.y <= 0):
+	var distance: float = global_position.distance_to(Global.player.global_position)
+	var bonus_speed: float
+	if distance >= 500:
+		bonus_speed = 600
+	if distance >= 400:
+		bonus_speed = 300
+	elif distance >= 200:
+		bonus_speed = 100
+	elif distance >= 100:
+		bonus_speed = 50
+	if(Global.player.global_position.y <= 0 and Global.player.pickaxe_shards == Global.player.pickaxe_shards_needed_to_upgrade):
 		queue_free()
 	else:
-		global_position += (Global.player.global_position - global_position).normalized() * 50.0 * delta
+		global_position += (Global.player.global_position - global_position).normalized() * (50.0+bonus_speed) * delta
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		Global.player.stamina -= DAMAGE
+	if body.is_in_group("player") and start_delay_timer >= start_delay:
+		Global.player.stamina -= damage
