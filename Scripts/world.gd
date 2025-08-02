@@ -114,6 +114,8 @@ func generate_gold() -> void:
 func generate_falling_rock() -> void:
 	for i in range(falling_rock_counter):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
+		if tile_layer.get_cell_tile_data(cell) == null:
+			continue
 		tile_map.erase_cell(coords)
 		ores.erase_cell(coords)
 		var new_rock = FALLING_ROCK.instantiate()
