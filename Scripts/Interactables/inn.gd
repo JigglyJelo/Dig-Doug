@@ -1,9 +1,10 @@
 extends Interactable
+@export var COST_TO_REST : int = 5
 
 func _ready() -> void:
 	super._ready()
 	call_deferred("set_unbreakable_ground_below_me")
 	
 func interact() -> void:
-	print("Im sleeping all over the place")
-	Global.player.reset_stamina_at_surface(100)
+	Global.player.player_controllable = false
+	add_child(load("res://Scenes/inn_interface.tscn").instantiate())
