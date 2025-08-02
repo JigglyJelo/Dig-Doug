@@ -74,7 +74,7 @@ func generate_chests() -> void:
 		var local_positions: Array[Vector2i] = []
 		var relaxed_min_dist: float = max(min_chest_distance / 2.0, 8.0)
 		var relaxed_min_dist_sq: float = relaxed_min_dist * relaxed_min_dist
-		var spawn_area := Rect2i(COLUMN_X, Y_START, X_END, Y_END - Y_START)
+		var spawn_area := Rect2i(COLUMN_X + 1, Y_START, X_END - 1, Y_END - Y_START)
 		var max_attempts := count * 50
 		var attempts := 0
 
