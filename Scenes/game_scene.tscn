@@ -1,8 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://cuslfrjrohexq"]
+[gd_scene load_steps=8 format=3 uid="uid://cuslfrjrohexq"]
 
 [ext_resource type="Script" uid="uid://dco8l7xm1oqm8" path="res://Scripts/game_scene.gd" id="1_7iton"]
 [ext_resource type="PackedScene" uid="uid://dvk0iwl1vik42" path="res://Scenes/world.tscn" id="2_ikfsv"]
-[ext_resource type="PackedScene" uid="uid://cfo47r2vfnt5e" path="res://Scenes/chest.tscn" id="3_5dgvu"]
 [ext_resource type="PackedScene" uid="uid://dhk5e5sddasn7" path="res://Scenes/Buildings/Inn.tscn" id="4_uscyt"]
 [ext_resource type="PackedScene" uid="uid://76c860rgp3xo" path="res://Scenes/Buildings/Shop.tscn" id="5_4xiap"]
 [ext_resource type="PackedScene" uid="uid://wujct6w7tdwc" path="res://Scenes/HUD.tscn" id="6_wywco"]
@@ -13,10 +12,6 @@
 script = ExtResource("1_7iton")
 
 [node name="World" parent="." instance=ExtResource("2_ikfsv")]
-
-[node name="Chest" parent="." instance=ExtResource("3_5dgvu")]
-position = Vector2(387, -16)
-script = null
 
 [node name="Inn" parent="." instance=ExtResource("4_uscyt")]
 position = Vector2(2, 0)

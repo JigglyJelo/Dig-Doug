@@ -13,7 +13,7 @@ func _physics_process(delta: float) -> void:
 	if start_delay_timer < start_delay:
 		start_delay_timer += delta
 		return
-	if(Global.player.global_position.y <= 0):
+	if(Global.player.global_position.y <= 0 and Global.player.pickaxe_shards == Global.player.pickaxe_shards_needed_to_upgrade):
 		queue_free()
 	else:
 		global_position += (Global.player.global_position - global_position).normalized() * 50.0 * delta

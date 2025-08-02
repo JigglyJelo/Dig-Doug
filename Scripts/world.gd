@@ -20,6 +20,10 @@ const K_SAMPLES_BEFORE_REJECTION := 30
 var tile_map : TileMapDual
 var ores     : TileMapLayer
 var chest_positions : Array[Vector2i]
+var layer_one_chests : Array[Chest]
+var layer_two_chests : Array[Chest]
+var layer_three_chests : Array[Chest]
+var layer_four_chests : Array[Chest]
 @export var chest_counter : int = 5
 @export var min_chest_distance : int = 50
 
@@ -67,8 +71,24 @@ func generate_falling_rock() -> void:
 		new_rock.global_position = tile_map.to_global(tile_map.map_to_local(coords))
 		add_child(new_rock)
 		
+func reset_chests() -> void:
+	Global.player.pickaxe_shards = 0
+	match Global.player.pickaxe_strength:
+		1:
+			for chest: Chest in layer_one_chests:
+				chest.is_open = false
+		2:
+			for chest: Chest in layer_two_chests:
+				chest.is_open = false
+		3:
+			for chest: Chest in layer_three_chests:
+				chest.is_open = false
+		4:
+			for chest: Chest in layer_four_chests:
+				chest.is_open = false
 
 func generate_chests() -> void:
+	layer_one_chests.clear()
 	chest_positions.clear()
 	if chest_counter == 0:
 		return
@@ -108,7 +128,7 @@ func generate_chests() -> void:
 			var angle := randf() * 2.0 * PI
 			var radius := randf_range(min_chest_distance, 2.0 * min_chest_distance)
 			var offset := Vector2(cos(angle), sin(angle)) * radius
-			var candidate := current_point + Vector2i(offset)
+			var candidate := current_point + Vector2i(round(offset.x), round(offset.y))
 
 			# Validate the candidate
 			if spawn_area.has_point(candidate) and _is_valid_candidate(candidate, grid, cell_size, min_dist_sq):
@@ -128,7 +148,8 @@ func generate_chests() -> void:
 	# (Same as before)
 	for pos in chest_positions:
 		var new_chest = CHEST.instantiate()
-		new_chest.global_position = tile_map.map_to_local(pos)
+		new_chest.global_position = tile_map.to_global(tile_map.map_to_local(pos))
+		layer_one_chests.append(new_chest)
 		add_child(new_chest)
 
 func generate_gold() -> void:

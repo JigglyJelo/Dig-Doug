@@ -9,7 +9,7 @@ const MAX_JETPACK_FUEL: float = 100.0
 const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -600.0
-
+const SPAWN_POINT: Vector2 = Vector2(0,0)
 var break_range: float = 96.0
 const MAX_POSITIONS: int = 1000
 
@@ -33,13 +33,13 @@ var tile_layer: TileMapLayer
 @export var stamina_loss_per_block : int = 5
 var stamina : int = 100: set = update_stamina_bar
 
-var gold: int = 600: set = add_gold
-var keys: int = 1
+var gold: int = 99999999999999999: set = add_gold
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
 
 enum JUMP_UPGRADE {Single, Double, Jetpack}
 var jump_upgrade: JUMP_UPGRADE = JUMP_UPGRADE.Single
+var pickaxe_shards_needed_to_upgrade : int = 3
 var pickaxe_shards : int = 0: set = update_shard_hud
 var pickaxe_strength : int = 1: set = update_strength_hud
 var obtained_chest : bool = false
@@ -49,6 +49,7 @@ var ladder_overlap_count: int = 0
 var on_ladder: bool = false
 
 func _ready() -> void:
+	global_position = SPAWN_POINT
 	tile_layer = Global.world.tile_map
 
 func _physics_process(delta: float) -> void:
@@ -252,14 +253,6 @@ func add_gold(gold_increase: int):
 	gold = gold_increase
 	Global.hud.gold_text.text = str(gold)+"G"
 
-func add_key():
-	keys += 1
-	Global.hud.key_text.text = "Keys: " + str(keys)
-
-func key_used():
-	keys -= 1
-	Global.hud.key_text.text = "Keys: " + str(keys)
-
 func reset_stamina_at_surface(new_stamina: int = 100):
 	stamina = new_stamina
 	obtained_chest = false
@@ -281,3 +274,10 @@ func handle_fall_damage(falling_velocity: float):
 
 func player_death():
 	print("you have died!")
+	global_position = SPAWN_POINT
+	stamina = 100
+	ladders = 0
+	platforms = 0
+	Global.world.reset_chests()
+	gold /= 2
+	

@@ -685,6 +685,7 @@ pattern_1 = SubResource("TileMapPattern_5v1tr")
 
 [node name="World" type="Node"]
 script = ExtResource("1_8j60k")
+chest_counter = 6
 
 [node name="TileMapDual" type="TileMapLayer" parent="."]
 material = ExtResource("2_fo5ed")
