@@ -12,6 +12,42 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_armea")
 
+[node name="MusicLabel" type="Label" parent="."]
+layout_mode = 2
+offset_left = 215.0
+offset_top = 247.0
+offset_right = 273.0
+offset_bottom = 261.0
+theme_override_fonts/font = ExtResource("2_7xkbd")
+theme_override_font_sizes/font_size = 16
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="."]
+layout_mode = 2
+offset_left = 277.0
+offset_top = 245.0
+offset_right = 426.0
+offset_bottom = 261.0
+page = 49.0
+ticks_on_borders = true
+
+[node name="SoundLabel" type="Label" parent="."]
+offset_left = 215.0
+offset_top = 271.0
+offset_right = 273.0
+offset_bottom = 285.0
+theme_override_fonts/font = ExtResource("2_7xkbd")
+theme_override_font_sizes/font_size = 16
+text = "SOUND"
+
+[node name="SoundSlider" type="HSlider" parent="."]
+offset_left = 277.0
+offset_top = 269.0
+offset_right = 426.0
+offset_bottom = 285.0
+page = 49.0
+ticks_on_borders = true
+
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 0
 offset_right = 640.0
