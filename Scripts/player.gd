@@ -68,7 +68,10 @@ func handle_camera_movement(delta: float) -> void:
 	if cam_input != Vector2.ZERO:
 		camera_offset += cam_input * camera_move_speed * delta
 		$Camera2D.offset = camera_offset
-
+	if Input.is_action_just_pressed("DEBUGCameraZoomOut") and OS.is_debug_build():
+		$Camera2D.zoom *= .1
+	if Input.is_action_just_pressed("DEBUGCameraZoomIn") and OS.is_debug_build():
+		$Camera2D.zoom *= 10
 func _physics_process(delta: float) -> void:
 	handle_camera_movement(delta)
 	if not player_controllable:

@@ -29,7 +29,9 @@ var spawned_chests : Array[Chest] = []
 @export var layer_one_patterns : int = 10
 @export var layer_two_patterns : int = 10
 @export var layer_three_patterns : int = 10
-
+@export var soft_rock_patterns   : int = 10
+@export var hard_rock_patterns   : int = 10
+@export var molten_rock_patterns : int = 10
 func _ready() -> void:
 	tile_map = get_node("TileMapLayer")
 	ores     = get_node("Ores")
@@ -44,6 +46,9 @@ func _ready() -> void:
 	generate_layer_one_patterns()
 	generate_layer_two_patterns()
 	generate_layer_three_patterns()
+	generate_soft_rock()
+	generate_hard_rock()
+	generate_molten_rock()
 	generate_gold()
 
 func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
@@ -110,6 +115,41 @@ func generate_chests() -> void:
 			spawned_chests.append(new_chest)
 			chest_positions.append(pos)
 			add_child(new_chest)
+
+
+func generate_soft_rock() -> void:
+	for i in range(soft_rock_patterns):
+		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
+		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(4,9))
+		for cell in pattern.get_used_cells():
+			cell += coords
+			if tile_map.get_cell_tile_data(cell) != null:
+				tile_map.erase_cell(cell)
+				ores.erase_cell(cell)
+		ores.set_pattern(coords, pattern)
+
+func generate_hard_rock() -> void:
+	for i in range(hard_rock_patterns):
+		var coords := Vector2i(randi_range(COLUMN_X, X_END), 64 + randi_range(Y_START, Y_END))
+		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(10,15))
+		for cell in pattern.get_used_cells():
+			cell += coords
+			if tile_map.get_cell_tile_data(cell) != null:
+				tile_map.erase_cell(cell)
+				ores.erase_cell(cell)
+		ores.set_pattern(coords, pattern)
+
+func generate_molten_rock() -> void:
+	for i in range(molten_rock_patterns):
+		var coords := Vector2i(randi_range(COLUMN_X, X_END), 129 + randi_range(Y_START, Y_END))
+		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(16,24))
+		for cell in pattern.get_used_cells():
+			cell += coords
+			if tile_map.get_cell_tile_data(cell) != null:
+				tile_map.erase_cell(cell)
+				ores.erase_cell(cell)
+		ores.set_pattern(coords, pattern)
+
 
 func generate_gold() -> void:
 	for i in range(gold_counter):
