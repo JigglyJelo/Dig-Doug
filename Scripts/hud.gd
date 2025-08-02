@@ -8,6 +8,7 @@ var pickaxe_shard_text    : Label
 var inventory_slot_selected: int: set = update_selected_slot
 var inventory_slots       : Array[InventorySlot]
 var pickaxe_head
+var pause_menu : CanvasLayer
 func _ready() -> void:
 	stamina_progress_bar = $ProgressBar
 	jetpack_bar = $JetpackBar
@@ -36,6 +37,15 @@ func update_selected_slot(new_slot: int) -> void:
 	for i in range(total):
 		inventory_slots[i].selected = (i == inventory_slot_selected)
 
+func start_pause() -> void:
+	pause_menu = load("res://Scenes/pause_interface.tscn").instantiate()
+	hide()
+	pause_menu.visible = true
+	add_child(pause_menu)
+	get_tree().paused = true
 
+func end_pause() -> void:
+	show()
+	pause_menu.call_deferred("queue_free")
 		
 		

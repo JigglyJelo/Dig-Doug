@@ -73,9 +73,16 @@ func handle_camera_movement(delta: float) -> void:
 	if Input.is_action_just_pressed("DEBUGCameraZoomIn") and OS.is_debug_build():
 		$Camera2D.zoom *= 10
 func _physics_process(delta: float) -> void:
+
+	
+
 	handle_camera_movement(delta)
 	if not player_controllable:
 		return
+
+	if Input.is_action_just_pressed("Escape"):
+		Global.hud.start_pause()
+		get_tree().paused = true
 
 	var jump_pressed := Input.is_action_pressed("Jump")
 	var jump_just_pressed := Input.is_action_just_pressed("Jump")
