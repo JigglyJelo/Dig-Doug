@@ -171,6 +171,14 @@ func pickaxe_click() -> void:
 		return
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
 	var ore : Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
+
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	for node in tile_layer.get_parent().get_children():
+		if node is Node2D and node.position.distance_to(cell_world_pos) < 1.0 and (node.scene_file_path == "res://Scenes/ladder.tscn" or node.scene_file_path == "res://Scenes/platform.tscn"):
+			node.queue_free()
+			return
+
 	if tile_layer.get_cell_tile_data(cell) == null:
 		return
 	if is_surrounded(cell):
@@ -202,6 +210,7 @@ func place_ladder():
 	ladder.global_position = cell_world_pos
 	tile_layer.get_parent().add_child(ladder)
 	ladders -= 1
+
 
 func place_platform():
 	var mouse_pos: Vector2 = get_global_mouse_position()
