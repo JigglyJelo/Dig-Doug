@@ -9,19 +9,19 @@ const MAX_JETPACK_FUEL: float = 100.0
 const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -600.0
-const SPAWN_POINT: Vector2 = Vector2(128,0)
+const SPAWN_POINT: Vector2 = Vector2(864, 0)
 var break_range: float = 96.0
 const MAX_POSITIONS: int = 1000
 
 const COYOTE_TIME: float = 0.1
 const JUMP_BUFFER_TIME: float = 0.1
+
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 var was_in_air: bool = false
 var has_jumped: bool = false
 var jump_was_released_after_jump: bool = false
 var jetpack_started: bool = false
-var has_double_jumped: bool = false
 var player_controllable: bool = true
 
 var is_using_jetpack: bool = false
@@ -34,20 +34,24 @@ var tile_layer: TileMapLayer
 var max_stamina: int = 100: set = update_stamina_bar
 var stamina : int = max_stamina: set = update_stamina_bar
 
+# Upgrades
+var stamina_level: int = 1
+var range_level: int = 1
+var can_run: bool = false
+var jetpack_level: int = 0
+var compass_level: int = 0
 
-var gold: int = 99999999999999999: set = add_gold
+var gold: int = 99999999999999999: set = set_gold
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
 
-var ladders_array   : Array[Node2D]
-var platforms_array : Array[Node2D]
+var ladders_array: Array[Node2D]
+var platforms_array: Array[Node2D]
 
-enum JUMP_UPGRADE {Single, Double, Jetpack}
-var jump_upgrade: JUMP_UPGRADE = JUMP_UPGRADE.Single
-var pickaxe_shards_needed_to_upgrade : int = 3
-var pickaxe_shards : int = 0: set = update_shard_hud
-var pickaxe_strength : int = 1: set = update_strength_hud
-var obtained_chest : bool = false
+var pickaxe_shards_needed_to_upgrade: int = 3
+var pickaxe_shards: int = 0: set = update_shard_hud
+var pickaxe_strength: int = 1: set = update_strength_hud
+var obtained_chest: bool = false
 
 # Ladder climbing
 var ladder_overlap_count: int = 0
@@ -69,6 +73,7 @@ func _physics_process(delta: float) -> void:
 	handle_camera_movement(delta)
 	if not player_controllable:
 		return
+
 	var jump_pressed := Input.is_action_pressed("Jump")
 	var jump_just_pressed := Input.is_action_just_pressed("Jump")
 	var jump_just_released := Input.is_action_just_released("Jump")
@@ -84,33 +89,30 @@ func _physics_process(delta: float) -> void:
 			has_jumped = false
 			jump_was_released_after_jump = false
 			jetpack_started = false
-			has_double_jumped = false
 		was_in_air = false
 		coyote_timer = COYOTE_TIME
 
 	if jump_just_pressed:
 		jump_buffer_timer = JUMP_BUFFER_TIME
 
-	if jump_buffer_timer > 0.0:
-		var can_jump := coyote_timer > 0.0 or (jump_upgrade == JUMP_UPGRADE.Double and not has_double_jumped)
-		if can_jump and not on_ladder:
-			velocity.y = JUMP_VELOCITY
-			jump_buffer_timer = 0.0
-			has_jumped = true
-			jump_was_released_after_jump = false
-			jetpack_started = false
-			if coyote_timer <= 0.0:
-				has_double_jumped = true
-			coyote_timer = 0.0
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0 and not on_ladder:
+		velocity.y = JUMP_VELOCITY
+		jump_buffer_timer = 0.0
+		has_jumped = true
+		jump_was_released_after_jump = false
+		jetpack_started = false
+		coyote_timer = 0.0
 
 	if has_jumped and jump_just_released:
 		jump_was_released_after_jump = true
 
+	var released_or_fell_off := jump_was_released_after_jump or (!has_jumped and !is_on_floor())
+
 	var can_jetpack := (
-		jump_upgrade == JUMP_UPGRADE.Jetpack and
+		jetpack_level > 0 and
 		!is_on_floor() and
 		jump_pressed and
-		jump_was_released_after_jump and
+		released_or_fell_off and
 		!jetpack_started and
 		jetpack_fuel > 0.0
 	)
@@ -123,8 +125,10 @@ func _physics_process(delta: float) -> void:
 		is_using_jetpack = true
 		velocity.y += JETPACK_FORCE * delta
 		update_jetpack_bar(jetpack_fuel - JETPACK_CONSUMPTION_RATE * delta)
-	elif is_on_floor() and jetpack_fuel < MAX_JETPACK_FUEL:
-		update_jetpack_bar(jetpack_fuel + JETPACK_RECHARGE_RATE * delta)
+	elif is_on_floor():
+		var max_fuel := MAX_JETPACK_FUEL + (jetpack_level - 1) * 50.0
+		if jetpack_fuel < max_fuel:
+			update_jetpack_bar(jetpack_fuel + JETPACK_RECHARGE_RATE * delta)
 
 	if on_ladder:
 		velocity.y = 0.0
@@ -187,8 +191,7 @@ func pickaxe_click() -> void:
 	if mouse_pos.distance_squared_to(global_position) > break_range * break_range:
 		return
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
-	var ore : Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
-
+	var ore: Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
 	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
 
 	for ladder in ladders_array:
@@ -201,7 +204,7 @@ func pickaxe_click() -> void:
 		if platform.position.distance_to(cell_world_pos) < 1.0:
 			platforms_array.erase(platform)
 			platform.queue_free()
-			return  # Already a platform here
+			return
 
 	if tile_layer.get_cell_tile_data(cell) == null:
 		return
@@ -225,17 +228,15 @@ func place_ladder():
 		return
 
 	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
-
 	for node in ladders_array:
 		if node.position.distance_to(cell_world_pos) < 1.0:
-			return  # Already a ladder here
+			return
 
 	var ladder: Node2D = load("res://Scenes/ladder.tscn").instantiate()
 	ladder.global_position = cell_world_pos
 	ladders_array.push_back(ladder)
 	tile_layer.get_parent().add_child(ladder)
 	ladders -= 1
-
 
 func place_platform():
 	var mouse_pos: Vector2 = get_global_mouse_position()
@@ -246,10 +247,9 @@ func place_platform():
 		return
 
 	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
-
 	for node in platforms_array:
 		if node.position.distance_to(cell_world_pos) < 1.0:
-			return  # Already a platform here
+			return
 
 	var platform: Node2D = load("res://Scenes/platform.tscn").instantiate()
 	platform.global_position = cell_world_pos
@@ -260,7 +260,7 @@ func place_platform():
 func update_platform_count(new_platform_count: int) -> void:
 	platforms = new_platform_count
 	Global.hud.inventory_slots[2].counter.text = str(platforms)
-	
+
 func update_ladder_count(new_ladder_count: int) -> void:
 	ladders = new_ladder_count
 	Global.hud.inventory_slots[1].counter.text = str(ladders)
@@ -281,12 +281,14 @@ func update_stamina_bar(new_stamina: int):
 		player_death()
 
 func update_jetpack_bar(new_fuel: float):
-	jetpack_fuel = clamp(new_fuel, 0.0, MAX_JETPACK_FUEL)
+	var max_fuel := MAX_JETPACK_FUEL + (jetpack_level - 1) * 50.0
+	jetpack_fuel = clamp(new_fuel, 0.0, max_fuel)
+	Global.hud.jetpack_bar.max_value = max_fuel
 	Global.hud.jetpack_bar.value = jetpack_fuel
 
-func add_gold(gold_increase: int):
-	gold = gold_increase
-	Global.hud.gold_text.text = str(gold)+"G"
+func set_gold(new_gold: int):
+	gold = new_gold
+	Global.hud.gold_text.text = str(gold) + "G"
 
 func reset_stamina_at_surface(new_stamina: int = 100):
 	stamina = new_stamina
@@ -315,4 +317,3 @@ func player_death():
 	platforms = 0
 	Global.world.reset_chests()
 	gold /= 2
-	

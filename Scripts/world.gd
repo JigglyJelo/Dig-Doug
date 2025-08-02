@@ -14,7 +14,7 @@ const FALLING_ROCK = preload("res://Scenes/falling_rock.tscn")
 const Y_START := 0
 const Y_END := 16 * 4
 const COLUMN_X := 0
-const X_END = 100
+const X_END = 82
 const K_SAMPLES_BEFORE_REJECTION := 30
 
 var tile_map : TileMapDual

@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-
+func _ready() -> void:
+	update_texts()
 
 func buy_ladder() -> void:
 	if Global.player.gold >= 10:
@@ -14,14 +15,10 @@ func buy_platform() -> void:
 
 func upgrade_jump() -> void:
 	if Global.player.gold >= 300:
-		if Global.player.jump_upgrade != Player.JUMP_UPGRADE.Jetpack:
-			Global.player.jump_upgrade += 1
-			if Global.player.jump_upgrade == Player.JUMP_UPGRADE.Jetpack:
-				Global.hud.jetpack_bar.visible = true
-				$UpgradeText/JumpText.text = "MAXED OUT"
-			elif Global.player.jump_upgrade == Player.JUMP_UPGRADE.Double:
-				$UpgradeText/JumpText.text = "Jetpack"
-			Global.player.gold -= 300
+		Global.player.jetpack_level += 1
+		Global.hud.jetpack_bar.visible = true
+		update_texts()
+		Global.player.gold -= 300
 
 func upgrade_mining_range() -> void:
 	if Global.player.gold >= 300:
@@ -36,3 +33,6 @@ func upgrade_stamina() -> void:
 func close_screen() -> void:
 	Global.player.player_controllable = true
 	queue_free()
+	
+func update_texts() -> void:
+	$UpgradeText/JumpText.text = "Jetpack Level: " + str(Global.player.jetpack_level)

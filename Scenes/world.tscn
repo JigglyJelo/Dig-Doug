@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://dvk0iwl1vik42"]
+[gd_scene load_steps=28 format=3 uid="uid://dvk0iwl1vik42"]
 
 [ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://Scripts/world.gd" id="1_8j60k"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="2_fo5ed"]
@@ -683,6 +683,12 @@ sources/20 = SubResource("TileSetAtlasSource_0pcbe")
 pattern_0 = SubResource("TileMapPattern_k7acu")
 pattern_1 = SubResource("TileMapPattern_5v1tr")
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_c5t2i"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7yui6"]
+normal = Vector2(-1, 0)
+
 [node name="World" type="Node"]
 script = ExtResource("1_8j60k")
 chest_counter = 6
@@ -696,3 +702,15 @@ metadata/_custom_type_script = "uid://cjk8nronimk5r"
 
 [node name="Ores" type="TileMapLayer" parent="."]
 tile_set = SubResource("TileSet_0fj1v")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="."]
+position = Vector2(32, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBoundary"]
+shape = SubResource("WorldBoundaryShape2D_c5t2i")
+
+[node name="RightBoundary" type="StaticBody2D" parent="."]
+position = Vector2(2592, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
+shape = SubResource("WorldBoundaryShape2D_7yui6")

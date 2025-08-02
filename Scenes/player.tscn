@@ -18,3 +18,5 @@ shape = SubResource("RectangleShape2D_onrkg")
 texture = ExtResource("1_4flbx")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+limit_left = 32
+limit_right = 2592
