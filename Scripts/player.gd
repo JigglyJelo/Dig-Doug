@@ -177,14 +177,16 @@ func pickaxe_click() -> void:
 
 	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
 
-	for node in ladders_array:
-		if node.position.distance_to(cell_world_pos) < 1.0:
-			node.queue_free()
-			return 
+	for ladder in ladders_array:
+		if ladder.position.distance_to(cell_world_pos) < 1.0:
+			ladders_array.erase(ladder)
+			ladder.queue_free()
+			return
 
-	for node in platforms_array:
-		if node.position.distance_to(cell_world_pos) < 1.0:
-			node.queue_free()
+	for platform in platforms_array:
+		if platform.position.distance_to(cell_world_pos) < 1.0:
+			platforms_array.erase(platform)
+			platform.queue_free()
 			return  # Already a platform here
 
 	if tile_layer.get_cell_tile_data(cell) == null:
