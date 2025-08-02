@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 func _ready() -> void:
-	var stamina_missing : int = 100 - Global.player.stamina
+	var stamina_missing : int = Global.player.max_stamina - Global.player.stamina
 	$PriceLabel.text = "Price: " + str(stamina_missing) + "G"
 
 func _on_yes_button_pressed() -> void:

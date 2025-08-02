@@ -50,7 +50,7 @@ var platforms_array: Array[Node2D]
 
 var pickaxe_shards_needed_to_upgrade: int = 3
 var pickaxe_shards: int = 0: set = update_shard_hud
-var pickaxe_strength: int = 1: set = update_strength_hud
+var pickaxe_strength: int = 0: set = update_strength_hud
 var obtained_chest: bool = false
 
 # Ladder climbing
@@ -208,6 +208,9 @@ func pickaxe_click() -> void:
 
 	if tile_layer.get_cell_tile_data(cell) == null:
 		return
+	var cella := tile_layer.local_to_map(tile_layer.to_local(get_global_mouse_position()))
+	var source := tile_layer.get_cell_source_id(cell)
+	print("Tile at", cella, "has source ID:", source)
 	if is_surrounded(cell):
 		return
 	if tile_layer.get_cell_source_id(cell) > pickaxe_strength:

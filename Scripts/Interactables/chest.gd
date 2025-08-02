@@ -4,7 +4,7 @@ const CHEST_VALUE: int = 100
 const PICKAXE_SHARDS_TO_ADD = 1
 var is_open: bool = false: set = set_open
 var ghost: Node2D = null
-var layer: int = 1
+var layer: int = 0
 
 func set_open(new_open: bool):
 	is_open = new_open

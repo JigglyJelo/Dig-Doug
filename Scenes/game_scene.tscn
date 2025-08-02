@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cuslfrjrohexq"]
+[gd_scene load_steps=9 format=3 uid="uid://cuslfrjrohexq"]
 
 [ext_resource type="Script" uid="uid://dco8l7xm1oqm8" path="res://Scripts/game_scene.gd" id="1_7iton"]
 [ext_resource type="PackedScene" uid="uid://dvk0iwl1vik42" path="res://Scenes/world.tscn" id="2_ikfsv"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://76c860rgp3xo" path="res://Scenes/Buildings/Shop.tscn" id="5_4xiap"]
 [ext_resource type="PackedScene" uid="uid://wujct6w7tdwc" path="res://Scenes/HUD.tscn" id="6_wywco"]
 [ext_resource type="PackedScene" uid="uid://caasmit4jh68k" path="res://Scenes/Buildings/Blacksmith.tscn" id="7_ldntv"]
+[ext_resource type="PackedScene" uid="uid://cfo47r2vfnt5e" path="res://Scenes/chest.tscn" id="8_7iton"]
 [ext_resource type="PackedScene" uid="uid://cio78lt717t61" path="res://Scenes/falling_rock.tscn" id="8_w8jfd"]
 
 [node name="GameScene" type="Node"]
@@ -26,3 +27,12 @@ position = Vector2(1536, 0)
 
 [node name="FallingRock" parent="." instance=ExtResource("8_w8jfd")]
 position = Vector2(304, -153)
+
+[node name="Chest" parent="." instance=ExtResource("8_7iton")]
+position = Vector2(859, 105)
+
+[node name="Chest2" parent="." instance=ExtResource("8_7iton")]
+position = Vector2(946, 112)
+
+[node name="Chest3" parent="." instance=ExtResource("8_7iton")]
+position = Vector2(1038, 118)

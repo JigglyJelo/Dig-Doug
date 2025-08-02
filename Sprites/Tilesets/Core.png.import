@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1yi5p6kgt6ab"
-path="res://.godot/imported/LapisTileMap.png-655123d3694cd7505ab1d4b376b86cfc.ctex"
+uid="uid://dr35oksklkn7f"
+path="res://.godot/imported/Core.png-6f41b04ae42819988289d9a5ed245923.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Tilesets/LapisTileMap.png"
-dest_files=["res://.godot/imported/LapisTileMap.png-655123d3694cd7505ab1d4b376b86cfc.ctex"]
+source_file="res://Sprites/Tilesets/Core.png"
+dest_files=["res://.godot/imported/Core.png-6f41b04ae42819988289d9a5ed245923.ctex"]
 
 [params]
 

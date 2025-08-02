@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qs8kipt1kdol"
-path="res://.godot/imported/DirtStoneTileMap.png-77446fdcff6e05560fcc8eb5c9ade252.ctex"
+uid="uid://b6sjvugg1tkc2"
+path="res://.godot/imported/Stone.png-de7bc0c4aca156144db8db747f576473.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Tilesets/DirtStoneTileMap.png"
-dest_files=["res://.godot/imported/DirtStoneTileMap.png-77446fdcff6e05560fcc8eb5c9ade252.ctex"]
+source_file="res://Sprites/Tilesets/Stone.png"
+dest_files=["res://.godot/imported/Stone.png-de7bc0c4aca156144db8db747f576473.ctex"]
 
 [params]
 
