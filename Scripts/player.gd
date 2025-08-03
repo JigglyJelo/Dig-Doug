@@ -6,14 +6,14 @@ const JUMP_VELOCITY: float = -300.0
 const GRAVITY: float = 1000.0
 const TERMINAL_VELOCITY = GRAVITY * 2
 const BASE_JETPACK_FUEL: float = 15.0  # Starting fuel at level 1
-const JETPACK_FUEL_PER_LEVEL: float = 10.0  # Additional fuel per level
+const JETPACK_FUEL_PER_LEVEL: float = 15.0  # Additional fuel per level
 const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -400.0
 const SPAWN_POINT: Vector2 = Vector2(864, -128)
 var break_range: float = 96.0
 const MAX_POSITIONS: int = 1000
-const MAX_JETPACK_ASCENT_SPEED: float = -150.0
+const MAX_JETPACK_ASCENT_SPEED: float = -225.0
 const COYOTE_TIME: float = 0.1
 const JUMP_BUFFER_TIME: float = 0.1
 
@@ -46,7 +46,7 @@ var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
 
-var gold: int = 3000000: set = set_gold
+var gold: int = 0: set = set_gold
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
 var dynamite: int = 0: set = update_dynamite_count
@@ -168,7 +168,6 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_released("Scroll Up"):
 		Global.hud.inventory_slot_selected += 1
-		pickaxe_shards += 1
 	elif Input.is_action_just_released("Scroll Down"):
 		Global.hud.inventory_slot_selected -= 1
 	
