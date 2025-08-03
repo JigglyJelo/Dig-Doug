@@ -19,7 +19,7 @@ func set_open(new_open: bool):
 				Global.music.play_song(Music.MusicEnum.Chase)
 				ghost = load("res://Scenes/ghost.tscn").instantiate()
 				ghost.global_position = Vector2(global_position.x, global_position.y - 32)
-				if layer > 1:
+				if layer >= 1:
 					ghost.tile_breaker = true
 				Global.game_scene.add_child(ghost)
 		else:
