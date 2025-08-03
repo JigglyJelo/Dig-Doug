@@ -2,7 +2,7 @@ extends Ghost
 
 func _ready() -> void:
 	tile_breaker = true
-	damage = 200
+	damage = 0
 
 func _physics_process(delta: float) -> void:
 	if start_delay_timer < start_delay:
@@ -19,9 +19,10 @@ func _physics_process(delta: float) -> void:
 	elif distance >= 100:
 		bonus_speed = 100
 	var movement_vector
-	if(Global.player.global_position.y <= -128 and Global.player.pickaxe_shards >= Global.player.pickaxe_shards_needed_to_upgrade):
+	if Global.player.global_position.y <= -128:
 		queue_free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
+		Global.world.add_child(load("res://Scenes/win_interface.tscn").instantiate())
 		return
 	else:
 		global_position += (Global.player.global_position - global_position).normalized() * (50.0+bonus_speed) * delta

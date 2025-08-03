@@ -1,8 +1,5 @@
 extends Chest
 
-func _ready() -> void:
-	layer = 3
-
 func set_open(new_open: bool):
 	is_open = new_open
 
@@ -16,8 +13,7 @@ func set_open(new_open: bool):
 				Global.music.play_song(Music.MusicEnum.Chase)
 				ghost = load("res://Scenes/super_ghost.tscn").instantiate()
 				ghost.global_position = Vector2(global_position.x, global_position.y - 32)
-				if layer > 1:
-					ghost.tile_breaker = true
+				ghost.tile_breaker = true
 				Global.game_scene.add_child(ghost)
 	else:
 		$ChestTop.texture = load("res://Sprites/Chest/ChestTop.png")
@@ -26,7 +22,3 @@ func set_open(new_open: bool):
 			ghost.queue_free()
 			ghost = null
 			print("Deleting ghost")
-
-func interact() -> void:
-	if not is_open:
-		is_open = true
