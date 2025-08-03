@@ -17,6 +17,11 @@ func buy_platform() -> void:
 		Global.player.platforms += 1
 		Global.player.gold -= 10
 
+func buy_dynamite() -> void:
+	if Global.player.gold >= 50:
+		Global.player.dynamite += 1
+		Global.player.gold -= 50
+
 func upgrade_jump() -> void:
 	if Global.player.gold >= 300:
 		Global.player.jetpack_level += 1
