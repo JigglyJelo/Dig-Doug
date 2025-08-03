@@ -65,6 +65,8 @@ var on_ladder: bool = false
 var camera_move_speed: float = 200.0
 var camera_offset: Vector2 = Vector2.ZERO
 
+@onready var hat = $Hat
+
 func _ready() -> void:
 	global_position = SPAWN_POINT
 	tile_layer = Global.world.tile_map
@@ -189,6 +191,7 @@ func _physics_process(delta: float) -> void:
 
 	if jump_buffer_timer > 0.0:
 		jump_buffer_timer -= delta
+	hat.flip_h = true if velocity.x < 0 else false
 
 func enter_ladder():
 	ladder_overlap_count += 1
