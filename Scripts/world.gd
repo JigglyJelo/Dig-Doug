@@ -151,6 +151,7 @@ func generate_chests() -> void:
 	if layer_ones < 3 or layer_twos < 4 or layer_threes < 5:
 		print("NOT ENOUGH CHESTS")
 		Global.game_scene.get_parent().switch_worlds(Global.game_scene.get_parent().world_id.MAIN_MENU)
+		return
 	var super_chest: Chest = load("res://Scenes/final_chest.tscn").instantiate()
 	super_chest.layer = 3
 	super_chest.global_position = Vector2(1760,8800)
