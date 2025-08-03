@@ -44,6 +44,9 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iocvm"]
 radius = 6.0
 
+[sub_resource type="Animation" id="Animation_1khne"]
+length = 0.001
+
 [sub_resource type="Animation" id="Animation_ujmlp"]
 resource_name = "exploding"
 length = 4.0
@@ -75,9 +78,6 @@ tracks/1/keys = {
 "method": &"explode"
 }]
 }
-
-[sub_resource type="Animation" id="Animation_1khne"]
-length = 0.001
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1khne"]
 _data = {

@@ -52,7 +52,10 @@ func explode() -> void:
 				if world_ores.get_cell_source_id(current_tile_coords) != -1 and Global.player.pickaxe_strength >= world_ores.get_cell_source_id(current_tile_coords):
 					world_ores.erase_cell(current_tile_coords)
 
-					
+	var player_global_position = Global.player.global_position
+	if explosion_center_global.distance_to(player_global_position) <= EXPLOSION_RADIUS:
+		print("Player just ate a dynamite!")
+		Global.player.stamina -= 100 # 100 damage
 	
 	var ladders_to_remove = []
 	# Iterate over a copy of the array or collect items to remove first for safe deletion

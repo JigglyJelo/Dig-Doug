@@ -2,6 +2,9 @@ extends CanvasLayer
 
 func _ready() -> void:
 	update_texts()
+	if Global.player.stamina_level >= 10: set_stamina_ui_maxxed()
+	if Global.player.mining_range_level >= 10: set_range_ui_maxxed()
+	if Global.player.jetpack_level >= 10: set_jetpack_ui_maxxed()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Escape"):
@@ -23,25 +26,40 @@ func buy_dynamite() -> void:
 		Global.player.gold -= 50
 
 func upgrade_jump() -> void:
-	if Global.player.gold >= 300:
+	if Global.player.gold >= 300 and Global.player.jetpack_level < 10:
 		Global.player.jetpack_level += 1
 		Global.hud.jetpack_bar.visible = true
 		update_texts()
 		Global.player.gold -= 300
+	if Global.player.jetpack_level >= 10: set_jetpack_ui_maxxed()
 
 func upgrade_mining_range() -> void:
-	if Global.player.gold >= 300:
+	if Global.player.gold >= 300 and Global.player.mining_range_level < 10:
+		Global.player.mining_range_level += 1
 		Global.player.gold -= 300
-		Global.player.break_range += 100
+	if Global.player.mining_range_level >= 10: set_range_ui_maxxed()
 
 func upgrade_stamina() -> void:
 	if Global.player.gold >= 300 and Global.player.stamina_level < 10:
 		Global.player.stamina_level += 1
 		Global.player.gold -= 300
-
+	if Global.player.stamina_level >= 10: set_stamina_ui_maxxed()
+		
 func close_screen() -> void:
 	Global.player.player_controllable = true
 	queue_free()
 	
+func set_stamina_ui_maxxed() -> void:
+	$UpgradeText/StaminaText/BuyButton.text = "Maxed!"
+	$UpgradeText/StaminaText/BuyButton.disabled = true
+
+func set_range_ui_maxxed() -> void:
+	$UpgradeText/RangeText/BuyButton.text = "Maxed!"
+	$UpgradeText/RangeText/BuyButton.disabled = true
+
+func set_jetpack_ui_maxxed() -> void:
+	$UpgradeText/JumpText/BuyButton.text = "Maxed!"
+	$UpgradeText/JumpText/BuyButton.disabled = true
+
 func update_texts() -> void:
 	$UpgradeText/JumpText.text = "Jetpack Level: " + str(Global.player.jetpack_level)
