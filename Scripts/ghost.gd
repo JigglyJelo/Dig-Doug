@@ -7,7 +7,7 @@ var start_delay: float = 1.0
 var step_delay: float = 0.1
 var step_timer: float = 0.0
 var start_delay_timer: float = 0.0
-var damage: int = 30*(Global.player.pickaxe_strength+1)
+var damage: int = 34*(Global.player.pickaxe_strength+1)
 
 var tile_breaker : bool = false
 
@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 		bonus_speed = 100
 	elif distance >= 100:
 		bonus_speed = 50
-	if(Global.player.global_position.y <= 0 and Global.player.pickaxe_shards >= Global.player.pickaxe_shards_needed_to_upgrade):
+	if(Global.player.global_position.y <= -128 and Global.player.pickaxe_shards >= Global.player.pickaxe_shards_needed_to_upgrade):
 		queue_free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
 	else:

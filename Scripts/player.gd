@@ -9,7 +9,7 @@ const MAX_JETPACK_FUEL: float = 100.0
 const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -600.0
-const SPAWN_POINT: Vector2 = Vector2(864, 0)
+const SPAWN_POINT: Vector2 = Vector2(864, -128)
 var break_range: float = 96.0
 const MAX_POSITIONS: int = 1000
 

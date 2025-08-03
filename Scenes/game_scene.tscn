@@ -14,13 +14,13 @@ script = ExtResource("1_7iton")
 [node name="World" parent="." instance=ExtResource("2_ikfsv")]
 
 [node name="Inn" parent="." instance=ExtResource("4_uscyt")]
-position = Vector2(800, 0)
+position = Vector2(800, -128)
 
 [node name="Shop" parent="." instance=ExtResource("5_4xiap")]
-position = Vector2(1184, 0)
+position = Vector2(1184, -128)
 
 [node name="Blacksmith" parent="." instance=ExtResource("7_ldntv")]
-position = Vector2(1536, 0)
+position = Vector2(1536, -128)
 
 [node name="HUD" parent="." instance=ExtResource("6_wywco")]
 
