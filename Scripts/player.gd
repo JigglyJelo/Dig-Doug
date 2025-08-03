@@ -41,7 +41,7 @@ var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
 
-var gold: int = 99999999999999999: set = set_gold
+var gold: int = 0: set = set_gold
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
 var dynamite: int = 0: set = update_dynamite_count
@@ -227,8 +227,11 @@ func pickaxe_click() -> void:
 		return
 	tile_layer.erase_cell(cell)
 	if Global.world.ores.get_cell_tile_data(ore) != null and pickaxe_strength >= Global.world.ores.get_cell_source_id(ore):
-		if Global.world.ores.get_cell_source_id(ore) == 1:
-			gold += 1
+		if Global.world.ores.get_cell_source_id(ore) == 0:
+			var base_value := 10
+			var depth_bonus := int(pow(cell.y / 32.0, 1.2))  # adjust 32.0 to match your tile size
+			print(cell.y)
+			gold += base_value + depth_bonus
 		Global.world.ores.erase_cell(ore)
 	stamina -= stamina_loss_per_block
 
