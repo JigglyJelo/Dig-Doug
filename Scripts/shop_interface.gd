@@ -120,7 +120,7 @@ func update_texts() -> void:
 		set_stamina_ui_maxxed()
 
 	# Stamina per Block
-	$UpgradeText/StaminaBlockText.text = "Stamina/Block Level: " + str(Global.player.stamina_block_level)
+	$UpgradeText/StaminaBlockText.text = "Less stamina to mine\nLevel: " + str(Global.player.stamina_block_level)
 	if Global.player.stamina_block_level < 5:
 		var price: int = stamina_block_prices[Global.player.stamina_block_level]
 		$UpgradeText/StaminaBlockText/BuyButton.text = "Buy (" + str(price) + "G)"

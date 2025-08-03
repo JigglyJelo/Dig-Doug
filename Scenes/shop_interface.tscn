@@ -28,7 +28,7 @@ offset_left = -26.0
 offset_top = 48.0
 offset_right = 104.0
 offset_bottom = 71.0
-text = "Double Jump"
+text = "Jetpack"
 label_settings = ExtResource("1_t8rnt")
 
 [node name="BuyButton" type="Button" parent="UpgradeText/JumpText"]
@@ -85,22 +85,21 @@ text = "Buy: 200G"
 
 [node name="StaminaBlockText" type="Label" parent="UpgradeText"]
 layout_mode = 0
-offset_left = -42.0
-offset_top = 218.0
-offset_right = 124.0
-offset_bottom = 249.0
-text = "Decrease 
-Stamina per 
-blockbreak"
+offset_left = -66.0
+offset_top = 212.0
+offset_right = 143.0
+offset_bottom = 243.0
+text = "Lose less stamina
+from mining"
 label_settings = ExtResource("1_t8rnt")
 horizontal_alignment = 1
 
 [node name="BuyButton" type="Button" parent="UpgradeText/StaminaBlockText"]
 layout_mode = 0
-offset_left = 25.0
-offset_top = 48.0
-offset_right = 129.0
-offset_bottom = 79.0
+offset_left = 48.0
+offset_top = 31.0
+offset_right = 154.0
+offset_bottom = 62.0
 theme = ExtResource("3_j7nf8")
 theme_type_variation = &"FlatButton"
 text = "Buy: 500G"
