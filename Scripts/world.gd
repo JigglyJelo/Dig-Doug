@@ -92,6 +92,11 @@ func generate_chests() -> void:
 			var y := randi_range(spawn_area.position.y, spawn_area.end.y - 1)
 			var candidate := Vector2i(x, y + y_offset)
 
+			if tile_map.get_cell_source_id(Vector2i(candidate.x, candidate.y + 32)) > i and tile_map.get_cell_tile_data(Vector2i(candidate.x, candidate.y + 32)) != null:
+				print("A chest has attempted to spawn on a tile that is stronger than itself!")
+				break
+				
+
 			var too_close := false
 			for existing in local_positions:
 				if candidate.distance_squared_to(existing) < relaxed_min_dist_sq:
