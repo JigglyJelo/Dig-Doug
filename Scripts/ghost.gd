@@ -30,9 +30,10 @@ func _physics_process(delta: float) -> void:
 		bonus_speed = 50
 	
 	var movement_vector
-	if(Global.player.global_position.y <= -128 and Global.player.pickaxe_shards >= Global.player.pickaxe_shards_needed_to_upgrade):
+	if Global.player.global_position.y <= -128:
 		queue_free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
+		return
 	else:
 		movement_vector = (Global.player.global_position - global_position).normalized()
 		global_position += movement_vector * (50.0+bonus_speed) * delta

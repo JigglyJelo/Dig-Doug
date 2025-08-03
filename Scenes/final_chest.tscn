@@ -8,6 +8,7 @@
 size = Vector2(30, 23)
 
 [node name="FINALChest" type="Node2D"]
+scale = Vector2(2, 2)
 script = ExtResource("1_30252")
 
 [node name="Area2D" type="Area2D" parent="."]

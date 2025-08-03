@@ -87,18 +87,27 @@ func generate_chests() -> void:
 		var max_attempts := count * 50
 		var attempts := 0
 
+		# 🧠 Layer-specific Y limit
+		var y_max := Y_END * 0.75
+		if i == 0:
+			y_max= Y_END * 0.75
+		if i == 1:
+			y_max = Y_END * 0.85
+		elif i == 2:
+			y_max = Y_END
+
 		while local_positions.size() < count and attempts < max_attempts:
 			var x := randi_range(spawn_area.position.x, spawn_area.end.x - 1)
-			var y := randi_range(spawn_area.position.y, spawn_area.end.y - 1)
+			var y := randi_range(spawn_area.position.y, y_max - 1)
 			var candidate := Vector2i(x, y + y_offset)
 
+			# Safety check: skip if spawning on stronger tile
 			if tile_map.get_cell_source_id(Vector2i(candidate.x, candidate.y + 32)) > i and tile_map.get_cell_tile_data(Vector2i(candidate.x, candidate.y + 32)) != null:
-				print("A chest has attempted to spawn on a tile that is stronger than itself!")
-				break
-				
-			if ores.get_cell_source_id(Vector2i(candidate.x, candidate.y + 32)) > i and ores.get_cell_tile_data(Vector2i(candidate.x, candidate.y + 32)) != null:
-				print("A chest has attempted to spawn on a tile that is stronger than itself!")
-				break
+				continue
+			
+			if ores.get_cell_source_id(Vector2i(candidate.x, candidate.y + 32)) > 0 and ores.get_cell_tile_data(Vector2i(candidate.x, candidate.y + 32)) != null:
+				continue
+
 			var too_close := false
 			for existing in local_positions:
 				if candidate.distance_squared_to(existing) < relaxed_min_dist_sq:
@@ -110,19 +119,44 @@ func generate_chests() -> void:
 
 			attempts += 1
 
+		# fallback positions (with same y_max limit)
 		while local_positions.size() < count:
 			var x := randi_range(spawn_area.position.x, spawn_area.end.x - 1)
-			var y := randi_range(spawn_area.position.y, spawn_area.end.y - 1)
+			var y := randi_range(spawn_area.position.y, y_max - 1)
 			local_positions.append(Vector2i(x, y + y_offset))
 
 		for pos in local_positions:
 			var new_chest := CHEST.instantiate()
 			new_chest.global_position = tile_map.to_global(tile_map.map_to_local(pos))
 			new_chest.layer = i
+			match i:
+				1:
+					new_chest.modulate = Color(0,1,1)
+				2:
+					new_chest.modulate = Color(1,0,0)
 			spawned_chests.append(new_chest)
 			chest_positions.append(pos)
 			add_child(new_chest)
-
+	var layer_ones = 0
+	var layer_twos = 0
+	var layer_threes = 0
+	for chest: Chest in spawned_chests:
+		match chest.layer:
+			0:
+				layer_ones += 1
+			1:
+				layer_twos += 1
+			2:
+				layer_threes += 1
+	if layer_ones < 3 or layer_twos < 4 or layer_threes < 5:
+		print("NOT ENOUGH CHESTS")
+		Global.game_scene.get_parent().switch_worlds(Global.game_scene.get_parent().world_id.MAIN_MENU)
+		return
+	var super_chest: Chest = load("res://Scenes/final_chest.tscn").instantiate()
+	super_chest.layer = 3
+	super_chest.global_position = Vector2(1760,8800)
+	spawned_chests.append(super_chest)
+	add_child(super_chest)
 
 func generate_soft_rock() -> void:
 	for i in range(soft_rock_patterns):
