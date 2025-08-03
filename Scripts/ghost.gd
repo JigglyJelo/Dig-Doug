@@ -42,6 +42,9 @@ func _physics_process(delta: float) -> void:
 		var cell = Global.world.tile_map.local_to_map(Global.world.tile_map.to_local(global_position))
 		Global.world.tile_map.erase_cell(cell)
 
+	if global_position.y <= 0:
+		call_deferred("queue_free")
+
 	flip_h = true if movement_vector.x < 0 else false
 			
 
