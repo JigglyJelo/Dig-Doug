@@ -7,7 +7,7 @@ var start_delay: float = 1.0
 var step_delay: float = 0.1
 var step_timer: float = 0.0
 var start_delay_timer: float = 0.0
-var damage: int = 10*(Global.player.pickaxe_strength+1)
+var damage: int = 30*(Global.player.pickaxe_strength+1)
 
 func _physics_process(delta: float) -> void:
 	if start_delay_timer < start_delay:
