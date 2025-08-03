@@ -44,6 +44,7 @@ var compass_level: int = 0
 var gold: int = 99999999999999999: set = set_gold
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
+var dynamite: int = 0: set = update_dynamite_count
 
 var ladders_array: Array[Node2D]
 var platforms_array: Array[Node2D]
@@ -163,7 +164,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("One"): Global.hud.inventory_slot_selected = 0
 	elif Input.is_action_just_pressed("Two"): Global.hud.inventory_slot_selected = 1
 	elif Input.is_action_just_pressed("Three"): Global.hud.inventory_slot_selected = 2
-
+	elif Input.is_action_just_pressed("Four"): Global.hud.inventory_slot_selected = 3
 	if Input.is_action_just_pressed("Left Click"):
 		match Global.hud.inventory_slot_selected:
 			0:
@@ -174,6 +175,9 @@ func _physics_process(delta: float) -> void:
 			2:
 				if platforms > 0:
 					place_platform()
+			3:
+				if dynamite > 0:
+					place_dynamite()
 	move_and_slide()
 
 	if jump_buffer_timer > 0.0:
@@ -265,6 +269,12 @@ func place_platform():
 	platforms_array.push_back(platform)
 	tile_layer.get_parent().add_child(platform)
 	platforms -= 1
+
+func place_dynamite():
+	var new_dynamite: CharacterBody2D = load("res://Scenes/dynamite.tscn").instantiate()
+	new_dynamite.global_position = global_position
+	tile_layer.get_parent().add_child(new_dynamite)
+	dynamite -= 1
 	
 func update_platform_count(new_platform_count: int) -> void:
 	platforms = new_platform_count
@@ -273,6 +283,10 @@ func update_platform_count(new_platform_count: int) -> void:
 func update_ladder_count(new_ladder_count: int) -> void:
 	ladders = new_ladder_count
 	Global.hud.inventory_slots[1].counter.text = str(ladders)
+
+func update_dynamite_count(new_dynamite_count: int) -> void:
+	dynamite = new_dynamite_count
+	Global.hud.inventory_slots[3].counter.text = str(dynamite)
 
 func is_surrounded(cell: Vector2i) -> bool:
 	var directions = [Vector2i(1,0), Vector2i(-1,0), Vector2i(0,1), Vector2i(0,-1)]
@@ -312,7 +326,7 @@ func update_strength_hud(new_strength: int) -> void:
 	pickaxe_strength = new_strength
 
 func upgrade_stamina_level(new_stamina_level : int) -> void:
-	stamina_level += 1
+	stamina_level += new_stamina_level
 	max_stamina = 100 + stamina_level * 10
 	print("Stamaina Level is now " + str(stamina_level))
 

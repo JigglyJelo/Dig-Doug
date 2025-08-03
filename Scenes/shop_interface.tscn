@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cohwyhjcy1uq7"]
+[gd_scene load_steps=7 format=3 uid="uid://cohwyhjcy1uq7"]
 
 [ext_resource type="Script" uid="uid://fcgor1wbu1e0" path="res://Scripts/shop_interface.gd" id="1_j7nf8"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="1_t8rnt"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_j7nf8"]
 [ext_resource type="Texture2D" uid="uid://hutw0kodra25" path="res://Sprites/Items/Ladder.png" id="4_gj47l"]
 [ext_resource type="Texture2D" uid="uid://3u1cu00cu2bh" path="res://Sprites/Items/Platform.png" id="5_pq3yc"]
+[ext_resource type="Texture2D" uid="uid://l425w8f2721y" path="res://Sprites/Items/Dynamite.png" id="6_pq3yc"]
 
 [node name="ShopInterface" type="CanvasLayer"]
 script = ExtResource("1_j7nf8")
@@ -135,6 +136,27 @@ text = "Buy: 10G"
 position = Vector2(-20, 20)
 texture = ExtResource("5_pq3yc")
 
+[node name="DynamiteText" type="Label" parent="ItemsText"]
+offset_left = -17.0
+offset_top = 162.0
+offset_right = 81.0
+offset_bottom = 185.0
+text = "Dynamite"
+label_settings = ExtResource("1_t8rnt")
+
+[node name="BuyButton3" type="Button" parent="ItemsText/DynamiteText"]
+layout_mode = 0
+offset_top = 11.0
+offset_right = 92.0
+offset_bottom = 42.0
+theme = ExtResource("3_j7nf8")
+theme_type_variation = &"FlatButton"
+text = "Buy: 50G"
+
+[node name="Icon" type="Sprite2D" parent="ItemsText/DynamiteText"]
+position = Vector2(-20, 20)
+texture = ExtResource("6_pq3yc")
+
 [node name="XButton" type="Button" parent="."]
 self_modulate = Color(1, 0, 0, 1)
 offset_left = 561.0
@@ -150,4 +172,5 @@ text = "X"
 [connection signal="pressed" from="UpgradeText/StaminaText/BuyButton" to="." method="upgrade_stamina"]
 [connection signal="pressed" from="ItemsText/LadderText/BuyButton" to="." method="buy_ladder"]
 [connection signal="pressed" from="ItemsText/PlatformText/BuyButton2" to="." method="buy_platform"]
+[connection signal="pressed" from="ItemsText/DynamiteText/BuyButton3" to="." method="buy_dynamite"]
 [connection signal="pressed" from="XButton" to="." method="close_screen"]
