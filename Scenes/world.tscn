@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dw06k87mcxd3l" path="res://Sprites/Ores/HardRock.png" id="10_c5t2i"]
 [ext_resource type="Texture2D" uid="uid://d01fb1w60xxag" path="res://Sprites/Ores/Bedrock.png" id="11_e0ngr"]
 [ext_resource type="Texture2D" uid="uid://5ltb3tmllnug" path="res://Sprites/Ores/MoltenRock.png" id="11_ikia7"]
-[ext_resource type="Script" uid="uid://bdm5arlfxbgfl" path="res://Scenes/music_areas.gd" id="12_7yui6"]
+[ext_resource type="Script" path="res://Scenes/music_areas.gd" id="12_7yui6"]
 [ext_resource type="Texture2D" uid="uid://cg6g5qd8ysunk" path="res://Sprites/Tilesets/Dirt.png" id="13_c5t2i"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_7yui6"]

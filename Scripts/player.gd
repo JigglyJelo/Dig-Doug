@@ -36,7 +36,7 @@ var stamina : int = max_stamina: set = update_stamina_bar
 
 # Upgrades
 var stamina_level: int = 0: set = upgrade_stamina_level
-var range_level: int = 1
+var mining_range_level: int = 0: set = upgrade_mining_range_level
 var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
@@ -325,10 +325,15 @@ func update_shard_hud(new_shards: int) -> void:
 func update_strength_hud(new_strength: int) -> void:
 	pickaxe_strength = new_strength
 
-func upgrade_stamina_level(new_stamina_level : int) -> void:
-	stamina_level += new_stamina_level
+func upgrade_stamina_level(_new_stamina_level : int) -> void:
+	stamina_level += 1
 	max_stamina = 100 + stamina_level * 10
 	print("Stamaina Level is now " + str(stamina_level))
+
+func upgrade_mining_range_level(_new_mining_level : int ) -> void:
+	mining_range_level += 1
+	break_range = 96 + mining_range_level * 100
+	print("Mining Level is now " + str(mining_range_level))
 
 func handle_fall_damage(falling_velocity: float):
 	const THRESHOLD: float = 600.0

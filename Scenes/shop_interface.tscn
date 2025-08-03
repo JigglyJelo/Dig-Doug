@@ -137,6 +137,7 @@ position = Vector2(-20, 20)
 texture = ExtResource("5_pq3yc")
 
 [node name="DynamiteText" type="Label" parent="ItemsText"]
+layout_mode = 0
 offset_left = -17.0
 offset_top = 162.0
 offset_right = 81.0
