@@ -21,7 +21,13 @@ func set_open(new_open: bool):
 				ghost.global_position = Vector2(global_position.x, global_position.y - 32)
 				Global.game_scene.add_child(ghost)
 		else:
-			Global.player.gold += CHEST_VALUE
+			match layer:
+				0:
+					Global.player.gold += 200
+				1:
+					Global.player.gold += 500
+				2:
+					Global.player.gold += 1000
 	else:
 		$ChestTop.texture = load("res://Sprites/Chest/ChestTop.png")
 		$ChestTop.position.y = -7
