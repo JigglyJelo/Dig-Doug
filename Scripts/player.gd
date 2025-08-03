@@ -191,7 +191,7 @@ func exit_ladder():
 
 # -- Tile breaking and placing --
 func pickaxe_click() -> void:
-	if stamina <= 0:
+	if stamina <= stamina_loss_per_block:
 		return
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	if mouse_pos.distance_squared_to(global_position) > break_range * break_range:
@@ -324,10 +324,15 @@ func handle_fall_damage(falling_velocity: float):
 
 func player_death():
 	print("you have died!")
-	global_position = SPAWN_POINT
+	Global.world.add_child(load("res://Scenes/death_interface.tscn").instantiate())
 	stamina = max_stamina
 	ladders = 0
 	platforms = 0
 	Global.world.reset_chests()
-	Global.music.play_song(Music.MusicEnum.Spawn)
+	Global.music.play_song(Music.MusicEnum.None)
 	gold /= 2
+
+func player_respawn() -> void:
+	global_position = SPAWN_POINT
+	Global.player.get_node("Camera2D").position = Vector2.ZERO
+	Global.music.play_song(Music.MusicEnum.Spawn)
