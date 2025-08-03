@@ -193,7 +193,8 @@ func _physics_process(delta: float) -> void:
 
 	if jump_buffer_timer > 0.0:
 		jump_buffer_timer -= delta
-	hat.flip_h = true if velocity.x < 0 else false
+	if velocity.x != 0:
+		hat.flip_h = true if velocity.x < 0 else false
 	arrow_point_to_nearest_chest()
 
 func enter_ladder():
