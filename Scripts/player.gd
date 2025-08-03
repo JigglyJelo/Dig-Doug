@@ -404,5 +404,6 @@ func player_death():
 
 func player_respawn() -> void:
 	global_position = SPAWN_POINT
+	velocity = Vector2.ZERO
 	Global.player.get_node("Camera2D").position = Vector2.ZERO
 	Global.music.play_song(Music.MusicEnum.Spawn)

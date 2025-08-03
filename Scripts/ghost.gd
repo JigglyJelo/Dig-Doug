@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 		bonus_speed = 50
 	
 	var movement_vector
-	if Global.player.global_position.y <= -128:
+	if Global.player.global_position.y <= -64:
 		queue_free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
 		return
