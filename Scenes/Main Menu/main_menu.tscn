@@ -12,7 +12,56 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_armea")
 
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.466667, 0.262745, 0.152941, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="ExtraButton" type="Button" parent="."]
+visible = false
+layout_mode = 2
+offset_right = 187.0
+offset_bottom = 19.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("2_7xkbd")
+theme_override_font_sizes/font_size = 12
+text = "Extra Button if needed"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 248.0
+offset_top = 153.0
+offset_right = 392.0
+offset_bottom = 207.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="GameLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+theme_override_font_sizes/font_size = 32
+text = "DIG DUG"
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+text = "PLAY GAME"
+
+[node name="Controls" type="Button" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+text = "CONTROLS"
+
+[node name="Credits" type="Button" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_7xkbd")
+text = "CREDITS"
+
 [node name="MusicLabel" type="Label" parent="."]
+visible = false
 layout_mode = 2
 offset_left = 215.0
 offset_top = 247.0
@@ -23,6 +72,7 @@ theme_override_font_sizes/font_size = 16
 text = "Music"
 
 [node name="MusicSlider" type="HSlider" parent="."]
+visible = false
 layout_mode = 2
 offset_left = 277.0
 offset_top = 245.0
@@ -32,65 +82,25 @@ page = 49.0
 ticks_on_borders = true
 
 [node name="SoundLabel" type="Label" parent="."]
-offset_left = 215.0
+layout_mode = 0
+offset_left = 197.0
 offset_top = 271.0
-offset_right = 273.0
+offset_right = 275.0
 offset_bottom = 285.0
 theme_override_fonts/font = ExtResource("2_7xkbd")
 theme_override_font_sizes/font_size = 16
-text = "SOUND"
+text = "Volume"
 
 [node name="SoundSlider" type="HSlider" parent="."]
+layout_mode = 0
 offset_left = 277.0
 offset_top = 269.0
 offset_right = 426.0
 offset_bottom = 285.0
-page = 49.0
 ticks_on_borders = true
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 361.0
-
-[node name="ExtraButton" type="Button" parent="MarginContainer"]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-theme_override_fonts/font = ExtResource("2_7xkbd")
-theme_override_font_sizes/font_size = 12
-text = "Extra Button if needed"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-alignment = 1
-
-[node name="GameLabel" type="Label" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7xkbd")
-theme_override_font_sizes/font_size = 32
-text = "LOOP GAME"
-
-[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7xkbd")
-text = "PLAY GAME"
-
-[node name="Controls" type="Button" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7xkbd")
-text = "CONTROLS"
-
-[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_7xkbd")
-text = "CREDITS"
-
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="value_changed" from="MusicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="SoundSlider" to="." method="_on_sound_slider_value_changed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]

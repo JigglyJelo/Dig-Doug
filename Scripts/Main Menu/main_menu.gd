@@ -17,4 +17,4 @@ func _on_music_slider_value_changed(value : float) -> void:
     AudioServer.set_bus_volume_db(music_bus_index, linear_to_db(value))
 
 func _on_sound_slider_value_changed(value : float) -> void:
-    AudioServer.set_bus_volume_db(sound_bus_index, linear_to_db(value))
+    AudioServer.set_bus_volume_db(master_bus_index, linear_to_db(value))
