@@ -49,7 +49,7 @@ func explode() -> void:
 			if explosion_center_global.distance_to(tile_center_global) <= EXPLOSION_RADIUS:
 				if world_tile_map.get_cell_source_id(current_tile_coords) != -1 and Global.player.pickaxe_strength >= world_tile_map.get_cell_source_id(current_tile_coords):
 					world_tile_map.erase_cell(current_tile_coords)
-				if world_ores.get_cell_source_id(current_tile_coords) != -1 and Global.player.pickaxe_strength >= world_ores.get_cell_source_id(current_tile_coords):
+				if world_ores.get_cell_source_id(current_tile_coords) != -1:
 					world_ores.erase_cell(current_tile_coords)
 
 	var player_global_position = Global.player.global_position
