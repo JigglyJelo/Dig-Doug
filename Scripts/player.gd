@@ -1,18 +1,19 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED: float = 200.0
-const JUMP_VELOCITY: float = -400.0
+const SPEED: float = 175.0
+const JUMP_VELOCITY: float = -300.0
 const GRAVITY: float = 1000.0
 const TERMINAL_VELOCITY = GRAVITY * 2
-const MAX_JETPACK_FUEL: float = 100.0
+const BASE_JETPACK_FUEL: float = 15.0  # Starting fuel at level 1
+const JETPACK_FUEL_PER_LEVEL: float = 10.0  # Additional fuel per level
 const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
-const JETPACK_FORCE: float = -600.0
+const JETPACK_FORCE: float = -400.0
 const SPAWN_POINT: Vector2 = Vector2(864, -128)
 var break_range: float = 96.0
 const MAX_POSITIONS: int = 1000
-
+const MAX_JETPACK_ASCENT_SPEED: float = -150.0
 const COYOTE_TIME: float = 0.1
 const JUMP_BUFFER_TIME: float = 0.1
 
@@ -25,10 +26,13 @@ var jetpack_started: bool = false
 var player_controllable: bool = true
 
 var is_using_jetpack: bool = false
-var jetpack_fuel: float = MAX_JETPACK_FUEL: set = update_jetpack_bar
+var jetpack_fuel: float = 0.0: set = update_jetpack_bar
 
 var vertical_velocity: float = 0.0
 var tile_layer: TileMapLayer
+
+func get_max_jetpack_fuel() -> float:
+	return BASE_JETPACK_FUEL + float(jetpack_level - 1) * JETPACK_FUEL_PER_LEVEL
 
 @export var stamina_loss_per_block : int = 6
 var max_stamina: int = 100: set = update_stamina_bar
@@ -132,9 +136,11 @@ func _physics_process(delta: float) -> void:
 	if jetpack_started and jump_pressed and jetpack_fuel > 0.0:
 		is_using_jetpack = true
 		velocity.y += JETPACK_FORCE * delta
+		if velocity.y < MAX_JETPACK_ASCENT_SPEED:
+			velocity.y = MAX_JETPACK_ASCENT_SPEED
 		update_jetpack_bar(jetpack_fuel - JETPACK_CONSUMPTION_RATE * delta)
 	elif is_on_floor():
-		var max_fuel := MAX_JETPACK_FUEL + (jetpack_level - 1) * 50.0
+		var max_fuel: float = get_max_jetpack_fuel()
 		if jetpack_fuel < max_fuel:
 			update_jetpack_bar(jetpack_fuel + JETPACK_RECHARGE_RATE * delta)
 
@@ -308,7 +314,7 @@ func update_stamina_bar(new_stamina: int):
 		player_death()
 
 func update_jetpack_bar(new_fuel: float):
-	var max_fuel := MAX_JETPACK_FUEL + (jetpack_level - 1) * 50.0
+	var max_fuel: float = get_max_jetpack_fuel()
 	jetpack_fuel = clamp(new_fuel, 0.0, max_fuel)
 	Global.hud.jetpack_bar.max_value = max_fuel
 	Global.hud.jetpack_bar.value = jetpack_fuel

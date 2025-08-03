@@ -1,5 +1,4 @@
 extends Interactable
-@export var pickaxe_shards_needed_to_upgrade : int = 5
 
 func _ready() -> void:
 	super._ready()

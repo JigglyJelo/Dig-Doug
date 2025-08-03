@@ -18,6 +18,7 @@ func _on_upgrade_button_pressed() -> void:
 		Global.player.pickaxe_shards = 0
 		print("Player has upgraded their pickaxe!")
 		Global.player.pickaxe_strength += 1
+		Global.player.pickaxe_shards_needed_to_upgrade += 1
 		upgrade_pickaxe_level_visual()
 		Global.player.player_controllable = true
 		queue_free()
