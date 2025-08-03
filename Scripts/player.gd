@@ -46,7 +46,7 @@ var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
 
-var gold: int = 30000: set = set_gold
+var gold: int = 3000000: set = set_gold
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
 var dynamite: int = 0: set = update_dynamite_count
