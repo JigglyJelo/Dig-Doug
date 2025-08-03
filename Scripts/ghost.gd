@@ -1,5 +1,5 @@
 extends Sprite2D
-
+class_name Ghost
 var player: Player
 var tile_layer: TileMapLayer
 
@@ -25,6 +25,7 @@ func _physics_process(delta: float) -> void:
 		bonus_speed = 50
 	if(Global.player.global_position.y <= 0 and Global.player.pickaxe_shards >= Global.player.pickaxe_shards_needed_to_upgrade):
 		queue_free()
+		Global.music.play_song(Music.MusicEnum.Spawn)
 	else:
 		global_position += (Global.player.global_position - global_position).normalized() * (50.0+bonus_speed) * delta
 
@@ -32,3 +33,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and start_delay_timer >= start_delay:
 		Global.player.stamina -= damage
 		start_delay_timer = randf()
+
+
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.get_parent() is Ghost:
+		start_delay_timer = randf()
+		pass
