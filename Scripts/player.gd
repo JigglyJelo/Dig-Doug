@@ -343,4 +343,5 @@ func player_death():
 	ladders = 0
 	platforms = 0
 	Global.world.reset_chests()
+	Global.music.play_song(Music.MusicEnum.Spawn)
 	gold /= 2

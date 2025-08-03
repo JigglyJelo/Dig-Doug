@@ -1,4 +1,4 @@
-[gd_scene load_steps=81 format=4 uid="uid://dvk0iwl1vik42"]
+[gd_scene load_steps=83 format=4 uid="uid://dvk0iwl1vik42"]
 
 [ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://Scripts/world.gd" id="1_8j60k"]
 [ext_resource type="Texture2D" uid="uid://b6sjvugg1tkc2" path="res://Sprites/Tilesets/Stone.png" id="3_kn0ld"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dw06k87mcxd3l" path="res://Sprites/Ores/HardRock.png" id="10_c5t2i"]
 [ext_resource type="Texture2D" uid="uid://d01fb1w60xxag" path="res://Sprites/Ores/Bedrock.png" id="11_e0ngr"]
 [ext_resource type="Texture2D" uid="uid://5ltb3tmllnug" path="res://Sprites/Ores/MoltenRock.png" id="11_ikia7"]
+[ext_resource type="Script" uid="uid://bdm5arlfxbgfl" path="res://Scenes/music_areas.gd" id="12_7yui6"]
 [ext_resource type="Texture2D" uid="uid://cg6g5qd8ysunk" path="res://Sprites/Tilesets/Dirt.png" id="13_c5t2i"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_7yui6"]
@@ -378,6 +379,9 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7yui6"]
 normal = Vector2(-1, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5t2i"]
+size = Vector2(2624, 246)
+
 [node name="World" type="Node"]
 script = ExtResource("1_8j60k")
 chest_counter = 6
@@ -401,3 +405,49 @@ position = Vector2(2592, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightBoundary"]
 shape = SubResource("WorldBoundaryShape2D_7yui6")
+
+[node name="MusicAreas" type="Node" parent="."]
+script = ExtResource("12_7yui6")
+
+[node name="LayerOne" type="Area2D" parent="MusicAreas"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerOne"]
+position = Vector2(1312, 1500)
+shape = SubResource("RectangleShape2D_c5t2i")
+
+[node name="LayerTwo" type="Area2D" parent="MusicAreas"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerTwo"]
+position = Vector2(1312, 1885)
+shape = SubResource("RectangleShape2D_c5t2i")
+
+[node name="LayerTwoBottom" type="Area2D" parent="MusicAreas"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerTwoBottom"]
+position = Vector2(1312, 3685)
+shape = SubResource("RectangleShape2D_c5t2i")
+
+[node name="LayerThreeTop" type="Area2D" parent="MusicAreas"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerThreeTop"]
+position = Vector2(1312, 4235)
+shape = SubResource("RectangleShape2D_c5t2i")
+
+[node name="LayerThreeBottom" type="Area2D" parent="MusicAreas"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerThreeBottom"]
+position = Vector2(1312, 6235)
+shape = SubResource("RectangleShape2D_c5t2i")
+
+[node name="Final" type="Area2D" parent="MusicAreas"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/Final"]
+position = Vector2(1312, 6735)
+shape = SubResource("RectangleShape2D_c5t2i")
+
+[connection signal="body_entered" from="MusicAreas/LayerOne" to="MusicAreas" method="start_spawn_music"]
+[connection signal="body_entered" from="MusicAreas/LayerTwo" to="MusicAreas" method="start_two_music"]
+[connection signal="body_entered" from="MusicAreas/LayerTwoBottom" to="MusicAreas" method="start_two_music"]
+[connection signal="body_entered" from="MusicAreas/LayerThreeTop" to="MusicAreas" method="start_core_music"]
+[connection signal="body_entered" from="MusicAreas/LayerThreeBottom" to="MusicAreas" method="start_core_music"]
+[connection signal="body_entered" from="MusicAreas/Final" to="MusicAreas" method="start_final_music"]

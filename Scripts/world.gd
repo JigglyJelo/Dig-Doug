@@ -41,7 +41,6 @@ func _ready() -> void:
 		#generate_stone_column(COLUMN_X + i, Y_START, Y_END)
 		#generate_core_column(COLUMN_X + i, Y_START, Y_END)
 
-	generate_chests()
 	generate_falling_rock()
 	generate_layer_one_patterns()
 	generate_layer_two_patterns()
@@ -49,6 +48,7 @@ func _ready() -> void:
 	generate_soft_rock()
 	generate_hard_rock()
 	generate_molten_rock()
+	generate_chests()
 	generate_gold()
 
 func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
@@ -96,7 +96,9 @@ func generate_chests() -> void:
 				print("A chest has attempted to spawn on a tile that is stronger than itself!")
 				break
 				
-
+			if ores.get_cell_source_id(Vector2i(candidate.x, candidate.y + 32)) > i and ores.get_cell_tile_data(Vector2i(candidate.x, candidate.y + 32)) != null:
+				print("A chest has attempted to spawn on a tile that is stronger than itself!")
+				break
 			var too_close := false
 			for existing in local_positions:
 				if candidate.distance_squared_to(existing) < relaxed_min_dist_sq:

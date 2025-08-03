@@ -16,6 +16,7 @@ func set_open(new_open: bool):
 			Global.player.pickaxe_shards += PICKAXE_SHARDS_TO_ADD
 			# Only create ghost if not already present
 			if ghost == null:
+				Global.music.play_song(Music.MusicEnum.Chase)
 				ghost = load("res://Scenes/ghost.tscn").instantiate()
 				ghost.global_position = Vector2(global_position.x, global_position.y - 32)
 				Global.game_scene.add_child(ghost)
