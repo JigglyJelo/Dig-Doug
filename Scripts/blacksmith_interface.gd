@@ -19,6 +19,7 @@ func _on_upgrade_button_pressed() -> void:
 		print("Player has upgraded their pickaxe!")
 		Global.player.pickaxe_strength += 1
 		upgrade_pickaxe_level_visual()
+		queue_free()
 
 func upgrade_pickaxe_level_visual() -> void:
 	match Global.player.pickaxe_strength:

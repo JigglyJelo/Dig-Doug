@@ -161,11 +161,16 @@ func generate_molten_rock() -> void:
 func generate_gold() -> void:
 	for i in range(gold_counter):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
-		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(0,3))
+		var pattern: TileMapPattern = ores.tile_set.get_pattern(randi_range(0, 3))
+		var adjusted_cells: Array[Vector2i] = []
+
+		# Ensure all cells beneath gold are solid
 		for cell in pattern.get_used_cells():
-			cell += coords
-			if tile_map.get_cell_tile_data(cell) == null:
-				tile_map.set_cell(coords, DIRT_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+			var target := coords + cell
+			adjusted_cells.append(target)
+			if tile_map.get_cell_tile_data(target) == null:
+				tile_map.set_cell(target, DIRT_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
+
 		ores.set_pattern(coords, pattern)
 
 func generate_layer_one_patterns() -> void:
