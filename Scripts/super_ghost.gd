@@ -18,11 +18,15 @@ func _physics_process(delta: float) -> void:
 		bonus_speed = 300
 	elif distance >= 100:
 		bonus_speed = 100
+	var movement_vector
 	if(Global.player.global_position.y <= -128 and Global.player.pickaxe_shards >= Global.player.pickaxe_shards_needed_to_upgrade):
 		queue_free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
+		return
 	else:
 		global_position += (Global.player.global_position - global_position).normalized() * (50.0+bonus_speed) * delta
+		movement_vector = (Global.player.global_position - global_position).normalized()
+	flip_h = true if movement_vector.x < 0 else false
 
 	if tile_breaker:
 		#print(Global.world.tile_map.get_cell_tile_data())

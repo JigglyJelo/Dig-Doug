@@ -167,6 +167,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_released("Scroll Up"):
 		Global.hud.inventory_slot_selected += 1
+		pickaxe_shards += 1
 	elif Input.is_action_just_released("Scroll Down"):
 		Global.hud.inventory_slot_selected -= 1
 	
