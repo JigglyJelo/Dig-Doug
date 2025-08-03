@@ -30,18 +30,19 @@ var jetpack_fuel: float = MAX_JETPACK_FUEL: set = update_jetpack_bar
 var vertical_velocity: float = 0.0
 var tile_layer: TileMapLayer
 
-@export var stamina_loss_per_block : int = 5
+@export var stamina_loss_per_block : int = 6
 var max_stamina: int = 100: set = update_stamina_bar
 var stamina : int = max_stamina: set = update_stamina_bar
 
 # Upgrades
 var stamina_level: int = 0: set = upgrade_stamina_level
 var mining_range_level: int = 0: set = upgrade_mining_range_level
+var stamina_block_level: int = 0: set = upgrade_stamina_block_level
 var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
 
-var gold: int = 0: set = set_gold
+var gold: int = 30000: set = set_gold
 var ladders: int = 0: set = update_ladder_count
 var platforms: int = 0: set = update_platform_count
 var dynamite: int = 0: set = update_dynamite_count
@@ -327,6 +328,11 @@ func update_shard_hud(new_shards: int) -> void:
 
 func update_strength_hud(new_strength: int) -> void:
 	pickaxe_strength = new_strength
+	
+func upgrade_stamina_block_level(_new_stamina_level : int) -> void:
+	stamina_block_level += 1
+	stamina_loss_per_block = 6-(stamina_block_level)
+	print("Stamaina Level is now " + str(stamina_level))
 
 func upgrade_stamina_level(_new_stamina_level : int) -> void:
 	stamina_level += 1
