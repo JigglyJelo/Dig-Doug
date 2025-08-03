@@ -7,7 +7,7 @@ var start_delay: float = 1.0
 var step_delay: float = 0.1
 var step_timer: float = 0.0
 var start_delay_timer: float = 0.0
-var damage: int = 10*Global.player.pickaxe_strength
+var damage: int = 30*(Global.player.pickaxe_strength+1)
 
 var tile_breaker : bool = false
 
@@ -42,9 +42,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		Global.player.stamina -= damage
 		start_delay_timer = randf()
 		
-
-
-
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

@@ -60,7 +60,7 @@ offset_right = 129.0
 offset_bottom = 57.0
 theme = ExtResource("3_j7nf8")
 theme_type_variation = &"FlatButton"
-text = "Buy: 300G"
+text = "Buy: 100G"
 
 [node name="StaminaText" type="Label" parent="UpgradeText"]
 layout_mode = 0
@@ -69,7 +69,7 @@ offset_top = 159.0
 offset_right = 124.0
 offset_bottom = 190.0
 text = "Increase 
-Stamina"
+Max Stamina"
 label_settings = ExtResource("1_t8rnt")
 horizontal_alignment = 1
 
@@ -81,7 +81,29 @@ offset_right = 129.0
 offset_bottom = 57.0
 theme = ExtResource("3_j7nf8")
 theme_type_variation = &"FlatButton"
-text = "Buy: 300G"
+text = "Buy: 200G"
+
+[node name="StaminaBlockText" type="Label" parent="UpgradeText"]
+layout_mode = 0
+offset_left = -42.0
+offset_top = 218.0
+offset_right = 124.0
+offset_bottom = 249.0
+text = "Decrease 
+Stamina per 
+blockbreak"
+label_settings = ExtResource("1_t8rnt")
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="UpgradeText/StaminaBlockText"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 48.0
+offset_right = 129.0
+offset_bottom = 79.0
+theme = ExtResource("3_j7nf8")
+theme_type_variation = &"FlatButton"
+text = "Buy: 500G"
 
 [node name="ItemsText" type="Label" parent="."]
 offset_left = 399.0
@@ -171,6 +193,7 @@ text = "X"
 [connection signal="pressed" from="UpgradeText/JumpText/BuyButton" to="." method="upgrade_jump"]
 [connection signal="pressed" from="UpgradeText/RangeText/BuyButton" to="." method="upgrade_mining_range"]
 [connection signal="pressed" from="UpgradeText/StaminaText/BuyButton" to="." method="upgrade_stamina"]
+[connection signal="pressed" from="UpgradeText/StaminaBlockText/BuyButton" to="." method="upgrade_stamina_per_block"]
 [connection signal="pressed" from="ItemsText/LadderText/BuyButton" to="." method="buy_ladder"]
 [connection signal="pressed" from="ItemsText/PlatformText/BuyButton2" to="." method="buy_platform"]
 [connection signal="pressed" from="ItemsText/DynamiteText/BuyButton3" to="." method="buy_dynamite"]
