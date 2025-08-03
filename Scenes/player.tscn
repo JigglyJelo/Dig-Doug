@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://s3yajjgqia6w"]
+[gd_scene load_steps=5 format=3 uid="uid://s3yajjgqia6w"]
 
 [ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Sprites/tile.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://yas34fknu781" path="res://Scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://ddsxc6i3jpaaw" path="res://Sprites/characters/cowboy_hat.png" id="3_6t5aa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(13, 14)
@@ -20,3 +21,7 @@ texture = ExtResource("1_4flbx")
 [node name="Camera2D" type="Camera2D" parent="."]
 limit_left = 32
 limit_right = 2592
+
+[node name="Hat" type="Sprite2D" parent="."]
+position = Vector2(0, -5)
+texture = ExtResource("3_6t5aa")
