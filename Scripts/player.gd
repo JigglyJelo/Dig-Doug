@@ -66,6 +66,7 @@ var camera_move_speed: float = 200.0
 var camera_offset: Vector2 = Vector2.ZERO
 
 @onready var hat = $Hat
+@onready var arrow = $Arrow
 
 func _ready() -> void:
 	global_position = SPAWN_POINT
@@ -192,8 +193,8 @@ func _physics_process(delta: float) -> void:
 
 	if jump_buffer_timer > 0.0:
 		jump_buffer_timer -= delta
-	if velocity.x != 0:
-		hat.flip_h = true if velocity.x < 0 else false
+	hat.flip_h = true if velocity.x < 0 else false
+	arrow_point_to_nearest_chest()
 
 func enter_ladder():
 	ladder_overlap_count += 1
@@ -294,6 +295,36 @@ func place_dynamite():
 func update_platform_count(new_platform_count: int) -> void:
 	platforms = new_platform_count
 	Global.hud.inventory_slots[2].counter.text = str(platforms)
+
+func arrow_point_to_nearest_chest() -> void:
+	var closest_chest : Vector2i = Vector2i(10000, 10000)
+	var min_distance_sq : float = INF
+
+	var player_position_vec2 : Vector2 = Global.world.tile_map.local_to_map(Global.world.tile_map.to_local(global_position))
+	var player_position_vec2i : Vector2i = Vector2i(round(player_position_vec2.x), round(player_position_vec2.y))
+
+	if Global.world.chest_positions.is_empty():
+		print("No chests found in the world.")
+		arrow.visible = false
+		return
+
+	for chest_pos in Global.world.chest_positions:
+		var current_distance_sq : float = player_position_vec2i.distance_squared_to(chest_pos)
+
+		if current_distance_sq < min_distance_sq:
+			min_distance_sq = current_distance_sq
+			closest_chest = chest_pos
+	
+	var closest_chest_vec2 : Vector2 = Vector2(closest_chest)
+	var direction_to_chest : Vector2 = (closest_chest_vec2 - player_position_vec2).normalized()
+	
+	var target_angle : float = direction_to_chest.angle()
+	
+	arrow.rotation = target_angle + deg_to_rad(90)
+
+	print(player_position_vec2)
+	print("Closest chest found at: ", closest_chest)
+
 
 func update_ladder_count(new_ladder_count: int) -> void:
 	ladders = new_ladder_count
