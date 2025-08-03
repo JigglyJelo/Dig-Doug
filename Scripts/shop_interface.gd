@@ -30,9 +30,9 @@ func upgrade_mining_range() -> void:
 		Global.player.break_range += 100
 
 func upgrade_stamina() -> void:
-	if Global.player.gold >= 300:
+	if Global.player.gold >= 300 and Global.player.stamina_level < 10:
+		Global.player.stamina_level += 1
 		Global.player.gold -= 300
-		Global.player.max_stamina += 10
 
 func close_screen() -> void:
 	Global.player.player_controllable = true

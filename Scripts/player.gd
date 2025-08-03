@@ -35,7 +35,7 @@ var max_stamina: int = 100: set = update_stamina_bar
 var stamina : int = max_stamina: set = update_stamina_bar
 
 # Upgrades
-var stamina_level: int = 1
+var stamina_level: int = 0: set = upgrade_stamina_level
 var range_level: int = 1
 var can_run: bool = false
 var jetpack_level: int = 0
@@ -304,12 +304,17 @@ func reset_stamina_at_surface(new_stamina: int = 100):
 	obtained_chest = false
 	print("reached the surface")
 
-func update_shard_hud(new_shards: int):
+func update_shard_hud(new_shards: int) -> void:
 	pickaxe_shards = new_shards
 	Global.hud.pickaxe_shard_text.text = "Shards: " + str(pickaxe_shards)
 
-func update_strength_hud(new_strength: int):
+func update_strength_hud(new_strength: int) -> void:
 	pickaxe_strength = new_strength
+
+func upgrade_stamina_level(new_stamina_level : int) -> void:
+	stamina_level += 1
+	max_stamina = 100 + stamina_level * 10
+	print("Stamaina Level is now " + str(stamina_level))
 
 func handle_fall_damage(falling_velocity: float):
 	const THRESHOLD: float = 600.0

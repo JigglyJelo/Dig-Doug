@@ -147,7 +147,7 @@ text = "X"
 
 [connection signal="pressed" from="UpgradeText/JumpText/BuyButton" to="." method="upgrade_jump"]
 [connection signal="pressed" from="UpgradeText/RangeText/BuyButton" to="." method="upgrade_mining_range"]
-[connection signal="pressed" from="UpgradeText/StaminaText/BuyButton" to="." method="upgrade_mining_range"]
+[connection signal="pressed" from="UpgradeText/StaminaText/BuyButton" to="." method="upgrade_stamina"]
 [connection signal="pressed" from="ItemsText/LadderText/BuyButton" to="." method="buy_ladder"]
 [connection signal="pressed" from="ItemsText/PlatformText/BuyButton2" to="." method="buy_platform"]
 [connection signal="pressed" from="XButton" to="." method="close_screen"]
