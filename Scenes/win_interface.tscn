@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://ki7uhlba2sd2"]
 
-[ext_resource type="Script" uid="uid://byjxrj5rlro3" path="res://Scripts/win_interface.gd" id="1_xj1ti"]
+[ext_resource type="Script" uid="uid://byjxrj5rlro3" path="res://Scripts/Interfaces/win_interface.gd" id="1_xj1ti"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="2_2vfxu"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_ys83h"]
 

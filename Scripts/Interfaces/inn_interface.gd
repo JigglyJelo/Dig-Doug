@@ -1,18 +1,15 @@
-extends CanvasLayer
+extends Interface
 
 const FULL_HEAL_BASE_COST: int = 50
 var cost: int = 0  # Saved calculated price
 
 func _ready() -> void:
+	super._ready()
 	var stamina_missing: int = Global.player.max_stamina - Global.player.stamina
 	cost = _calculate_stamina_cost(stamina_missing)
 	
 	if $PriceLabel:
 		$PriceLabel.text = "Price: " + str(cost) + "G"
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_just_pressed("Escape"):
-		_on_no_button_pressed()
 
 func _on_yes_button_pressed() -> void:
 	if Global.player.gold >= cost:
@@ -29,10 +26,6 @@ func _on_yes_button_pressed() -> void:
 		Global.player.player_controllable = true
 		Global.player.gold = 0
 		queue_free()
-
-func _on_no_button_pressed() -> void:
-	Global.player.player_controllable = true
-	queue_free()
 
 func _calculate_stamina_cost(stamina_missing: int) -> int:
 	if Global.player.max_stamina == 0:

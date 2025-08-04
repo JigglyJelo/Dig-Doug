@@ -1,7 +1,8 @@
-extends CanvasLayer
+extends Interface
 
 func _ready() -> void:
-	Global.player.player_controllable = false
+	closeable = false
+	super._ready()
 	var pos: Vector2 = Global.player.global_position
 	Global.player.global_position = Vector2(99999999,999999999)
 	Global.player.get_node("Camera2D").global_position = pos

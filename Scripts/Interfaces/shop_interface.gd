@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Interface
 
 var jetpack_prices: Array[int] = [300, 500, 600, 700, 800, 1000, 1300, 1700, 1900, 2000]
 var range_prices: Array[int] = [20, 50, 100, 200, 400, 500, 600, 700, 800, 1000]
@@ -6,6 +6,7 @@ var stamina_prices: Array[int] = [100, 175, 250, 400, 600, 800, 1000, 1250, 1500
 var stamina_block_prices: Array[int] = [300, 800, 1500, 3000, 4000]
 
 func _ready() -> void:
+	super._ready()
 	update_texts()
 	if Global.player.stamina_level >= 10:
 		set_stamina_ui_maxxed()
@@ -13,10 +14,6 @@ func _ready() -> void:
 		set_range_ui_maxxed()
 	if Global.player.jetpack_level >= 10:
 		set_jetpack_ui_maxxed()
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("Escape"):
-		close_screen()
 
 func buy_ladder() -> void:
 	if Global.player.gold >= 10:
@@ -73,10 +70,6 @@ func upgrade_stamina_per_block() -> void:
 			update_texts()
 			if Global.player.stamina_block_level >= 5:
 				set_stamina_block_ui_maxxed()
-
-func close_screen() -> void:
-	Global.player.player_controllable = true
-	queue_free()
 
 func set_stamina_ui_maxxed() -> void:
 	$UpgradeText/StaminaText/BuyButton.text = "Maxed!"

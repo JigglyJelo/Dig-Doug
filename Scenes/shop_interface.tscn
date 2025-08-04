@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://cohwyhjcy1uq7"]
 
-[ext_resource type="Script" uid="uid://fcgor1wbu1e0" path="res://Scripts/shop_interface.gd" id="1_j7nf8"]
+[ext_resource type="Script" uid="uid://fcgor1wbu1e0" path="res://Scripts/Interfaces/shop_interface.gd" id="1_j7nf8"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="1_t8rnt"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_j7nf8"]
 [ext_resource type="Texture2D" uid="uid://hutw0kodra25" path="res://Sprites/Items/Ladder.png" id="4_gj47l"]

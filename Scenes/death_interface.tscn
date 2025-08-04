@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://blcvwcptoftup"]
 
-[ext_resource type="Script" uid="uid://dq3rwhq8woj4n" path="res://Scripts/death_interface.gd" id="1_n1xbr"]
+[ext_resource type="Script" uid="uid://dq3rwhq8woj4n" path="res://Scripts/Interfaces/death_interface.gd" id="1_n1xbr"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="2_uhh27"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_3qkk2"]
 

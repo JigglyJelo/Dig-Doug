@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dcy20v30ronmj"]
 
-[ext_resource type="Script" uid="uid://devunukittto7" path="res://Scripts/inn_interface.gd" id="1_kim5y"]
+[ext_resource type="Script" uid="uid://devunukittto7" path="res://Scripts/Interfaces/inn_interface.gd" id="1_kim5y"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Font/RasterForgeRegular-JpBgm.ttf" id="1_q2fw8"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="2_kim5y"]
 

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bb5jt6wo45kl2"]
 
-[ext_resource type="Script" uid="uid://5s3hfmapefdp" path="res://Scripts/blacksmith_interface.gd" id="1_m7uck"]
+[ext_resource type="Script" uid="uid://5s3hfmapefdp" path="res://Scripts/Interfaces/blacksmith_interface.gd" id="1_m7uck"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="2_iu7ec"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_7563a"]
 

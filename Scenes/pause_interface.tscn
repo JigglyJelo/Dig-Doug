@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dauyjvrkrhkgf"]
 
-[ext_resource type="Script" uid="uid://dv56luv7sct70" path="res://Scripts/pause_interface.gd" id="1_y7drc"]
+[ext_resource type="Script" uid="uid://dv56luv7sct70" path="res://Scripts/Interfaces/pause_interface.gd" id="1_y7drc"]
 [ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="2_lyvos"]
 
 [node name="PauseInterface" type="CanvasLayer"]

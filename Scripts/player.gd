@@ -11,7 +11,8 @@ const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -400.0
 const SPAWN_POINT: Vector2 = Vector2(864, -128)
-var break_range: float = 96.0
+var BASE_BREAK_RANGE: float = 48
+var break_range: float = BASE_BREAK_RANGE
 const MAX_POSITIONS: int = 1000
 const MAX_JETPACK_ASCENT_SPEED: float = -225.0
 const COYOTE_TIME: float = 0.1
@@ -65,8 +66,8 @@ var on_ladder: bool = false
 var camera_move_speed: float = 200.0
 var camera_offset: Vector2 = Vector2.ZERO
 
-@onready var hat = $Hat
-@onready var arrow = $Arrow
+@onready var hat: Sprite2D = $Hat
+@onready var arrow: Sprite2D = $Arrow
 
 func _ready() -> void:
 	global_position = SPAWN_POINT
@@ -383,7 +384,7 @@ func upgrade_stamina_level(_new_stamina_level : int) -> void:
 
 func upgrade_mining_range_level(_new_mining_level : int ) -> void:
 	mining_range_level += 1
-	break_range = 96 + mining_range_level * 100
+	break_range = BASE_BREAK_RANGE + mining_range_level * 100
 	print("Mining Level is now " + str(mining_range_level))
 
 func handle_fall_damage(falling_velocity: float) -> void:
