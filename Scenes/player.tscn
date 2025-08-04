@@ -21,6 +21,7 @@ texture = ExtResource("1_4flbx")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 limit_left = 32
+limit_top = -1920
 limit_right = 2592
 
 [node name="Hat" type="Sprite2D" parent="."]

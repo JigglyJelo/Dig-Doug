@@ -48,7 +48,7 @@ var compass_level: int = 0
 
 var gold: int = 0: set = set_gold
 var ladders: int = 0: set = update_ladder_count
-var platforms: int = 0: set = update_platform_count
+var platforms: int = 100: set = update_platform_count
 var dynamite: int = 0: set = update_dynamite_count
 
 var ladders_array: Array[Node2D]
@@ -241,14 +241,17 @@ func pickaxe_click() -> void:
 	tile_layer.erase_cell(cell)
 	if Global.world.ores.get_cell_tile_data(ore) != null and pickaxe_strength >= Global.world.ores.get_cell_source_id(ore):
 		if Global.world.ores.get_cell_source_id(ore) == 0:
-			var base_value := 10
+			const BASE_VALUE: int = 10
 			var depth_bonus := int(pow(cell.y / 32.0, 1.2))  # adjust 32.0 to match your tile size
 			print(cell.y)
-			gold += base_value + depth_bonus
+			var gold_value: int = BASE_VALUE + depth_bonus
+			if gold_value < BASE_VALUE:
+				gold_value = BASE_VALUE
+			gold += gold_value
 		Global.world.ores.erase_cell(ore)
 	stamina -= stamina_loss_per_block
 
-func place_ladder():
+func place_ladder() -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	if mouse_pos.distance_squared_to(global_position) > break_range * break_range:
 		return
@@ -267,7 +270,7 @@ func place_ladder():
 	tile_layer.get_parent().add_child(ladder)
 	ladders -= 1
 
-func place_platform():
+func place_platform() -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	if mouse_pos.distance_squared_to(global_position) > break_range * break_range:
 		return
@@ -286,7 +289,7 @@ func place_platform():
 	tile_layer.get_parent().add_child(platform)
 	platforms -= 1
 
-func place_dynamite():
+func place_dynamite() -> void:
 	var new_dynamite: CharacterBody2D = load("res://Scenes/dynamite.tscn").instantiate()
 	new_dynamite.global_position = global_position
 	tile_layer.get_parent().add_child(new_dynamite)
@@ -322,9 +325,6 @@ func arrow_point_to_nearest_chest() -> void:
 	
 	arrow.rotation = target_angle + deg_to_rad(90)
 
-	print(player_position_vec2)
-	print("Closest chest found at: ", closest_chest)
-
 
 func update_ladder_count(new_ladder_count: int) -> void:
 	ladders = new_ladder_count
@@ -342,20 +342,20 @@ func is_surrounded(cell: Vector2i) -> bool:
 			return false
 	return true
 
-func update_stamina_bar(new_stamina: int):
+func update_stamina_bar(new_stamina: int) -> void:
 	stamina = new_stamina
 	Global.hud.stamina_progress_bar.value = stamina
 	Global.hud.stamina_progress_bar.max_value = max_stamina
 	if stamina <= 0:
 		player_death()
 
-func update_jetpack_bar(new_fuel: float):
+func update_jetpack_bar(new_fuel: float) -> void:
 	var max_fuel: float = get_max_jetpack_fuel()
 	jetpack_fuel = clamp(new_fuel, 0.0, max_fuel)
 	Global.hud.jetpack_bar.max_value = max_fuel
 	Global.hud.jetpack_bar.value = jetpack_fuel
 
-func set_gold(new_gold: int):
+func set_gold(new_gold: int) -> void:
 	gold = new_gold
 	Global.hud.gold_text.text = str(gold) + "G"
 
@@ -366,7 +366,7 @@ func reset_stamina_at_surface(new_stamina: int = 100):
 
 func update_shard_hud(new_shards: int) -> void:
 	pickaxe_shards = new_shards
-	Global.hud.pickaxe_shard_text.text = "Shards: " + str(pickaxe_shards)
+	Global.hud.pickaxe_shard_text.text = "Pickaxe Gems: " + str(pickaxe_shards)
 
 func update_strength_hud(new_strength: int) -> void:
 	pickaxe_strength = new_strength
@@ -386,13 +386,13 @@ func upgrade_mining_range_level(_new_mining_level : int ) -> void:
 	break_range = 96 + mining_range_level * 100
 	print("Mining Level is now " + str(mining_range_level))
 
-func handle_fall_damage(falling_velocity: float):
+func handle_fall_damage(falling_velocity: float) -> void:
 	const THRESHOLD: float = 600.0
 	if falling_velocity > THRESHOLD:
 		stamina -= int(((falling_velocity - THRESHOLD) / (TERMINAL_VELOCITY - THRESHOLD)) * 100)
 		print("Fall damage taken:", stamina, "Velocity:", falling_velocity)
 
-func player_death():
+func player_death() -> void:
 	print("you have died!")
 	Global.world.add_child(load("res://Scenes/death_interface.tscn").instantiate())
 	stamina = max_stamina

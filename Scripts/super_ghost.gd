@@ -2,7 +2,7 @@ extends Ghost
 
 func _ready() -> void:
 	tile_breaker = true
-	damage = 0
+	damage = 33
 
 func _physics_process(delta: float) -> void:
 	if start_delay_timer < start_delay:

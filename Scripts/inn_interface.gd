@@ -1,28 +1,30 @@
 extends CanvasLayer
 
+const FULL_HEAL_BASE_COST: int = 50
+var cost: int = 0  # Saved calculated price
+
 func _ready() -> void:
 	var stamina_missing: int = Global.player.max_stamina - Global.player.stamina
-	var base_cost: float = (float(stamina_missing) / Global.player.max_stamina) * 100.0
-	var cost: int = int(base_cost * (1.0 + Global.player.pickaxe_strength))
-	$PriceLabel.text = "Price: " + str(cost) + "G"
+	cost = _calculate_stamina_cost(stamina_missing)
+	
+	if $PriceLabel:
+		$PriceLabel.text = "Price: " + str(cost) + "G"
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("Escape"):
+	if event.is_action_just_pressed("Escape"):
 		_on_no_button_pressed()
 
 func _on_yes_button_pressed() -> void:
-	var stamina_missing: int = Global.player.max_stamina - Global.player.stamina
-	var base_cost: float = (float(stamina_missing) / Global.player.max_stamina) * 100.0
-	var cost: int = int(base_cost * (1.0 + Global.player.pickaxe_strength))
-
 	if Global.player.gold >= cost:
-		Global.player.reset_stamina_at_surface(100)
+		Global.player.reset_stamina_at_surface(Global.player.max_stamina)
 		Global.player.player_controllable = true
 		Global.player.gold -= cost
 		queue_free()
 	elif Global.player.gold > 0:
-		var affordable_fraction: float = float(Global.player.gold) / (100.0 * (1.0 + Global.player.pickaxe_strength))
-		var restored_stamina: int = int(Global.player.max_stamina * affordable_fraction)
+		var full_heal_cost: float = float(Global.player.max_stamina) * (1.0 + Global.player.pickaxe_strength) * FULL_HEAL_BASE_COST
+		var gold_ratio: float = float(Global.player.gold) / full_heal_cost
+		var restored_stamina: int = int(Global.player.max_stamina * gold_ratio)
+		
 		Global.player.reset_stamina_at_surface(restored_stamina)
 		Global.player.player_controllable = true
 		Global.player.gold = 0
@@ -31,3 +33,9 @@ func _on_yes_button_pressed() -> void:
 func _on_no_button_pressed() -> void:
 	Global.player.player_controllable = true
 	queue_free()
+
+func _calculate_stamina_cost(stamina_missing: int) -> int:
+	if Global.player.max_stamina == 0:
+		return 0
+	var base_cost: float = (float(stamina_missing) / Global.player.max_stamina) * FULL_HEAL_BASE_COST
+	return int(base_cost * (1.0 + Global.player.pickaxe_strength))
