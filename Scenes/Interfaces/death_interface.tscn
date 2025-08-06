@@ -1,11 +1,11 @@
 [gd_scene load_steps=4 format=3 uid="uid://blcvwcptoftup"]
 
-[ext_resource type="Script" uid="uid://dq3rwhq8woj4n" path="res://Scripts/Interfaces/death_interface.gd" id="1_n1xbr"]
-[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="2_uhh27"]
-[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_3qkk2"]
+[ext_resource type="Script" uid="uid://dq3rwhq8woj4n" path="res://Scripts/Interfaces/death_interface.gd" id="1_pjsae"]
+[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="2_1j3hk"]
+[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_v7nid"]
 
 [node name="death_interface" type="CanvasLayer"]
-script = ExtResource("1_n1xbr")
+script = ExtResource("1_pjsae")
 
 [node name="Background" type="Polygon2D" parent="."]
 color = Color(0.0430392, 0.0430392, 0.0430392, 1)
@@ -18,7 +18,7 @@ offset_right = 551.0
 offset_bottom = 97.0
 text = "You died and lost your items
 and half your gold"
-label_settings = ExtResource("2_uhh27")
+label_settings = ExtResource("2_1j3hk")
 horizontal_alignment = 1
 
 [node name="RespawnButton" type="Button" parent="."]
@@ -26,7 +26,7 @@ offset_left = 278.0
 offset_top = 155.0
 offset_right = 382.0
 offset_bottom = 177.0
-theme = ExtResource("3_3qkk2")
+theme = ExtResource("3_v7nid")
 theme_type_variation = &"FlatButton"
 text = "Respawn"
 

@@ -21,17 +21,17 @@ var ores     : TileMapLayer
 var chest_positions : Array[Vector2i] = []
 var spawned_chests : Array[Chest] = []
 
-@export var chest_counter : int = 5
-@export var min_chest_distance : float = 50
+var chest_counter : int = 5
+var min_chest_distance : float = 50
 
-@export var gold_counter : int = 100
-@export var falling_rock_counter : int = 20
-@export var layer_one_patterns : int = 10
-@export var layer_two_patterns : int = 10
-@export var layer_three_patterns : int = 10
-@export var soft_rock_patterns   : int = 10
-@export var hard_rock_patterns   : int = 10
-@export var molten_rock_patterns : int = 10
+var gold_counter : int = 100
+var falling_rock_counter : int = 20
+var layer_one_patterns : int = 8
+var layer_two_patterns : int = 6
+var layer_three_patterns : int = 4
+var soft_rock_patterns   : int = 3
+var hard_rock_patterns   : int = 5
+var molten_rock_patterns : int = 8
 func _ready() -> void:
 	tile_map = get_node("TileMapLayer")
 	ores     = get_node("Ores")

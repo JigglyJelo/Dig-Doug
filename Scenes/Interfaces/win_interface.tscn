@@ -1,11 +1,11 @@
 [gd_scene load_steps=4 format=3 uid="uid://ki7uhlba2sd2"]
 
-[ext_resource type="Script" uid="uid://byjxrj5rlro3" path="res://Scripts/Interfaces/win_interface.gd" id="1_xj1ti"]
-[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="2_2vfxu"]
-[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_ys83h"]
+[ext_resource type="Script" uid="uid://byjxrj5rlro3" path="res://Scripts/Interfaces/win_interface.gd" id="1_bs8hx"]
+[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Materials/LabelSetting.tres" id="2_cpbb3"]
+[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="3_0lb1a"]
 
 [node name="win_interface" type="CanvasLayer"]
-script = ExtResource("1_xj1ti")
+script = ExtResource("1_bs8hx")
 
 [node name="Background" type="Polygon2D" parent="."]
 color = Color(0.634558, 0.631957, 7.70092e-07, 1)
@@ -18,7 +18,7 @@ offset_right = 551.0
 offset_bottom = 195.0
 text = "YOU successfully found the legendary
 treasure and survived!"
-label_settings = ExtResource("2_2vfxu")
+label_settings = ExtResource("2_cpbb3")
 horizontal_alignment = 1
 
 [node name="ProgressLabel" type="Label" parent="."]
@@ -27,7 +27,7 @@ offset_top = 200.0
 offset_right = 378.0
 offset_bottom = 223.0
 text = "(The end)"
-label_settings = ExtResource("2_2vfxu")
+label_settings = ExtResource("2_cpbb3")
 horizontal_alignment = 1
 
 [node name="CloseButton" type="Button" parent="."]
@@ -36,7 +36,7 @@ offset_left = 554.0
 offset_top = 40.0
 offset_right = 574.0
 offset_bottom = 62.0
-theme = ExtResource("3_ys83h")
+theme = ExtResource("3_0lb1a")
 theme_type_variation = &"FlatButton"
 text = "X"
 

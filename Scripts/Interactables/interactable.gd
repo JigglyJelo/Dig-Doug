@@ -26,7 +26,7 @@ func _on_body_exited(body: Node2D) -> void:
 		set_physics_process(false)
 
 func set_unbreakable_ground_below_me():
-	for i in range(5):
+	for i in range(4):
 		var cell : Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(Vector2i(int(position.x) + i * 32, int(position.y))))
 		Global.world.ores.set_cell(cell, Global.BEDROCK_SOURCE_ID, Vector2i(0,0))
 		Global.world.tile_map.erase_cell(cell)

@@ -13,7 +13,7 @@ func _ready() -> void:
 
 func _on_yes_button_pressed() -> void:
 	if Global.player.gold >= cost:
-		Global.player.reset_stamina_at_surface(Global.player.max_stamina)
+		Global.player.stamina = Global.player.max_stamina
 		Global.player.player_controllable = true
 		Global.player.gold -= cost
 		queue_free()
@@ -22,7 +22,7 @@ func _on_yes_button_pressed() -> void:
 		var gold_ratio: float = float(Global.player.gold) / full_heal_cost
 		var restored_stamina: int = int(Global.player.max_stamina * gold_ratio)
 		
-		Global.player.reset_stamina_at_surface(restored_stamina)
+		Global.player.stamina = restored_stamina
 		Global.player.player_controllable = true
 		Global.player.gold = 0
 		queue_free()

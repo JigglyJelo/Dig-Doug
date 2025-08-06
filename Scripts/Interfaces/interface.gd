@@ -6,7 +6,7 @@ func _ready() -> void:
 	Global.player.player_controllable = false
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("Escape"):
+	if event.is_action_released("Escape"):
 		close_screen()
 
 func close_screen() -> void:

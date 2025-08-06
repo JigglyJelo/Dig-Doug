@@ -10,7 +10,7 @@ const JETPACK_FUEL_PER_LEVEL: float = 15.0  # Additional fuel per level
 const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -400.0
-const SPAWN_POINT: Vector2 = Vector2(864, -128)
+const SPAWN_POINT: Vector2 = Vector2(864, -128-1)
 var BASE_BREAK_RANGE: float = 48
 var break_range: float = BASE_BREAK_RANGE
 const MAX_POSITIONS: int = 1000
@@ -35,9 +35,9 @@ var tile_layer: TileMapLayer
 func get_max_jetpack_fuel() -> float:
 	return BASE_JETPACK_FUEL + float(jetpack_level - 1) * JETPACK_FUEL_PER_LEVEL
 
-@export var stamina_loss_per_block : int = 6
-var max_stamina: int = 100: set = update_stamina_bar
-var stamina : int = max_stamina: set = update_stamina_bar
+var stamina_loss_per_block : float = 6
+var max_stamina: float = 100: set = update_stamina_bar
+var stamina : float = max_stamina: set = update_stamina_bar
 
 # Upgrades
 var stamina_level: int = 0: set = upgrade_stamina_level
@@ -48,9 +48,9 @@ var jetpack_level: int = 0
 var compass_level: int = 0
 
 var gold: int = 0: set = set_gold
-var ladders: int = 0: set = update_ladder_count
-var platforms: int = 100: set = update_platform_count
-var dynamite: int = 0: set = update_dynamite_count
+var ladders: int = 3: set = update_ladder_count
+var platforms: int = 3: set = update_platform_count
+var dynamite: int = 1: set = update_dynamite_count
 
 var ladders_array: Array[Node2D]
 var platforms_array: Array[Node2D]
@@ -58,7 +58,6 @@ var platforms_array: Array[Node2D]
 var pickaxe_shards_needed_to_upgrade: int = 3
 var pickaxe_shards: int = 0: set = update_shard_hud
 var pickaxe_strength: int = 0: set = update_strength_hud
-var obtained_chest: bool = false
 
 # Ladder climbing
 var ladder_overlap_count: int = 0
@@ -72,6 +71,10 @@ var camera_offset: Vector2 = Vector2.ZERO
 func _ready() -> void:
 	global_position = SPAWN_POINT
 	tile_layer = Global.world.tile_map
+	Global.hud.inventory_slots[1].counter.text = str(ladders)
+	Global.hud.inventory_slots[2].counter.text = str(platforms)
+	Global.hud.inventory_slots[3].counter.text = str(dynamite)
+	
 
 func handle_camera_movement(delta: float) -> void:
 	var cam_input := Input.get_vector("CameraLeft", "CameraRight", "CameraUp", "CameraDown")
@@ -87,7 +90,7 @@ func _physics_process(delta: float) -> void:
 	if not player_controllable:
 		return
 
-	if Input.is_action_just_pressed("Escape"):
+	if Input.is_action_just_pressed("Escape") and player_controllable:
 		Global.hud.start_pause()
 
 	var jump_pressed := Input.is_action_pressed("Jump")
@@ -343,7 +346,7 @@ func is_surrounded(cell: Vector2i) -> bool:
 			return false
 	return true
 
-func update_stamina_bar(new_stamina: int) -> void:
+func update_stamina_bar(new_stamina: float) -> void:
 	stamina = new_stamina
 	Global.hud.stamina_progress_bar.value = stamina
 	Global.hud.stamina_progress_bar.max_value = max_stamina
@@ -359,11 +362,6 @@ func update_jetpack_bar(new_fuel: float) -> void:
 func set_gold(new_gold: int) -> void:
 	gold = new_gold
 	Global.hud.gold_text.text = str(gold) + "G"
-
-func reset_stamina_at_surface(new_stamina: int = 100):
-	stamina = new_stamina
-	obtained_chest = false
-	print("reached the surface")
 
 func update_shard_hud(new_shards: int) -> void:
 	pickaxe_shards = new_shards
@@ -395,16 +393,17 @@ func handle_fall_damage(falling_velocity: float) -> void:
 
 func player_death() -> void:
 	print("you have died!")
-	Global.world.add_child(load("res://Scenes/death_interface.tscn").instantiate())
+	Global.world.add_child(load("res://Scenes/Interfaces/death_interface.tscn").instantiate())
 	stamina = max_stamina
 	ladders = 0
 	platforms = 0
+	dynamite = 0
 	Global.world.reset_chests()
 	Global.music.play_song(Music.MusicEnum.None)
 	gold /= 2
 
 func player_respawn() -> void:
+	Global.player.get_node("Camera2D").position = Vector2.ZERO
 	global_position = SPAWN_POINT
 	velocity = Vector2.ZERO
-	Global.player.get_node("Camera2D").position = Vector2.ZERO
 	Global.music.play_song(Music.MusicEnum.Spawn)

@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 	if Global.player.global_position.y <= -128:
 		queue_free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
-		Global.world.add_child(load("res://Scenes/win_interface.tscn").instantiate())
+		Global.world.add_child(load("res://Scenes/Interfaces/win_interface.tscn").instantiate())
 		return
 	else:
 		global_position += (Global.player.global_position - global_position).normalized() * (50.0+bonus_speed) * delta

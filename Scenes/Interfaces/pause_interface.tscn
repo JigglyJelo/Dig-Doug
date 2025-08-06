@@ -1,11 +1,11 @@
 [gd_scene load_steps=3 format=3 uid="uid://dauyjvrkrhkgf"]
 
-[ext_resource type="Script" uid="uid://dv56luv7sct70" path="res://Scripts/Interfaces/pause_interface.gd" id="1_y7drc"]
-[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="2_lyvos"]
+[ext_resource type="Script" uid="uid://dv56luv7sct70" path="res://Scripts/Interfaces/pause_interface.gd" id="1_l77t1"]
+[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Materials/shop_button.tres" id="2_rw8gf"]
 
 [node name="PauseInterface" type="CanvasLayer"]
 process_mode = 2
-script = ExtResource("1_y7drc")
+script = ExtResource("1_l77t1")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 offset_left = 295.0
@@ -16,19 +16,19 @@ alignment = 1
 
 [node name="ResumeButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("2_lyvos")
+theme = ExtResource("2_rw8gf")
 theme_type_variation = &"FlatButton"
 text = "Resume"
 
 [node name="RespawnButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("2_lyvos")
+theme = ExtResource("2_rw8gf")
 theme_type_variation = &"FlatButton"
 text = "RESPAWN"
 
 [node name="QuitButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("2_lyvos")
+theme = ExtResource("2_rw8gf")
 theme_type_variation = &"FlatButton"
 text = "QUIT"
 

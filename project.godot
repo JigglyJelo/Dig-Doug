@@ -13,6 +13,7 @@ config_version=5
 config/name="Loop"
 run/main_scene="res://master.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="uid://ddsxc6i3jpaaw"
 
 [autoload]
 

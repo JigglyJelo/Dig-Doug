@@ -38,7 +38,7 @@ func update_selected_slot(new_slot: int) -> void:
 		inventory_slots[i].selected = (i == inventory_slot_selected)
 
 func start_pause() -> void:
-	pause_menu = load("res://Scenes/pause_interface.tscn").instantiate()
+	pause_menu = load("res://Scenes/Interfaces/pause_interface.tscn").instantiate()
 	hide()
 	pause_menu.visible = true
 	add_child(pause_menu)

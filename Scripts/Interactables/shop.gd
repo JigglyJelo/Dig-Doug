@@ -8,5 +8,4 @@ func _ready() -> void:
 
 func interact() -> void:
 	Global.player.player_controllable = false
-	add_child(load("res://Scenes/shop_interface.tscn").instantiate())
-	#Global.player.add_key()
+	add_child(load("res://Scenes/Interfaces/shop_interface.tscn").instantiate())

@@ -7,4 +7,4 @@ func _ready() -> void:
 	
 func interact() -> void:
 	Global.player.player_controllable = false
-	add_child(load("res://Scenes/inn_interface.tscn").instantiate())
+	add_child(load("res://Scenes/Interfaces/inn_interface.tscn").instantiate())

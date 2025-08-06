@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	
 	var movement_vector
 	if Global.player.global_position.y <= -64:
-		queue_free()
+		free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
 		return
 	else:
@@ -51,7 +51,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		Global.player.stamina -= damage
 		start_delay_timer = randf()
 		
-
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.get_parent() is Ghost:
