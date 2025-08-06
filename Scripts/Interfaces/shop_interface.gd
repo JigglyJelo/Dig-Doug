@@ -3,7 +3,7 @@ extends Interface
 var jetpack_prices: Array[int] = [300, 500, 600, 700, 800, 1000, 1300, 1700, 1900, 2000]
 var range_prices: Array[int] = [20, 50, 100, 200, 400, 500, 600, 700, 800, 1000]
 var stamina_prices: Array[int] = [100, 175, 250, 400, 600, 800, 1000, 1250, 1500, 2000]
-var stamina_block_prices: Array[int] = [300, 800, 1500, 3000, 4000]
+var stamina_block_prices: Array[int] = [200, 400, 700, 1000, 1500]
 
 func _ready() -> void:
 	super._ready()

@@ -34,8 +34,8 @@ var tile_layer: TileMapLayer
 
 func get_max_jetpack_fuel() -> float:
 	return BASE_JETPACK_FUEL + float(jetpack_level - 1) * JETPACK_FUEL_PER_LEVEL
-
-var stamina_loss_per_block : float = 6
+const BASE_STAMINA_LOSS_PER_BLOCK: float = 2
+var stamina_loss_per_block : float = BASE_STAMINA_LOSS_PER_BLOCK
 var max_stamina: float = 100: set = update_stamina_bar
 var stamina : float = max_stamina: set = update_stamina_bar
 
@@ -211,15 +211,20 @@ func exit_ladder():
 		on_ladder = false
 
 # -- Tile breaking and placing --
+
+func is_block_within_range(cell_world_pos: Vector2) -> bool:
+	return cell_world_pos.distance_squared_to(global_position) <= break_range * break_range
+
 func pickaxe_click() -> void:
 	if stamina <= stamina_loss_per_block:
 		return
 	var mouse_pos: Vector2 = get_global_mouse_position()
-	if mouse_pos.distance_squared_to(global_position) > break_range * break_range:
-		return
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
 	var ore: Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
 	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	if not is_block_within_range(cell_world_pos):
+		return
 
 	for ladder in ladders_array:
 		if ladder.position.distance_to(cell_world_pos) < 1.0:
@@ -235,19 +240,22 @@ func pickaxe_click() -> void:
 
 	if tile_layer.get_cell_tile_data(cell) == null:
 		return
+
 	var cella := tile_layer.local_to_map(tile_layer.to_local(get_global_mouse_position()))
 	var source := tile_layer.get_cell_source_id(cell)
 	print("Tile at", cella, "has source ID:", source)
+
 	if is_surrounded(cell):
 		return
 	if tile_layer.get_cell_source_id(cell) > pickaxe_strength:
 		return
+
 	tile_layer.erase_cell(cell)
+
 	if Global.world.ores.get_cell_tile_data(ore) != null and pickaxe_strength >= Global.world.ores.get_cell_source_id(ore):
 		if Global.world.ores.get_cell_source_id(ore) == 0:
 			const BASE_VALUE: int = 10
-			var depth_bonus := int(pow(cell.y / 32.0, 1.2))  # adjust 32.0 to match your tile size
-			print(cell.y)
+			var depth_bonus := int(pow(cell.y / 32.0, 1.2))
 			var gold_value: int = BASE_VALUE + depth_bonus
 			if gold_value < BASE_VALUE:
 				gold_value = BASE_VALUE
@@ -257,13 +265,13 @@ func pickaxe_click() -> void:
 
 func place_ladder() -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
-	if mouse_pos.distance_squared_to(global_position) > break_range * break_range:
-		return
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	if not is_block_within_range(cell_world_pos):
+		return
 	if tile_layer.get_cell_tile_data(cell) != null:
 		return
-
-	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
 	for node in ladders_array:
 		if node.position.distance_to(cell_world_pos) < 1.0:
 			return
@@ -276,13 +284,13 @@ func place_ladder() -> void:
 
 func place_platform() -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
-	if mouse_pos.distance_squared_to(global_position) > break_range * break_range:
-		return
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	if not is_block_within_range(cell_world_pos):
+		return
 	if tile_layer.get_cell_tile_data(cell) != null:
 		return
-
-	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
 	for node in platforms_array:
 		if node.position.distance_to(cell_world_pos) < 1.0:
 			return
@@ -372,7 +380,7 @@ func update_strength_hud(new_strength: int) -> void:
 	
 func upgrade_stamina_block_level(_new_stamina_level : int) -> void:
 	stamina_block_level += 1
-	stamina_loss_per_block = 6-(stamina_block_level)
+	stamina_loss_per_block = BASE_STAMINA_LOSS_PER_BLOCK-(stamina_block_level*0.2)
 	print("Stamaina Level is now " + str(stamina_level))
 
 func upgrade_stamina_level(_new_stamina_level : int) -> void:
@@ -382,7 +390,7 @@ func upgrade_stamina_level(_new_stamina_level : int) -> void:
 
 func upgrade_mining_range_level(_new_mining_level : int ) -> void:
 	mining_range_level += 1
-	break_range = BASE_BREAK_RANGE + mining_range_level * 100
+	break_range = BASE_BREAK_RANGE + mining_range_level * 32
 	print("Mining Level is now " + str(mining_range_level))
 
 func handle_fall_damage(falling_velocity: float) -> void:

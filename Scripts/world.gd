@@ -36,11 +36,6 @@ func _ready() -> void:
 	tile_map = get_node("TileMapLayer")
 	ores     = get_node("Ores")
 
-	#for i in range(X_END):
-		#generate_dirt_column(COLUMN_X + i, Y_START, Y_END)
-		#generate_stone_column(COLUMN_X + i, Y_START, Y_END)
-		#generate_core_column(COLUMN_X + i, Y_START, Y_END)
-
 	generate_falling_rock()
 	generate_layer_one_patterns()
 	generate_layer_two_patterns()
@@ -50,21 +45,6 @@ func _ready() -> void:
 	generate_molten_rock()
 	generate_chests()
 	generate_gold()
-
-func generate_dirt_column(x: int, y_start: int, y_end: int) -> void:
-	for y in range(y_start, y_end + 1):
-		var coords := Vector2i(x, y)
-		tile_map.set_cell(coords, DIRT_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
-
-func generate_stone_column(x : int, y_start: int, y_end:int) -> void:
-	for y in range(y_start, y_end + 1):
-		var coords := Vector2i(x, y + 64) # offset stone layer down
-		tile_map.set_cell(coords, STONE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
-
-func generate_core_column(x: int, y_start: int, y_end: int) -> void:
-	for y in range(y_start, y_end + 1):
-		var coords := Vector2i(x, y + 128) # offset core layer down further
-		tile_map.set_cell(coords, CORE_TILE_SOURCE_ID, ATLAS_COORDS, ALT_TILE)
 
 func generate_chests() -> void:
 	spawned_chests.clear()
@@ -137,9 +117,9 @@ func generate_chests() -> void:
 			spawned_chests.append(new_chest)
 			chest_positions.append(pos)
 			add_child(new_chest)
-	var layer_ones = 0
-	var layer_twos = 0
-	var layer_threes = 0
+	var layer_ones: int = 0
+	var layer_twos: int = 0
+	var layer_threes: int = 0
 	for chest: Chest in spawned_chests:
 		match chest.layer:
 			0:
