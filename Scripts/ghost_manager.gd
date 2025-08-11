@@ -1,0 +1,24 @@
+extends Node
+class_name GhostManager
+
+var ghost_nodes: Array[Ghost]
+var ghost_index: int = 0
+
+func _ready() -> void:
+	Global.ghost_manager = self
+	for ghost: Ghost in get_children():
+		ghost_nodes.append(ghost)
+
+func spawn_ghost() -> Ghost:
+	var ghost: Ghost = ghost_nodes[ghost_index]
+	ghost.spawned = true
+	ghost.damage = 34*(Global.player.pickaxe_strength+1)
+	ghost_index += 1
+	if ghost_index >= ghost_nodes.size():
+		ghost_index = 0
+	return ghost
+	
+func reset_ghosts() -> void:
+	ghost_index = 0
+	for ghost: Ghost in ghost_nodes:
+		ghost.reset()

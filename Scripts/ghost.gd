@@ -1,21 +1,21 @@
 extends Sprite2D
 class_name Ghost
-var player: Player
-var tile_layer: TileMapLayer
 
-var start_delay: float = 1.0
-var step_delay: float = 0.1
-var step_timer: float = 0.0
+const START_DELAY: float = 1.0
 var start_delay_timer: float = 0.0
-var damage: int = 34*(Global.player.pickaxe_strength+1)
-
+var damage: int
+var spawned: bool = false
 var tile_breaker : bool = false
-func _ready() -> void:
-	modulate = Color(randf_range(0,1), randf_range(0,1), randf_range(0,1), 1)
+	
+func reset() -> void:
+	spawned = false
+	start_delay_timer = 0.0
+	global_position = Vector2.INF
 
 func _physics_process(delta: float) -> void:
-	
-	if start_delay_timer < start_delay:
+	if not spawned:
+		return
+	if start_delay_timer < START_DELAY:
 		start_delay_timer += delta
 		return
 	var distance: float = global_position.distance_to(Global.player.global_position)
@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	elif distance >= 100:
 		bonus_speed = 50
 	
-	var movement_vector
+	var movement_vector: Vector2
 	if Global.player.global_position.y <= -64:
 		free()
 		Global.music.play_song(Music.MusicEnum.Spawn)
@@ -40,14 +40,14 @@ func _physics_process(delta: float) -> void:
 
 	if tile_breaker:
 		#print(Global.world.tile_map.get_cell_tile_data())
-		var cell = Global.world.tile_map.local_to_map(Global.world.tile_map.to_local(global_position))
+		var cell: Vector2i = Global.world.tile_map.local_to_map(Global.world.tile_map.to_local(global_position))
 		Global.world.tile_map.erase_cell(cell)
 
 	flip_h = true if movement_vector.x < 0 else false
 			
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and start_delay_timer >= start_delay:
+	if body.is_in_group("player") and start_delay_timer >= START_DELAY:
 		Global.player.stamina -= damage
 		start_delay_timer = randf()
 		

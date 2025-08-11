@@ -1,4 +1,4 @@
-[gd_scene load_steps=99 format=4 uid="uid://dvk0iwl1vik42"]
+[gd_scene load_steps=101 format=4 uid="uid://dvk0iwl1vik42"]
 
 [ext_resource type="Script" uid="uid://1jk1ntiqi5qn" path="res://Scripts/world.gd" id="1_8j60k"]
 [ext_resource type="Texture2D" uid="uid://cd3006dmym4f2" path="res://Sprites/Backgrounds/Sky.png" id="2_0pcbe"]
@@ -21,7 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Sprites/tile.png" id="20_no8kt"]
 [ext_resource type="Texture2D" uid="uid://ddsxc6i3jpaaw" path="res://Sprites/characters/cowboy_hat.png" id="21_xbk3s"]
 [ext_resource type="Texture2D" uid="uid://dsuicljqdr6rf" path="res://Sprites/Items/PickaxeStick.png" id="22_i4fjy"]
+[ext_resource type="Script" uid="uid://dro8ru7a8wetm" path="res://Scripts/ghost_manager.gd" id="23_no8kt"]
 [ext_resource type="Texture2D" uid="uid://didc6expnimia" path="res://Sprites/Items/PickaxeTop.png" id="23_pt3ps"]
+[ext_resource type="PackedScene" uid="uid://dug681yvno402" path="res://Scenes/ghost.tscn" id="24_xbk3s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pyn1s"]
 texture = ExtResource("2_0pcbe")
@@ -517,6 +519,24 @@ flip_h = true
 [node name="Sprite2D" type="Sprite2D" parent="fake player/Node2D/Sprite2D2"]
 texture = ExtResource("23_pt3ps")
 flip_h = true
+
+[node name="GhostManager" type="Node" parent="."]
+script = ExtResource("23_no8kt")
+
+[node name="Ghost" parent="GhostManager" instance=ExtResource("24_xbk3s")]
+position = Vector2(9.22337e+18, 9.22337e+18)
+
+[node name="Ghost2" parent="GhostManager" instance=ExtResource("24_xbk3s")]
+position = Vector2(9.22337e+18, 9.22337e+18)
+
+[node name="Ghost3" parent="GhostManager" instance=ExtResource("24_xbk3s")]
+position = Vector2(9.22337e+18, 9.22337e+18)
+
+[node name="Ghost4" parent="GhostManager" instance=ExtResource("24_xbk3s")]
+position = Vector2(9.22337e+18, 9.22337e+18)
+
+[node name="Ghost5" parent="GhostManager" instance=ExtResource("24_xbk3s")]
+position = Vector2(9.22337e+18, 9.22337e+18)
 
 [connection signal="body_entered" from="MusicAreas/LayerOne" to="MusicAreas" method="start_spawn_music"]
 [connection signal="body_entered" from="MusicAreas/LayerTwo" to="MusicAreas" method="start_two_music"]

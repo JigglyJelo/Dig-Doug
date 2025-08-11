@@ -8,34 +8,32 @@ const CORE_TILE_SOURCE_ID := 2  # assuming IDs are 0,1,2 for 3 layers
 const ATLAS_COORDS := Vector2i(0, 0)
 const ALT_TILE := 0  # usually 0 unless you use alternative tiles
 
-const CHEST        = preload("res://Scenes/chest.tscn")
-const FALLING_ROCK = preload("res://Scenes/falling_rock.tscn")
+const CHEST: PackedScene = preload("res://Scenes/chest.tscn")
+const FALLING_ROCK: PackedScene = preload("res://Scenes/falling_rock.tscn")
 
 const Y_START := 0
 const Y_END := 16 * 4
 const COLUMN_X := 0
 const X_END := 82
 
-var tile_map : TileMapLayer
-var ores     : TileMapLayer
-var chest_positions : Array[Vector2i] = []
-var spawned_chests : Array[Chest] = []
+var tile_map: TileMapLayer
+var ores: TileMapLayer
+var chest_positions: Array[Vector2i] = []
+var spawned_chests: Array[Chest] = []
 
-var chest_counter : int = 5
-var min_chest_distance : float = 50
-
-var gold_counter : int = 100
-var falling_rock_counter : int = 20
-var layer_one_patterns : int = 8
-var layer_two_patterns : int = 6
-var layer_three_patterns : int = 4
-var soft_rock_patterns   : int = 3
-var hard_rock_patterns   : int = 5
-var molten_rock_patterns : int = 8
+var chest_counter: int = 5
+var min_chest_distance: float = 50
+var gold_counter: int = 100
+var falling_rock_counter: int = 20
+var layer_one_patterns: int = 8
+var layer_two_patterns: int = 6
+var layer_three_patterns: int = 4
+var soft_rock_patterns: int = 3
+var hard_rock_patterns: int = 5
+var molten_rock_patterns: int = 8
 func _ready() -> void:
-	tile_map = get_node("TileMapLayer")
-	ores     = get_node("Ores")
-
+	tile_map = $TileMapLayer
+	ores = $Ores
 	generate_falling_rock()
 	generate_layer_one_patterns()
 	generate_layer_two_patterns()
@@ -56,7 +54,7 @@ func generate_chests() -> void:
 	var base_y_offsets := [0, 64, 128] # only 3 layers now
 	var total_layers := 3
 
-	for i in range(total_layers):
+	for i: int in range(total_layers):
 		var y_offset = base_y_offsets[i]
 		var count := chest_counter + i
 
@@ -139,7 +137,7 @@ func generate_chests() -> void:
 	add_child(super_chest)
 
 func generate_soft_rock() -> void:
-	for i in range(soft_rock_patterns):
+	for i: int in range(soft_rock_patterns):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
 		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(4,9))
 		for cell in pattern.get_used_cells():
@@ -150,9 +148,9 @@ func generate_soft_rock() -> void:
 		ores.set_pattern(coords, pattern)
 
 func generate_hard_rock() -> void:
-	for i in range(hard_rock_patterns):
+	for i: int in range(hard_rock_patterns):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), 64 + randi_range(Y_START, Y_END))
-		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(10,15))
+		var pattern: TileMapPattern = ores.tile_set.get_pattern(randi_range(10,15))
 		for cell in pattern.get_used_cells():
 			cell += coords
 			if tile_map.get_cell_tile_data(cell) != null:
@@ -161,9 +159,9 @@ func generate_hard_rock() -> void:
 		ores.set_pattern(coords, pattern)
 
 func generate_molten_rock() -> void:
-	for i in range(molten_rock_patterns):
+	for i: int in range(molten_rock_patterns):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), 129 + randi_range(Y_START, Y_END))
-		var pattern : TileMapPattern = ores.tile_set.get_pattern(randi_range(16,24))
+		var pattern: TileMapPattern = ores.tile_set.get_pattern(randi_range(16,24))
 		for cell in pattern.get_used_cells():
 			cell += coords
 			if tile_map.get_cell_tile_data(cell) != null:
@@ -173,7 +171,7 @@ func generate_molten_rock() -> void:
 
 
 func generate_gold() -> void:
-	for i in range(gold_counter):
+	for i: int in range(gold_counter):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
 		var pattern: TileMapPattern = ores.tile_set.get_pattern(randi_range(0, 3))
 		var adjusted_cells: Array[Vector2i] = []
@@ -188,9 +186,9 @@ func generate_gold() -> void:
 		ores.set_pattern(coords, pattern)
 
 func generate_layer_one_patterns() -> void:
-	for i in range(layer_one_patterns):
+	for i: int in range(layer_one_patterns):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
-		var pattern : TileMapPattern = tile_map.tile_set.get_pattern(randi_range(0,9))
+		var pattern: TileMapPattern = tile_map.tile_set.get_pattern(randi_range(0,9))
 		tile_map.set_pattern(coords, pattern)
 		for cell in pattern.get_used_cells():
 			cell += coords
@@ -198,9 +196,9 @@ func generate_layer_one_patterns() -> void:
 			ores.erase_cell(cell)
 
 func generate_layer_two_patterns() -> void:
-	for i in range(layer_two_patterns):
+	for i: int in range(layer_two_patterns):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), 64 + randi_range(Y_START, Y_END))
-		var pattern : TileMapPattern = tile_map.tile_set.get_pattern(randi_range(10,19))
+		var pattern: TileMapPattern = tile_map.tile_set.get_pattern(randi_range(10,19))
 		tile_map.set_pattern(coords, pattern)
 		for cell in pattern.get_used_cells():
 			cell += coords
@@ -208,7 +206,7 @@ func generate_layer_two_patterns() -> void:
 			ores.erase_cell(cell)
 
 func generate_layer_three_patterns() -> void:
-	for i in range(layer_three_patterns):
+	for i: int in range(layer_three_patterns):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), 128 + randi_range(Y_START, Y_END))
 		var pattern : TileMapPattern = tile_map.tile_set.get_pattern(randi_range(20,29))
 		tile_map.set_pattern(coords, pattern)
@@ -219,7 +217,7 @@ func generate_layer_three_patterns() -> void:
 
 
 func generate_falling_rock() -> void:
-	for i in range(falling_rock_counter):
+	for i: int in range(falling_rock_counter):
 		var coords := Vector2i(randi_range(COLUMN_X, X_END), randi_range(Y_START, Y_END))
 		if tile_map.get_cell_tile_data(coords) == null:
 			continue
@@ -234,6 +232,7 @@ func reset_chests() -> void:
 	for chest: Chest in spawned_chests:
 		if chest.layer == Global.player.pickaxe_strength:
 			chest.is_open = false
+	Global.ghost_manager.reset_ghosts()
 
 # Helper functions from original (optional)
 func _is_valid_candidate(candidate: Vector2i, grid: Dictionary, cell_size: float, min_dist_sq: float) -> bool:
