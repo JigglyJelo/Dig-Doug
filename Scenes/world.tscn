@@ -524,19 +524,19 @@ flip_h = true
 script = ExtResource("23_no8kt")
 
 [node name="Ghost" parent="GhostManager" instance=ExtResource("24_xbk3s")]
-position = Vector2(9.22337e+18, 9.22337e+18)
+position = Vector2(-2000, 1000)
 
 [node name="Ghost2" parent="GhostManager" instance=ExtResource("24_xbk3s")]
-position = Vector2(9.22337e+18, 9.22337e+18)
+position = Vector2(-2000, 2000)
 
 [node name="Ghost3" parent="GhostManager" instance=ExtResource("24_xbk3s")]
-position = Vector2(9.22337e+18, 9.22337e+18)
+position = Vector2(-2000, 3000)
 
 [node name="Ghost4" parent="GhostManager" instance=ExtResource("24_xbk3s")]
-position = Vector2(9.22337e+18, 9.22337e+18)
+position = Vector2(-2000, 4000)
 
 [node name="Ghost5" parent="GhostManager" instance=ExtResource("24_xbk3s")]
-position = Vector2(9.22337e+18, 9.22337e+18)
+position = Vector2(-2000, 5000)
 
 [connection signal="body_entered" from="MusicAreas/LayerOne" to="MusicAreas" method="start_spawn_music"]
 [connection signal="body_entered" from="MusicAreas/LayerTwo" to="MusicAreas" method="start_two_music"]
