@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://b30sc437742gq"]
+[gd_scene load_steps=6 format=3 uid="uid://b30sc437742gq"]
 
 [ext_resource type="Script" uid="uid://dvyop1k5yiy8j" path="res://Scripts/Main Menu/main_menu.gd" id="1_armea"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Font/RasterForgeRegular-JpBgm.ttf" id="2_7xkbd"]
+[ext_resource type="AudioStream" uid="uid://7vk6imkmbqth" path="res://Music/8-bit_danger_strong_boss.ogg" id="3_fr3p2"]
+[ext_resource type="AudioStream" uid="uid://co2khsqpqipxi" path="res://Music/dungeon2.ogg" id="4_r7gth"]
+[ext_resource type="AudioStream" uid="uid://btx4w4lukuhcf" path="res://Music/Exploring a cave.ogg" id="5_46knf"]
 
 [node name="main_menu" type="Control"]
 layout_mode = 3
@@ -101,6 +104,21 @@ max_value = 1.0
 step = 0.01
 value = 0.5
 ticks_on_borders = true
+
+[node name="GhostSongLoader" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fr3p2")
+volume_db = -80.0
+autoplay = true
+
+[node name="StoneSongLoader" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_r7gth")
+volume_db = -80.0
+autoplay = true
+
+[node name="CoreSongLoader" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_46knf")
+volume_db = -80.0
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Controls" to="." method="_on_controls_pressed"]
