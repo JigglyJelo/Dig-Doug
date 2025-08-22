@@ -22,10 +22,11 @@ var tile_breaker: bool = false
 
 
 func reset() -> void:
+	set_physics_process(false)
 	spawned = false
 	start_delay_timer = 0.0
-	global_position = Vector2.INF
 	collsion_shape.set_deferred("disabled", true)
+	global_position = Vector2(randf_range(1000000,100000000),randf_range(1000000,100000000))
 
 func _physics_process(delta: float) -> void:
 	if not spawned:

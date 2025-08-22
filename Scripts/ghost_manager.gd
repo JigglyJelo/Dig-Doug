@@ -17,6 +17,7 @@ func _physics_process(delta: float) -> void:
 func spawn_ghost() -> Ghost:
 	var ghost: Ghost = ghost_nodes[ghost_index]
 	ghost.spawned = true
+	ghost.set_physics_process(true)
 	ghost.damage = 34*(Global.player.pickaxe_strength+1)
 	ghost.collsion_shape.set_deferred("disabled", false)
 	ghost_index += 1
