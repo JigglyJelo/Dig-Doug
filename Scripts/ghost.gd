@@ -19,6 +19,7 @@ var spawned: bool = false
 var tile_breaker: bool = false
 
 func reset() -> void:
+	set_physics_process(false)
 	spawned = false
 	start_delay_timer = 0.0
 	global_position = Vector2.INF
