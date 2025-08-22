@@ -5,7 +5,7 @@ func _ready() -> void:
 	damage = 33
 
 func _physics_process(delta: float) -> void:
-	if start_delay_timer < start_delay:
+	if start_delay_timer < START_DELAY:
 		start_delay_timer += delta
 		return
 	var distance: float = global_position.distance_to(Global.player.global_position)
@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 			
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and start_delay_timer >= start_delay:
+	if body.is_in_group("player") and start_delay_timer >= START_DELAY:
 		Global.player.stamina -= damage
 		start_delay_timer = randf()
 		

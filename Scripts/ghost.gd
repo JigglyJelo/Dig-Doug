@@ -31,8 +31,6 @@ func _physics_process(delta: float) -> void:
 	
 	var movement_vector: Vector2
 	if Global.player.global_position.y <= -64:
-		free()
-		Global.music.play_song(Music.MusicEnum.Spawn)
 		return
 	else:
 		movement_vector = (Global.player.global_position - global_position).normalized()

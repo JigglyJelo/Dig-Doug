@@ -8,6 +8,11 @@ func _ready() -> void:
 	Global.ghost_manager = self
 	for ghost: Ghost in get_children():
 		ghost_nodes.append(ghost)
+		
+func _physics_process(delta: float) -> void:
+	if Global.player.global_position.y <= -64 and Global.music.current_song == Music.MusicEnum.Chase:
+		Global.music.play_song(Music.MusicEnum.Spawn)
+		reset_ghosts()
 
 func spawn_ghost() -> Ghost:
 	var ghost: Ghost = ghost_nodes[ghost_index]
