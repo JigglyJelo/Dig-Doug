@@ -18,10 +18,14 @@ var damage: int
 var spawned: bool = false
 var tile_breaker: bool = false
 
+@onready var collsion_shape = $Area2D/CollisionShape2D
+
+
 func reset() -> void:
 	spawned = false
 	start_delay_timer = 0.0
 	global_position = Vector2.INF
+	collsion_shape.set_deferred("disabled", true)
 
 func _physics_process(delta: float) -> void:
 	if not spawned:
