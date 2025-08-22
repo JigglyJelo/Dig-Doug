@@ -30,14 +30,10 @@ func _physics_process(delta: float) -> void:
 		bonus_speed = 50
 	
 	var movement_vector: Vector2
-	if Global.player.global_position.y <= -64:
-		return
-	else:
-		movement_vector = (Global.player.global_position - global_position).normalized()
-		global_position += movement_vector * (50.0+bonus_speed) * delta
+	movement_vector = (Global.player.global_position - global_position).normalized()
+	global_position += movement_vector * (50.0+bonus_speed) * delta
 
 	if tile_breaker:
-		#print(Global.world.tile_map.get_cell_tile_data())
 		var cell: Vector2i = Global.world.tile_map.local_to_map(Global.world.tile_map.to_local(global_position))
 		Global.world.tile_map.erase_cell(cell)
 
@@ -49,8 +45,3 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		Global.player.stamina -= damage
 		start_delay_timer = randf()
 		
-
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.get_parent() is Ghost:
-		start_delay_timer = randf()
-		pass
