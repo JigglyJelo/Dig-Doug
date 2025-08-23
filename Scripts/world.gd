@@ -19,7 +19,10 @@ const X_END := 82
 var tile_map: TileMapLayer
 var ores: TileMapLayer
 var chest_positions: Array[Vector2i] = []
+var falling_rock_positions: Array[Vector2i] = []
 var spawned_chests: Array[Chest] = []
+
+
 
 var chest_counter: int = 5
 var min_chest_distance: float = 50
@@ -85,6 +88,11 @@ func generate_chests() -> void:
 			
 			if ores.get_cell_source_id(Vector2i(candidate.x, candidate.y + 32)) > 0 and ores.get_cell_tile_data(Vector2i(candidate.x, candidate.y + 32)) != null:
 				continue
+			
+			if falling_rock_positions.has(Vector2i(candidate.x, candidate.y)):
+				print("chest has spawned on top of falling rock" + str(candidate))
+				continue
+
 
 			var too_close := false
 			for existing in local_positions:
@@ -226,6 +234,7 @@ func generate_falling_rock() -> void:
 		var new_rock = FALLING_ROCK.instantiate()
 		new_rock.global_position = tile_map.to_global(tile_map.map_to_local(coords))
 		add_child(new_rock)
+		falling_rock_positions.append(coords)
 
 func reset_chests() -> void:
 	Global.player.pickaxe_shards = 0
