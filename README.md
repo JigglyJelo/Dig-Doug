@@ -1,4 +1,4 @@
-# ⛏️ Doug's Deep Dig
+# Dig Doug
 
 ![Cover Image](Assets/Sprites/CoverImage.png)
 
@@ -11,7 +11,7 @@ Help Doug dig deep below the Earth, as legend has it deep underground is the ult
 
 ---
 
-## 💡 How to Play & Tips
+## How to Play & Tips
 * **Upgrades:** Find Chests to upgrade your pickaxe.
 * **Beware the Spirits:** Ghosts spawn from chests! You must run back to the surface to kill them.
 * **Risk & Reward:** The deeper you go, the more your gold is worth.
