@@ -1,0 +1,417 @@
+extends CharacterBody2D
+class_name Player
+
+const SPEED: float = 175.0
+const JUMP_VELOCITY: float = -300.0
+const GRAVITY: float = 1000.0
+const TERMINAL_VELOCITY = GRAVITY * 2
+const BASE_JETPACK_FUEL: float = 15.0  # Starting fuel at level 1
+const JETPACK_FUEL_PER_LEVEL: float = 15.0  # Additional fuel per level
+const JETPACK_CONSUMPTION_RATE: float = 30.0
+const JETPACK_RECHARGE_RATE: float = 15.0
+const JETPACK_FORCE: float = -400.0
+const SPAWN_POINT: Vector2 = Vector2(864, -128-1)
+var BASE_BREAK_RANGE: float = 48
+var break_range: float = BASE_BREAK_RANGE
+const MAX_POSITIONS: int = 1000
+const MAX_JETPACK_ASCENT_SPEED: float = -225.0
+const COYOTE_TIME: float = 0.1
+const JUMP_BUFFER_TIME: float = 0.1
+
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
+var was_in_air: bool = false
+var has_jumped: bool = false
+var jump_was_released_after_jump: bool = false
+var jetpack_started: bool = false
+var player_controllable: bool = true
+
+var is_using_jetpack: bool = false
+var jetpack_fuel: float = 0.0: set = update_jetpack_bar
+
+var vertical_velocity: float = 0.0
+var tile_layer: TileMapLayer
+
+func get_max_jetpack_fuel() -> float:
+	return BASE_JETPACK_FUEL + float(jetpack_level - 1) * JETPACK_FUEL_PER_LEVEL
+const BASE_STAMINA_LOSS_PER_BLOCK: float = 2
+var stamina_loss_per_block : float = BASE_STAMINA_LOSS_PER_BLOCK
+var max_stamina: float = 100: set = update_stamina_bar
+var stamina : float = max_stamina: set = update_stamina_bar
+
+# Upgrades
+var stamina_level: int = 0: set = upgrade_stamina_level
+var mining_range_level: int = 0: set = upgrade_mining_range_level
+var stamina_block_level: int = 0: set = upgrade_stamina_block_level
+var can_run: bool = false
+var jetpack_level: int = 0
+var compass_level: int = 0
+
+var gold: int = 0: set = set_gold
+var ladders: int = 3: set = update_ladder_count
+var platforms: int = 3: set = update_platform_count
+var dynamite: int = 1: set = update_dynamite_count
+
+var ladders_array: Array[Node2D]
+var platforms_array: Array[Node2D]
+
+var pickaxe_shards_needed_to_upgrade: int = 3
+var pickaxe_shards: int = 0: set = update_shard_hud
+var pickaxe_strength: int = 0: set = update_strength_hud
+
+# Ladder climbing
+var ladder_overlap_count: int = 0
+var on_ladder: bool = false
+var camera_move_speed: float = 200.0
+var camera_offset: Vector2 = Vector2.ZERO
+
+@onready var hat: Sprite2D = $Hat
+@onready var arrow: Sprite2D = $Arrow
+
+func _ready() -> void:
+	global_position = SPAWN_POINT
+	tile_layer = Global.world.tile_map
+	Global.hud.inventory_slots[1].counter.text = str(ladders)
+	Global.hud.inventory_slots[2].counter.text = str(platforms)
+	Global.hud.inventory_slots[3].counter.text = str(dynamite)
+	
+
+func handle_camera_movement(delta: float) -> void:
+	var cam_input := Input.get_vector("CameraLeft", "CameraRight", "CameraUp", "CameraDown")
+	if cam_input != Vector2.ZERO:
+		camera_offset += cam_input * camera_move_speed * delta
+		$Camera2D.offset = camera_offset
+	if Input.is_action_just_pressed("DEBUGCameraZoomOut") and OS.is_debug_build():
+		$Camera2D.zoom *= .1
+	if Input.is_action_just_pressed("DEBUGCameraZoomIn") and OS.is_debug_build():
+		$Camera2D.zoom *= 10
+func _physics_process(delta: float) -> void:
+	handle_camera_movement(delta)
+	if not player_controllable:
+		return
+
+	if Input.is_action_just_pressed("Escape") and player_controllable:
+		Global.hud.start_pause()
+
+	var jump_pressed := Input.is_action_pressed("Jump")
+	var jump_just_pressed := Input.is_action_just_pressed("Jump")
+	var jump_just_released := Input.is_action_just_released("Jump")
+
+	if not is_on_floor():
+		coyote_timer -= delta
+		was_in_air = true
+		vertical_velocity = velocity.y
+	else:
+		if was_in_air:
+			print("Landing velocity:", vertical_velocity)
+			handle_fall_damage(vertical_velocity)
+			has_jumped = false
+			jump_was_released_after_jump = false
+			jetpack_started = false
+		was_in_air = false
+		coyote_timer = COYOTE_TIME
+
+	if jump_just_pressed:
+		jump_buffer_timer = JUMP_BUFFER_TIME
+
+	if jump_buffer_timer > 0.0 and coyote_timer > 0.0 and not on_ladder:
+		velocity.y = JUMP_VELOCITY
+		jump_buffer_timer = 0.0
+		has_jumped = true
+		jump_was_released_after_jump = false
+		jetpack_started = false
+		coyote_timer = 0.0
+
+	if has_jumped and jump_just_released:
+		jump_was_released_after_jump = true
+
+	var released_or_fell_off := jump_was_released_after_jump or (!has_jumped and !is_on_floor())
+
+	var can_jetpack := (
+		jetpack_level > 0 and
+		!is_on_floor() and
+		jump_pressed and
+		released_or_fell_off and
+		!jetpack_started and
+		jetpack_fuel > 0.0
+	)
+	if can_jetpack:
+		jetpack_started = true
+
+	is_using_jetpack = false
+
+	if jetpack_started and jump_pressed and jetpack_fuel > 0.0:
+		is_using_jetpack = true
+		velocity.y += JETPACK_FORCE * delta
+		if velocity.y < MAX_JETPACK_ASCENT_SPEED:
+			velocity.y = MAX_JETPACK_ASCENT_SPEED
+		update_jetpack_bar(jetpack_fuel - JETPACK_CONSUMPTION_RATE * delta)
+	elif is_on_floor():
+		var max_fuel: float = get_max_jetpack_fuel()
+		if jetpack_fuel < max_fuel:
+			update_jetpack_bar(jetpack_fuel + JETPACK_RECHARGE_RATE * delta)
+
+	if on_ladder:
+		velocity.y = 0.0
+		if Input.is_action_pressed("Up"):
+			velocity.y = -SPEED
+		elif Input.is_action_pressed("Down"):
+			velocity.y = SPEED
+	else:
+		if not is_on_floor() and not is_using_jetpack:
+			velocity.y += GRAVITY * delta
+
+	if velocity.y > TERMINAL_VELOCITY:
+		velocity.y = TERMINAL_VELOCITY
+
+	if jump_just_released and velocity.y < 0.0 and !jetpack_started:
+		velocity.y *= 0.5
+
+	var direction := Input.get_action_strength("Move Right") - Input.get_action_strength("Move Left")
+	velocity.x = direction * SPEED
+
+	if Input.is_action_just_released("Scroll Up"):
+		Global.hud.inventory_slot_selected += 1
+	elif Input.is_action_just_released("Scroll Down"):
+		Global.hud.inventory_slot_selected -= 1
+	
+	if Input.is_action_just_pressed("One"): Global.hud.inventory_slot_selected = 0
+	elif Input.is_action_just_pressed("Two"): Global.hud.inventory_slot_selected = 1
+	elif Input.is_action_just_pressed("Three"): Global.hud.inventory_slot_selected = 2
+	elif Input.is_action_just_pressed("Four"): Global.hud.inventory_slot_selected = 3
+	if Input.is_action_just_pressed("Left Click"):
+		match Global.hud.inventory_slot_selected:
+			0:
+				pickaxe_click()
+			1:
+				if ladders > 0:
+					place_ladder()
+			2:
+				if platforms > 0:
+					place_platform()
+			3:
+				if dynamite > 0:
+					place_dynamite()
+	move_and_slide()
+
+	if jump_buffer_timer > 0.0:
+		jump_buffer_timer -= delta
+	if velocity.x != 0:
+		hat.flip_h = true if velocity.x < 0 else false
+	arrow_point_to_nearest_chest()
+
+func enter_ladder():
+	ladder_overlap_count += 1
+	on_ladder = true
+
+func exit_ladder():
+	ladder_overlap_count -= 1
+	if ladder_overlap_count <= 0:
+		ladder_overlap_count = 0
+		on_ladder = false
+
+# -- Tile breaking and placing --
+
+func is_block_within_range(cell_world_pos: Vector2) -> bool:
+	return cell_world_pos.distance_squared_to(global_position) <= break_range * break_range
+
+func pickaxe_click() -> void:
+	if stamina <= stamina_loss_per_block:
+		return
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
+	var ore: Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	if not is_block_within_range(cell_world_pos):
+		return
+
+	for ladder in ladders_array:
+		if ladder.position.distance_to(cell_world_pos) < 1.0:
+			ladders_array.erase(ladder)
+			ladder.queue_free()
+			return
+
+	for platform in platforms_array:
+		if platform.position.distance_to(cell_world_pos) < 1.0:
+			platforms_array.erase(platform)
+			platform.queue_free()
+			return
+
+	if tile_layer.get_cell_tile_data(cell) == null:
+		return
+
+	var cella := tile_layer.local_to_map(tile_layer.to_local(get_global_mouse_position()))
+	var source := tile_layer.get_cell_source_id(cell)
+	print("Tile at", cella, "has source ID:", source)
+
+	if is_surrounded(cell):
+		return
+	if tile_layer.get_cell_source_id(cell) > pickaxe_strength:
+		return
+
+	tile_layer.erase_cell(cell)
+
+	if Global.world.ores.get_cell_tile_data(ore) != null and pickaxe_strength >= Global.world.ores.get_cell_source_id(ore):
+		if Global.world.ores.get_cell_source_id(ore) == 0:
+			const BASE_VALUE: int = 10
+			var depth_bonus := int(pow(cell.y / 32.0, 1.2))
+			var gold_value: int = BASE_VALUE + depth_bonus
+			if gold_value < BASE_VALUE:
+				gold_value = BASE_VALUE
+			gold += gold_value
+		Global.world.ores.erase_cell(ore)
+	stamina -= stamina_loss_per_block
+
+func place_ladder() -> void:
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	if not is_block_within_range(cell_world_pos):
+		return
+	if tile_layer.get_cell_tile_data(cell) != null:
+		return
+	for node in ladders_array:
+		if node.position.distance_to(cell_world_pos) < 1.0:
+			return
+
+	var ladder: Node2D = load("res://Source/Scenes/ladder.tscn").instantiate()
+	ladder.global_position = cell_world_pos
+	ladders_array.push_back(ladder)
+	tile_layer.get_parent().add_child(ladder)
+	ladders -= 1
+
+func place_platform() -> void:
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
+	var cell_world_pos: Vector2 = tile_layer.to_global(tile_layer.map_to_local(cell))
+
+	if not is_block_within_range(cell_world_pos):
+		return
+	if tile_layer.get_cell_tile_data(cell) != null:
+		return
+	for node in platforms_array:
+		if node.position.distance_to(cell_world_pos) < 1.0:
+			return
+
+	var platform: Node2D = load("res://Source/Scenes/platform.tscn").instantiate()
+	platform.global_position = cell_world_pos
+	platforms_array.push_back(platform)
+	tile_layer.get_parent().add_child(platform)
+	platforms -= 1
+
+func place_dynamite() -> void:
+	var new_dynamite: CharacterBody2D = load("res://Source/Scenes/dynamite.tscn").instantiate()
+	new_dynamite.global_position = global_position
+	tile_layer.get_parent().add_child(new_dynamite)
+	dynamite -= 1
+	
+func update_platform_count(new_platform_count: int) -> void:
+	platforms = new_platform_count
+	Global.hud.inventory_slots[2].counter.text = str(platforms)
+
+func arrow_point_to_nearest_chest() -> void:
+	var closest_chest : Vector2i = Vector2i(10000, 10000)
+	var min_distance_sq : float = INF
+
+	var player_position_vec2 : Vector2 = Global.world.tile_map.local_to_map(Global.world.tile_map.to_local(global_position))
+	var player_position_vec2i : Vector2i = Vector2i(round(player_position_vec2.x), round(player_position_vec2.y))
+
+	if Global.world.chest_positions.is_empty():
+		print("No chests found in the world.")
+		arrow.visible = false
+		return
+
+	for chest_pos in Global.world.chest_positions:
+		var current_distance_sq : float = player_position_vec2i.distance_squared_to(chest_pos)
+
+		if current_distance_sq < min_distance_sq:
+			min_distance_sq = current_distance_sq
+			closest_chest = chest_pos
+	
+	var closest_chest_vec2 : Vector2 = Vector2(closest_chest)
+	var direction_to_chest : Vector2 = (closest_chest_vec2 - player_position_vec2).normalized()
+	
+	var target_angle : float = direction_to_chest.angle()
+	
+	arrow.rotation = target_angle + deg_to_rad(90)
+
+
+func update_ladder_count(new_ladder_count: int) -> void:
+	ladders = new_ladder_count
+	Global.hud.inventory_slots[1].counter.text = str(ladders)
+
+func update_dynamite_count(new_dynamite_count: int) -> void:
+	dynamite = new_dynamite_count
+	Global.hud.inventory_slots[3].counter.text = str(dynamite)
+
+func is_surrounded(cell: Vector2i) -> bool:
+	var directions = [Vector2i(1,0), Vector2i(-1,0), Vector2i(0,1), Vector2i(0,-1)]
+	for offset in directions:
+		var neighbor = cell + offset
+		if tile_layer.get_cell_tile_data(neighbor) == null:
+			return false
+	return true
+
+func update_stamina_bar(new_stamina: float) -> void:
+	stamina = new_stamina
+	Global.hud.stamina_progress_bar.value = stamina
+	Global.hud.stamina_progress_bar.max_value = max_stamina
+	if stamina <= 0:
+		player_death()
+
+func update_jetpack_bar(new_fuel: float) -> void:
+	var max_fuel: float = get_max_jetpack_fuel()
+	jetpack_fuel = clamp(new_fuel, 0.0, max_fuel)
+	Global.hud.jetpack_bar.max_value = max_fuel
+	Global.hud.jetpack_bar.value = jetpack_fuel
+
+func set_gold(new_gold: int) -> void:
+	gold = new_gold
+	Global.hud.gold_text.text = str(gold) + "G"
+
+func update_shard_hud(new_shards: int) -> void:
+	pickaxe_shards = new_shards
+	Global.hud.pickaxe_shard_text.text = "Pickaxe Gems: " + str(pickaxe_shards)
+
+func update_strength_hud(new_strength: int) -> void:
+	pickaxe_strength = new_strength
+	
+func upgrade_stamina_block_level(_new_stamina_level : int) -> void:
+	stamina_block_level += 1
+	stamina_loss_per_block = BASE_STAMINA_LOSS_PER_BLOCK-(stamina_block_level*0.2)
+	print("Stamaina Level is now " + str(stamina_level))
+
+func upgrade_stamina_level(_new_stamina_level : int) -> void:
+	stamina_level += 1
+	max_stamina = 100 + stamina_level * 10
+	print("Stamaina Level is now " + str(stamina_level))
+
+func upgrade_mining_range_level(_new_mining_level : int ) -> void:
+	mining_range_level += 1
+	break_range = BASE_BREAK_RANGE + mining_range_level * 32
+	print("Mining Level is now " + str(mining_range_level))
+
+func handle_fall_damage(falling_velocity: float) -> void:
+	const THRESHOLD: float = 600.0
+	if falling_velocity > THRESHOLD:
+		stamina -= int(((falling_velocity - THRESHOLD) / (TERMINAL_VELOCITY - THRESHOLD)) * 100)
+		print("Fall damage taken:", stamina, "Velocity:", falling_velocity)
+
+func player_death() -> void:
+	print("you have died!")
+	Global.world.add_child(load("res://Source/Scenes/Interfaces/death_interface.tscn").instantiate())
+	stamina = max_stamina
+	ladders = 0
+	platforms = 0
+	dynamite = 0
+	Global.world.reset_chests()
+	Global.music.play_song(Music.MusicEnum.None)
+	gold /= 2
+
+func player_respawn() -> void:
+	Global.player.get_node("Camera2D").position = Vector2.ZERO
+	global_position = SPAWN_POINT
+	velocity = Vector2.ZERO
+	Global.music.play_song(Music.MusicEnum.Spawn)

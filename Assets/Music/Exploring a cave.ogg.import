@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://btx4w4lukuhcf"
+path="res://.godot/imported/Exploring a cave.ogg-2588bba099b42937a24b2b929d73f4f8.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/Exploring a cave.ogg"
+dest_files=["res://.godot/imported/Exploring a cave.ogg-2588bba099b42937a24b2b929d73f4f8.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,24 @@
+[gd_scene load_steps=7 format=3 uid="uid://cuslfrjrohexq"]
+
+[ext_resource type="Script" uid="uid://dco8l7xm1oqm8" path="res://Source/Scripts/game_scene.gd" id="1_7iton"]
+[ext_resource type="PackedScene" uid="uid://dvk0iwl1vik42" path="res://Source/Scenes/world.tscn" id="2_ikfsv"]
+[ext_resource type="PackedScene" uid="uid://dhk5e5sddasn7" path="res://Source/Scenes/Buildings/Inn.tscn" id="4_uscyt"]
+[ext_resource type="PackedScene" uid="uid://76c860rgp3xo" path="res://Source/Scenes/Buildings/Shop.tscn" id="5_4xiap"]
+[ext_resource type="PackedScene" uid="uid://wujct6w7tdwc" path="res://Source/Scenes/HUD.tscn" id="6_wywco"]
+[ext_resource type="PackedScene" uid="uid://caasmit4jh68k" path="res://Source/Scenes/Buildings/Blacksmith.tscn" id="7_ldntv"]
+
+[node name="GameScene" type="Node"]
+script = ExtResource("1_7iton")
+
+[node name="World" parent="." instance=ExtResource("2_ikfsv")]
+
+[node name="Inn" parent="." instance=ExtResource("4_uscyt")]
+position = Vector2(800, -128)
+
+[node name="Shop" parent="." instance=ExtResource("5_4xiap")]
+position = Vector2(1184, -128)
+
+[node name="Blacksmith" parent="." instance=ExtResource("7_ldntv")]
+position = Vector2(1536, -128)
+
+[node name="HUD" parent="." instance=ExtResource("6_wywco")]

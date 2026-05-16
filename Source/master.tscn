@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgdms7t6aa44w"]
+
+[ext_resource type="Script" uid="uid://chrfupoiqwxnn" path="res://Source/Scripts/master.gd" id="1_uwmpt"]
+[ext_resource type="Script" uid="uid://ouc683hg1uf2" path="res://Source/Scripts/music.gd" id="2_4qiu1"]
+
+[node name="Master" type="Node"]
+script = ExtResource("1_uwmpt")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+script = ExtResource("2_4qiu1")

@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://dauyjvrkrhkgf"]
+
+[ext_resource type="Script" uid="uid://dv56luv7sct70" path="res://Source/Scripts/Interfaces/pause_interface.gd" id="1_l77t1"]
+[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Source/Materials/shop_button.tres" id="2_rw8gf"]
+
+[node name="PauseInterface" type="CanvasLayer"]
+process_mode = 2
+script = ExtResource("1_l77t1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 295.0
+offset_top = 130.0
+offset_right = 393.0
+offset_bottom = 204.0
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_rw8gf")
+theme_type_variation = &"FlatButton"
+text = "Resume"
+
+[node name="RespawnButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_rw8gf")
+theme_type_variation = &"FlatButton"
+text = "RESPAWN"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_rw8gf")
+theme_type_variation = &"FlatButton"
+text = "QUIT"
+
+[connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/RespawnButton" to="." method="_on_respawn_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

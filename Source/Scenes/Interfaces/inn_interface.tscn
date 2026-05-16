@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcy20v30ronmj"]
+
+[ext_resource type="Script" uid="uid://devunukittto7" path="res://Source/Scripts/Interfaces/inn_interface.gd" id="1_kim5y"]
+[ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="1_q2fw8"]
+[ext_resource type="Theme" uid="uid://b0t0c4cd7xtpl" path="res://Source/Materials/shop_button.tres" id="2_kim5y"]
+
+[node name="inn_interface" type="CanvasLayer"]
+script = ExtResource("1_kim5y")
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.5016, 0.252029, 0.239245, 1)
+polygon = PackedVector2Array(80, 30, 580, 30, 580, 330, 80, 330)
+
+[node name="QuestionLabel" type="Label" parent="."]
+offset_left = 82.0
+offset_top = 56.0
+offset_right = 573.0
+offset_bottom = 79.0
+theme_override_fonts/font = ExtResource("1_q2fw8")
+text = "Do you want to recover your stamina?"
+horizontal_alignment = 1
+
+[node name="PriceLabel" type="Label" parent="."]
+offset_left = 247.0
+offset_top = 107.0
+offset_right = 409.0
+offset_bottom = 130.0
+theme_override_fonts/font = ExtResource("1_q2fw8")
+text = "Price: XG"
+horizontal_alignment = 1
+
+[node name="YesButton" type="Button" parent="."]
+offset_left = 280.0
+offset_top = 121.0
+offset_right = 374.0
+offset_bottom = 152.0
+theme = ExtResource("2_kim5y")
+theme_type_variation = &"FlatButton"
+theme_override_fonts/font = ExtResource("1_q2fw8")
+text = "Recover"
+
+[node name="CloseButton" type="Button" parent="."]
+self_modulate = Color(1, 0, 0, 1)
+offset_left = 554.0
+offset_top = 40.0
+offset_right = 574.0
+offset_bottom = 62.0
+theme = ExtResource("2_kim5y")
+theme_type_variation = &"FlatButton"
+text = "X"
+
+[connection signal="pressed" from="YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="CloseButton" to="." method="close_screen"]

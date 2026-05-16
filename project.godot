@@ -11,13 +11,17 @@ config_version=5
 [application]
 
 config/name="Loop"
-run/main_scene="res://master.tscn"
+run/main_scene="res://Source/master.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="uid://ddsxc6i3jpaaw"
 
+[audio]
+
+buses/default_bus_layout="res://Source/default_bus_layout.tres"
+
 [autoload]
 
-Global="*res://Scripts/global.gd"
+Global="*res://Source/Scripts/global.gd"
 
 [display]
 
