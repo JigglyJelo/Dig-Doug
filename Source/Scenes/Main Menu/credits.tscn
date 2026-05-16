@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://eibcmqqpl3n"]
+[gd_scene load_steps=4 format=3 uid="uid://eibcmqqpl3n"]
 
 [ext_resource type="Script" uid="uid://drxcwifj62gr2" path="res://Source/Scripts/Main Menu/credits.gd" id="1_bsb8l"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="1_hk3y0"]
+[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Source/Materials/LabelSetting.tres" id="3_8avmi"]
 
 [node name="credits" type="Control"]
 layout_mode = 3
@@ -12,6 +13,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bsb8l")
 
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.466667, 0.262745, 0.152941, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -20,14 +25,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="MarginContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_hk3y0")
-theme_override_font_sizes/font_size = 32
-text = "Credits"
-
 [node name="BackButton" type="Button" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -35,5 +32,31 @@ size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("1_hk3y0")
 theme_override_font_sizes/font_size = 32
 text = "Back"
+
+[node name="ControlsLabel" type="Label" parent="MarginContainer"]
+layout_mode = 2
+text = "
+Dig Doug made by JigglyJello and ____________________ 
+for GMTK Game jam 2025
+Available under the following licenses
+Code: GPL 3.0 or later
+
+Sprites/Images: CC BY 4.0
+
+Raster Forge font: CC0
+
+Music:
+One Horse Town by tcarisland: CC BY 4.0
+
+Exploring a Cave by Mega Pixel Music Lab: CC BY 3.0
+
+8-bit Danger!! Strong Boss by HydroGene: CC0
+
+SMALL dungeon by genderfreak: CC BY 4.0
+
+https://github.com/JigglyJelo/Dig-Doug
+for more info"
+label_settings = ExtResource("3_8avmi")
+horizontal_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/BackButton" to="." method="_on_back_button_pressed"]

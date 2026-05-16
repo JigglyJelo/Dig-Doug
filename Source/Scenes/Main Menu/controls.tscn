@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://d25of5pa0nwqt"]
+[gd_scene load_steps=4 format=3 uid="uid://d25of5pa0nwqt"]
 
 [ext_resource type="Script" uid="uid://dm8roctdc0a7b" path="res://Source/Scripts/Main Menu/controls.gd" id="1_4yle7"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="1_ew65x"]
+[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Source/Materials/LabelSetting.tres" id="3_yeh71"]
 
 [node name="controls" type="Control"]
 layout_mode = 3
@@ -12,6 +13,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4yle7")
 
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.466667, 0.262745, 0.152941, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -20,7 +25,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="MarginContainer"]
+[node name="ControlsHeadingLabel" type="Label" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -35,5 +40,15 @@ size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("1_ew65x")
 theme_override_font_sizes/font_size = 32
 text = "Back"
+
+[node name="ControlsLabel" type="Label" parent="MarginContainer"]
+layout_mode = 2
+text = "W/A/S/D : Move
+Space: Jump
+W: Interact
+Left Click: Use item
+Scroll Wheel: Switch selected item"
+label_settings = ExtResource("3_yeh71")
+horizontal_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/BackButton" to="." method="_on_back_button_pressed"]

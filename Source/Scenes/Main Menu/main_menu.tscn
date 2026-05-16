@@ -15,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_armea")
 
-[node name="Polygon2D" type="Polygon2D" parent="."]
+[node name="Background" type="Polygon2D" parent="."]
 color = Color(0.466667, 0.262745, 0.152941, 1)
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
 
@@ -52,13 +52,11 @@ theme_override_fonts/font = ExtResource("2_7xkbd")
 text = "PLAY GAME"
 
 [node name="Controls" type="Button" parent="VBoxContainer"]
-visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7xkbd")
 text = "CONTROLS"
 
 [node name="Credits" type="Button" parent="VBoxContainer"]
-visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_7xkbd")
 text = "CREDITS"
