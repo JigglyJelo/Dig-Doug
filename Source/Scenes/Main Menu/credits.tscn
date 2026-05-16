@@ -36,7 +36,7 @@ text = "Back"
 [node name="ControlsLabel" type="Label" parent="MarginContainer"]
 layout_mode = 2
 text = "
-Dig Doug made by JigglyJello and ____________________ 
+Dig Doug made by JigglyJello and SonuTheNecro 
 for GMTK Game jam 2025
 Available under the following licenses
 Code: GPL 3.0 or later
