@@ -22,6 +22,7 @@ Help Doug dig deep below the Earth, as legend has it deep underground is the ult
 * **Engine:** [Godot 4.4](https://godotengine.org/license/)
 * **Language:** GDScript
 
+## Licenses
 * **Source/ Folder (Game Logic & Structure):** Licensed under the [GNU General Public License v3.0 or later](LICENSE).
 * **Assets/ Folder (Creative Media):**
   * **Sprites and Images:** Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
