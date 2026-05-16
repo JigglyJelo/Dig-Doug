@@ -12,17 +12,11 @@ Help Doug dig deep below the Earth, as legend has it deep underground is the ult
 ---
 
 ## How to Play & Tips
-* **Upgrades:** Find Chests to upgrade your pickaxe.
-* **Beware the Spirits:** Ghosts spawn from chests! You must run back to the surface to kill them.
-* **Risk & Reward:** The deeper you go, the more your gold is worth.
-* **Gem Bonuses:** If you open a chest after collecting enough gems, you gain extra gold.
-* **Resource Management:** Health and Stamina are the exact same meter. 
-
-## Controls
-*(Note: Update these if your game uses a different layout)*
-* **Move/Dig:** `W` `A` `S` `D` or `Arrow Keys`
-* **Interact/Open Chest:** `E` or `Space`
-* **Pause Menu:** `Esc` *(Use to access the respawn option)*
+* Find Chests to upgrade your pickaxe.
+* Ghosts spawn from chests! You must run back to the surface to kill them.
+* The deeper you go, the more your gold is worth.
+* If you open a chest after collecting enough gems, you gain extra gold.
+* Health and Stamina are the exact same meter.
 
 ## Built With
 * **Engine:** [Godot 4.4](https://godotengine.org/license/)
