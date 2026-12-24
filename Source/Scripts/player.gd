@@ -403,9 +403,6 @@ func player_death() -> void:
 	print("you have died!")
 	Global.world.add_child(load("res://Source/Scenes/Interfaces/death_interface.tscn").instantiate())
 	stamina = max_stamina
-	ladders = 0
-	platforms = 0
-	dynamite = 0
 	Global.world.reset_chests()
 	Global.music.play_song(Music.MusicEnum.None)
 	gold /= 2
