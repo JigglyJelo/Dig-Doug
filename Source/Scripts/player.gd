@@ -36,7 +36,7 @@ func get_max_jetpack_fuel() -> float:
 	return BASE_JETPACK_FUEL + float(jetpack_level - 1) * JETPACK_FUEL_PER_LEVEL
 const BASE_STAMINA_LOSS_PER_BLOCK: float = 2
 var stamina_loss_per_block : float = BASE_STAMINA_LOSS_PER_BLOCK
-var max_stamina: float = 100: set = update_stamina_bar
+var max_stamina: float = 100: set = update_max_stamina
 var stamina : float = max_stamina: set = update_stamina_bar
 
 # Upgrades
@@ -47,7 +47,7 @@ var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
 
-var gold: int = 0: set = set_gold
+var gold: int = 1111110: set = set_gold
 var ladders: int = 10: set = update_ladder_count
 var platforms: int = 10: set = update_platform_count
 var dynamite: int = 3: set = update_dynamite_count
@@ -389,6 +389,11 @@ func is_surrounded(cell: Vector2i) -> bool:
 		if tile_layer.get_cell_tile_data(neighbor) == null:
 			return false
 	return true
+
+func update_max_stamina(new_max: float) -> void:
+	max_stamina = new_max
+	Global.hud.stamina_progress_bar.max_value = max_stamina
+	stamina = max_stamina
 
 func update_stamina_bar(new_stamina: float) -> void:
 	stamina = new_stamina
