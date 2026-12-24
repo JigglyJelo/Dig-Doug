@@ -45,6 +45,7 @@ func upgrade_jump() -> void:
 			Global.player.gold -= price
 			Global.player.jetpack_level += 1
 			Global.hud.jetpack_bar.visible = true
+			Global.player.jetpack_sprite.visible = true
 			update_texts()
 			if Global.player.jetpack_level >= 10:
 				set_jetpack_ui_maxxed()

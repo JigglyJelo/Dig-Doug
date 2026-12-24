@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://s3yajjgqia6w"]
+[gd_scene load_steps=9 format=3 uid="uid://s3yajjgqia6w"]
 
 [ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Assets/Sprites/Doug.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://yas34fknu781" path="res://Source/Scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://ddsxc6i3jpaaw" path="res://Assets/Sprites/characters/cowboy_hat.png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://b063f42q7vhxn" path="res://Assets/Sprites/Items/Jetpack.png" id="3_nryya"]
 [ext_resource type="Texture2D" uid="uid://b67exw8sss0lr" path="res://Assets/Sprites/arrow.png" id="4_vgqql"]
 [ext_resource type="Texture2D" uid="uid://cd6qr3asgrjyl" path="res://Assets/Sprites/Items/PlayerPickStick.png" id="4_yxiku"]
 [ext_resource type="Texture2D" uid="uid://dbuhlcdb56rcy" path="res://Assets/Sprites/Items/PlayerPickTop.png" id="5_nryya"]
@@ -18,6 +19,11 @@ script = ExtResource("1_onrkg")
 [node name="Body" type="Sprite2D" parent="."]
 texture = ExtResource("1_4flbx")
 
+[node name="Jetpack" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-9, 1)
+texture = ExtResource("3_nryya")
+
 [node name="Camera2D" type="Camera2D" parent="."]
 limit_left = 32
 limit_top = -1920
@@ -31,11 +37,11 @@ texture = ExtResource("3_6t5aa")
 [node name="Pickaxe" type="Sprite2D" parent="."]
 position = Vector2(-2, 7)
 texture = ExtResource("4_yxiku")
-offset = Vector2(-6.5, -6.5)
+offset = Vector2(-7, -7)
 
 [node name="PickTop" type="Sprite2D" parent="Pickaxe"]
 texture = ExtResource("5_nryya")
-offset = Vector2(-6.5, -6.5)
+offset = Vector2(-7, -7)
 
 [node name="Arrow" type="Sprite2D" parent="."]
 position = Vector2(0, -31)

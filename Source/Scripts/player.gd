@@ -73,6 +73,8 @@ var camera_offset: Vector2 = Vector2.ZERO
 @onready var body: Sprite2D = $Body
 @onready var hat: Sprite2D = $Hat
 @onready var arrow: Sprite2D = $Arrow
+@onready var jetpack_sprite: Sprite2D = $Jetpack
+@onready var jetpack_sprite_x: float = jetpack_sprite.position.x
 
 func _ready() -> void:
 	global_position = SPAWN_POINT
@@ -249,10 +251,12 @@ func _physics_process(delta: float) -> void:
 		hat.flip_h = left
 		pickaxe_sprite.flip_h = left
 		pick_top.flip_h = left
+		jetpack_sprite.flip_h = left
 		var side := -1.0 if left else 1.0
 		pickaxe_sprite.position.x = pickaxe_x * side
 		pickaxe_sprite.offset.x = pickaxe_offset_x * side
 		pick_top.offset.x = pickaxe_offset_x * side
+		jetpack_sprite.position.x = jetpack_sprite_x * side
 	arrow_point_to_nearest_chest()
 
 func is_touching_ladder() -> bool:
