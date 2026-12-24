@@ -14,170 +14,150 @@ script = ExtResource("1_twb6q")
 color = Color(0.489316, 0.277574, 1.92523e-07, 1)
 polygon = PackedVector2Array(80, 30, 580, 30, 580, 330, 80, 330)
 
-[node name="UpgradeText" type="Label" parent="."]
-offset_left = 192.0
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_left = 80.0
 offset_top = 30.0
-offset_right = 288.0
-offset_bottom = 53.0
-text = "Upgrages"
-label_settings = ExtResource("2_nie7a")
+offset_right = 580.0
+offset_bottom = 330.0
 
-[node name="JumpText" type="Label" parent="UpgradeText"]
-layout_mode = 0
-offset_left = -26.0
-offset_top = 48.0
-offset_right = 104.0
-offset_bottom = 71.0
-text = "Jetpack"
-label_settings = ExtResource("2_nie7a")
+[node name="UpgradesContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="BuyButton" type="Button" parent="UpgradeText/JumpText"]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 13.0
-offset_right = 115.0
-offset_bottom = 44.0
-theme = ExtResource("3_bicuk")
-theme_type_variation = &"FlatButton"
-text = "Buy: 300G"
-
-[node name="RangeText" type="Label" parent="UpgradeText"]
-layout_mode = 0
-offset_left = -41.0
-offset_top = 95.0
-offset_right = 125.0
-offset_bottom = 126.0
-text = "Increase Mining
-Range"
+[node name="UpgradeText" type="Label" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
+text = "Upgrages
+"
 label_settings = ExtResource("2_nie7a")
 horizontal_alignment = 1
 
-[node name="BuyButton" type="Button" parent="UpgradeText/RangeText"]
-layout_mode = 0
-offset_left = 25.0
-offset_top = 26.0
-offset_right = 129.0
-offset_bottom = 57.0
-theme = ExtResource("3_bicuk")
-theme_type_variation = &"FlatButton"
-text = "Buy: 100G"
-
-[node name="StaminaText" type="Label" parent="UpgradeText"]
-layout_mode = 0
-offset_left = -42.0
-offset_top = 159.0
-offset_right = 124.0
-offset_bottom = 190.0
+[node name="StaminaText" type="Label" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
 text = "Increase 
 Max Stamina"
 label_settings = ExtResource("2_nie7a")
 horizontal_alignment = 1
 
-[node name="BuyButton" type="Button" parent="UpgradeText/StaminaText"]
-layout_mode = 0
-offset_left = 25.0
-offset_top = 26.0
-offset_right = 129.0
-offset_bottom = 57.0
+[node name="BuyStaminaButton" type="Button" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
 theme = ExtResource("3_bicuk")
 theme_type_variation = &"FlatButton"
 text = "Buy: 200G"
 
-[node name="StaminaBlockText" type="Label" parent="UpgradeText"]
-layout_mode = 0
-offset_left = -66.0
-offset_top = 212.0
-offset_right = 143.0
-offset_bottom = 243.0
+[node name="RangeText" type="Label" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
+text = "Increase Mining
+Range"
+label_settings = ExtResource("2_nie7a")
+horizontal_alignment = 1
+
+[node name="BuyRangeButton" type="Button" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
+theme = ExtResource("3_bicuk")
+theme_type_variation = &"FlatButton"
+text = "Buy: 100G"
+
+[node name="StaminaBlockText" type="Label" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
 text = "Lose less stamina
 from mining"
 label_settings = ExtResource("2_nie7a")
 horizontal_alignment = 1
 
-[node name="BuyButton" type="Button" parent="UpgradeText/StaminaBlockText"]
-layout_mode = 0
-offset_left = 48.0
-offset_top = 31.0
-offset_right = 154.0
-offset_bottom = 62.0
+[node name="MineStaminaButton" type="Button" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
 theme = ExtResource("3_bicuk")
 theme_type_variation = &"FlatButton"
 text = "Buy: 500G"
 
-[node name="ItemsText" type="Label" parent="."]
-offset_left = 399.0
-offset_top = 32.0
-offset_right = 495.0
-offset_bottom = 55.0
-text = "Items"
+[node name="JumpText" type="Label" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
+text = "Jetpack"
 label_settings = ExtResource("2_nie7a")
+horizontal_alignment = 1
 
-[node name="LadderText" type="Label" parent="ItemsText"]
-layout_mode = 0
-offset_left = -2.0
-offset_top = 47.0
-offset_right = 94.0
-offset_bottom = 70.0
+[node name="JetpackButton" type="Button" parent="HBoxContainer/UpgradesContainer"]
+layout_mode = 2
+theme = ExtResource("3_bicuk")
+theme_type_variation = &"FlatButton"
+text = "Buy: 300G"
+
+[node name="ItemsContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItemsText" type="Label" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
+text = "Items
+"
+label_settings = ExtResource("2_nie7a")
+horizontal_alignment = 1
+
+[node name="LadderText" type="Label" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
 text = "Ladder"
 label_settings = ExtResource("2_nie7a")
+horizontal_alignment = 1
 
-[node name="BuyButton" type="Button" parent="ItemsText/LadderText"]
-layout_mode = 0
-offset_left = -13.0
-offset_top = 15.0
-offset_right = 79.0
-offset_bottom = 46.0
-theme = ExtResource("3_bicuk")
-theme_type_variation = &"FlatButton"
-text = "Buy: 10G"
-
-[node name="Icon" type="Sprite2D" parent="ItemsText/LadderText"]
-position = Vector2(-22, 7)
+[node name="Icon" type="Sprite2D" parent="HBoxContainer/ItemsContainer/LadderText"]
+position = Vector2(46, 7)
 texture = ExtResource("4_wmcf1")
 
-[node name="PlatformText" type="Label" parent="ItemsText"]
-layout_mode = 0
-offset_left = -17.0
-offset_top = 112.0
-offset_right = 81.0
-offset_bottom = 135.0
+[node name="BuyLadder1Button" type="Button" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
+theme = ExtResource("3_bicuk")
+theme_type_variation = &"FlatButton"
+text = "Buy 1: 10G"
+
+[node name="BuyLadder10Button" type="Button" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
+theme = ExtResource("3_bicuk")
+theme_type_variation = &"FlatButton"
+text = "Buy 10: 100G"
+
+[node name="PlatformText" type="Label" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
 text = "Platform"
 label_settings = ExtResource("2_nie7a")
+horizontal_alignment = 1
 
-[node name="BuyButton2" type="Button" parent="ItemsText/PlatformText"]
-layout_mode = 0
-offset_top = 11.0
-offset_right = 92.0
-offset_bottom = 42.0
-theme = ExtResource("3_bicuk")
-theme_type_variation = &"FlatButton"
-text = "Buy: 10G"
-
-[node name="Icon" type="Sprite2D" parent="ItemsText/PlatformText"]
-position = Vector2(-20, 20)
+[node name="Icon" type="Sprite2D" parent="HBoxContainer/ItemsContainer/PlatformText"]
+position = Vector2(47, 20)
 texture = ExtResource("5_murxc")
 
-[node name="DynamiteText" type="Label" parent="ItemsText"]
-layout_mode = 0
-offset_left = -17.0
-offset_top = 162.0
-offset_right = 81.0
-offset_bottom = 185.0
-text = "Dynamite"
-label_settings = ExtResource("2_nie7a")
-
-[node name="BuyButton3" type="Button" parent="ItemsText/DynamiteText"]
-layout_mode = 0
-offset_top = 11.0
-offset_right = 92.0
-offset_bottom = 42.0
+[node name="BuyPlat1Button" type="Button" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
 theme = ExtResource("3_bicuk")
 theme_type_variation = &"FlatButton"
-text = "Buy: 50G"
+text = "Buy 1: 10G"
 
-[node name="Icon" type="Sprite2D" parent="ItemsText/DynamiteText"]
-position = Vector2(-20, 20)
+[node name="BuyPlat10Button" type="Button" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
+theme = ExtResource("3_bicuk")
+theme_type_variation = &"FlatButton"
+text = "Buy 10: 100G"
+
+[node name="DynamiteText" type="Label" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
+text = "Dynamite"
+label_settings = ExtResource("2_nie7a")
+horizontal_alignment = 1
+
+[node name="Icon" type="Sprite2D" parent="HBoxContainer/ItemsContainer/DynamiteText"]
+position = Vector2(46, 20)
 texture = ExtResource("6_nabm7")
+
+[node name="BuyDyna1Button" type="Button" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
+theme = ExtResource("3_bicuk")
+theme_type_variation = &"FlatButton"
+text = "Buy 1: 50G"
+
+[node name="BuyDyna5Button" type="Button" parent="HBoxContainer/ItemsContainer"]
+layout_mode = 2
+theme = ExtResource("3_bicuk")
+theme_type_variation = &"FlatButton"
+text = "Buy 5: 250G"
 
 [node name="XButton" type="Button" parent="."]
 self_modulate = Color(1, 0, 0, 1)
@@ -189,11 +169,14 @@ theme = ExtResource("3_bicuk")
 theme_type_variation = &"FlatButton"
 text = "X"
 
-[connection signal="pressed" from="UpgradeText/JumpText/BuyButton" to="." method="upgrade_jump"]
-[connection signal="pressed" from="UpgradeText/RangeText/BuyButton" to="." method="upgrade_mining_range"]
-[connection signal="pressed" from="UpgradeText/StaminaText/BuyButton" to="." method="upgrade_stamina"]
-[connection signal="pressed" from="UpgradeText/StaminaBlockText/BuyButton" to="." method="upgrade_stamina_per_block"]
-[connection signal="pressed" from="ItemsText/LadderText/BuyButton" to="." method="buy_ladder"]
-[connection signal="pressed" from="ItemsText/PlatformText/BuyButton2" to="." method="buy_platform"]
-[connection signal="pressed" from="ItemsText/DynamiteText/BuyButton3" to="." method="buy_dynamite"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/BuyStaminaButton" to="." method="upgrade_stamina"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/BuyRangeButton" to="." method="upgrade_mining_range"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/MineStaminaButton" to="." method="upgrade_stamina_per_block"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/JetpackButton" to="." method="upgrade_jump"]
+[connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyLadder1Button" to="." method="buy_ladder"]
+[connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyLadder10Button" to="." method="buy_ladder" binds= [10]]
+[connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyPlat1Button" to="." method="buy_platform"]
+[connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyPlat10Button" to="." method="buy_platform" binds= [10]]
+[connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyDyna1Button" to="." method="buy_dynamite"]
+[connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyDyna5Button" to="." method="buy_dynamite" binds= [5]]
 [connection signal="pressed" from="XButton" to="." method="close_screen"]
