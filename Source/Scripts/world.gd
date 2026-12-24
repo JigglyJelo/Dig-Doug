@@ -5,6 +5,7 @@ extends Node
 const DIRT_TILE_SOURCE_ID := 0
 const STONE_TILE_SOURCE_ID := 1
 const CORE_TILE_SOURCE_ID := 2
+const GOLD_ORE_SOURCE_ID := 0
 const BEDROCK_ORE_SOURCE_ID := 20
 const ATLAS_COORDS := Vector2i(0, 0)
 const ALT_TILE := 0
@@ -47,6 +48,14 @@ func _ready() -> void:
 	generate_molten_rock()
 	generate_chests()
 	generate_gold()
+	
+static func get_gold_value(cell: Vector2i) -> int:
+	const BASE_VALUE: int = 10
+	var depth_bonus := int(pow(cell.y / 32.0, 1.2))
+	var gold_value: int = BASE_VALUE + depth_bonus
+	if gold_value < BASE_VALUE:
+		gold_value = BASE_VALUE
+	return gold_value
 
 func generate_chests() -> void:
 	spawned_chests.clear()

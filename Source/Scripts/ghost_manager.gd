@@ -9,7 +9,7 @@ func _ready() -> void:
 	for ghost: Ghost in get_children():
 		ghost_nodes.append(ghost)
 		
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if Global.player.global_position.y <= -64 and Global.music.current_song == Music.MusicEnum.Chase:
 		Global.music.play_song(Music.MusicEnum.Spawn)
 		reset_ghosts()

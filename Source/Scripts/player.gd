@@ -68,7 +68,10 @@ var camera_offset: Vector2 = Vector2.ZERO
 @onready var hat: Sprite2D = $Hat
 @onready var arrow: Sprite2D = $Arrow
 
+static var player_node: Player
+
 func _ready() -> void:
+	player_node = self
 	global_position = SPAWN_POINT
 	tile_layer = Global.world.tile_map
 	Global.hud.inventory_slots[1].counter.text = str(ladders)
@@ -253,13 +256,8 @@ func pickaxe_click() -> void:
 	tile_layer.erase_cell(cell)
 
 	if Global.world.ores.get_cell_tile_data(ore) != null and pickaxe_strength >= Global.world.ores.get_cell_source_id(ore):
-		if Global.world.ores.get_cell_source_id(ore) == 0:
-			const BASE_VALUE: int = 10
-			var depth_bonus := int(pow(cell.y / 32.0, 1.2))
-			var gold_value: int = BASE_VALUE + depth_bonus
-			if gold_value < BASE_VALUE:
-				gold_value = BASE_VALUE
-			gold += gold_value
+		if Global.world.ores.get_cell_source_id(ore) == World.GOLD_ORE_SOURCE_ID:
+			gold += World.get_gold_value(cell)
 		Global.world.ores.erase_cell(ore)
 	stamina -= stamina_loss_per_block
 
