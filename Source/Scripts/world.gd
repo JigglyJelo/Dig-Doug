@@ -1,12 +1,13 @@
 class_name World
 extends Node
 
-# Tile source IDs from your TileSet for dirt, stone, and core only
+# Tile source IDs from the TileSet
 const DIRT_TILE_SOURCE_ID := 0
 const STONE_TILE_SOURCE_ID := 1
-const CORE_TILE_SOURCE_ID := 2  # assuming IDs are 0,1,2 for 3 layers
+const CORE_TILE_SOURCE_ID := 2
+const BEDROCK_ORE_SOURCE_ID := 20
 const ATLAS_COORDS := Vector2i(0, 0)
-const ALT_TILE := 0  # usually 0 unless you use alternative tiles
+const ALT_TILE := 0
 
 const CHEST: PackedScene = preload("res://Source/Scenes/chest.tscn")
 const FALLING_ROCK: PackedScene = preload("res://Source/Scenes/falling_rock.tscn")

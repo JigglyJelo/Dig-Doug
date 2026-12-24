@@ -8,11 +8,8 @@ func _ready() -> void:
 
 func explode() -> void:
 	# Access the TileMap and Ores directly through the Global singleton
-	# Note: If your 'tile_map' and 'ores' in Global are actually TileMapLayer,
-	# then the type hint 'TileMapLayer' is correct. Otherwise, it should be 'TileMap'.
-	# For common Godot TileMaps, the class is usually 'TileMap'.
 	var world_tile_map: TileMapLayer = Global.world.tile_map 
-	var world_ores: TileMapLayer = Global.world.ores # Assuming 'ores' is also a TileMap
+	var world_ores: TileMapLayer = Global.world.ores
 
 	if not is_instance_valid(world_tile_map):
 		push_error("Global.world.tile_map not found or not valid! Check your Global script and scene setup.")
@@ -30,7 +27,6 @@ func explode() -> void:
 	var explosion_center_map_coords = world_tile_map.local_to_map(world_tile_map.to_local(explosion_center_global))
 	
 	# Use the actual tile_size for radius calculation for accuracy
-	# You had `ceil(EXPLOSION_RADIUS / 32.0)` but it's better to use the TileMap's actual tile_size
 	var tile_map_tile_size_vec2 = Vector2(world_tile_map.tile_set.tile_size)
 	var tile_radius_calc_for_loop = ceil(EXPLOSION_RADIUS / tile_map_tile_size_vec2.x) 
 
@@ -39,7 +35,7 @@ func explode() -> void:
 		for x in range(-tile_radius_calc_for_loop, tile_radius_calc_for_loop + 1):
 			var current_tile_coords = explosion_center_map_coords + Vector2i(x, y)
 			
-			# FIX: Convert tile_set.tile_size to Vector2 for addition
+			# Convert tile_set.tile_size to Vector2 for addition
 			var tile_local_pos_top_left = world_tile_map.map_to_local(current_tile_coords)
 			var tile_center_offset = tile_map_tile_size_vec2 / 2.0 # Use the converted Vector2 and float division
 			
@@ -49,12 +45,11 @@ func explode() -> void:
 			if explosion_center_global.distance_to(tile_center_global) <= EXPLOSION_RADIUS:
 				if world_tile_map.get_cell_source_id(current_tile_coords) != -1 and Global.player.pickaxe_strength >= world_tile_map.get_cell_source_id(current_tile_coords):
 					world_tile_map.erase_cell(current_tile_coords)
-				if world_ores.get_cell_source_id(current_tile_coords) != -1:
+				if world_ores.get_cell_source_id(current_tile_coords) != -1 and world_ores.get_cell_source_id(current_tile_coords) != World.BEDROCK_ORE_SOURCE_ID: #Check if it is bedrock
 					world_ores.erase_cell(current_tile_coords)
 
 	var player_global_position = Global.player.global_position
 	if explosion_center_global.distance_to(player_global_position) <= EXPLOSION_RADIUS:
-		print("Player just ate a dynamite!")
 		Global.player.stamina -= 100 # 100 damage
 	
 	var ladders_to_remove = []
@@ -91,4 +86,3 @@ func explode() -> void:
 
 	print("Explosion occurred! Tiles erased from world_tile_map and world_ores within radius: ", EXPLOSION_RADIUS)
 	call_deferred("queue_free")
-	# Add visual/audio effects for the explosion here
