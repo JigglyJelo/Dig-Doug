@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://eibcmqqpl3n"]
+[gd_scene load_steps=4 format=3 uid="uid://c8g6y1acqalwv"]
 
 [ext_resource type="Script" uid="uid://drxcwifj62gr2" path="res://Source/Scripts/Main Menu/credits.gd" id="1_bsb8l"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="1_hk3y0"]
@@ -17,24 +17,55 @@ script = ExtResource("1_bsb8l")
 color = Color(0.466667, 0.262745, 0.152941, 1)
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="BackButton" type="Button" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 2
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 2
+offset_top = 324.0
+offset_right = 104.0
+offset_bottom = 360.0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("1_hk3y0")
 theme_override_font_sizes/font_size = 32
 text = "Back"
 
-[node name="ControlsLabel" type="Label" parent="MarginContainer"]
+[node name="CreditsButton" type="Button" parent="."]
 layout_mode = 2
+offset_left = 448.0
+offset_top = 324.0
+offset_right = 640.0
+offset_bottom = 360.0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("1_hk3y0")
+theme_override_font_sizes/font_size = 32
+text = "Licenses"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DigDougCreditsLabel" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(640, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
 text = "
 Dig Doug made by JigglyJello and SonuTheNecro 
 for GMTK Game jam 2025
@@ -45,7 +76,7 @@ Sprites/Images: CC BY 4.0
 
 Raster Forge font: CC0
 
-Music:
+3rd-Party Music:
 One Horse Town by tcarisland: CC BY 4.0
 
 Exploring a Cave by Mega Pixel Music Lab: CC BY 3.0
@@ -58,5 +89,43 @@ https://github.com/JigglyJelo/Dig-Doug
 for more info"
 label_settings = ExtResource("3_8avmi")
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[connection signal="pressed" from="MarginContainer/BackButton" to="." method="_on_back_button_pressed"]
+[node name="GPLLabel" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(640, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+label_settings = ExtResource("3_8avmi")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="GodotCreditsLabel" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(640, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+label_settings = ExtResource("3_8avmi")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ThirdPartyLabel" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(640, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+label_settings = ExtResource("3_8avmi")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AttributionCreditsLabel" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(640, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+label_settings = ExtResource("3_8avmi")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="CreditsButton" to="." method="_on_credits_button_pressed"]
