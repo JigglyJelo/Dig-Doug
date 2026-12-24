@@ -47,10 +47,10 @@ var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
 
-var gold: int = 111110: set = set_gold
-var ladders: int = 3: set = update_ladder_count
-var platforms: int = 3: set = update_platform_count
-var dynamite: int = 1: set = update_dynamite_count
+var gold: int = 0: set = set_gold
+var ladders: int = 10: set = update_ladder_count
+var platforms: int = 10: set = update_platform_count
+var dynamite: int = 3: set = update_dynamite_count
 
 var ladders_array: Array[Node2D]
 var platforms_array: Array[Node2D]
