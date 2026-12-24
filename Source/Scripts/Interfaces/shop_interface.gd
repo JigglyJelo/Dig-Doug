@@ -3,10 +3,10 @@ extends Interface
 var jetpack_prices: Array[int] = [300, 500, 600, 700, 800, 1000, 1300, 1700, 1900, 2000]
 var range_prices: Array[int] = [50, 200, 300, 500, 1000]
 var stamina_prices: Array[int] = [100, 175, 250, 400, 600, 800, 1000, 1250, 1500, 2000]
-var stamina_block_prices: Array[int] = [200, 400, 700, 1000, 1500]
+var mobility_prices: Array[int] = [200, 400, 700, 1000, 1500]
 
 @onready var stamina_buy_button: Button = $HBoxContainer/UpgradesContainer/BuyStaminaButton
-@onready var stamina_mine_buy_button: Button = $HBoxContainer/UpgradesContainer/MineStaminaButton
+@onready var mobility_buy_button: Button = $HBoxContainer/UpgradesContainer/MobilityButton
 @onready var range_buy_button: Button = $HBoxContainer/UpgradesContainer/BuyRangeButton
 @onready var jetpack_buy_button: Button = $HBoxContainer/UpgradesContainer/JetpackButton
 
@@ -69,23 +69,23 @@ func upgrade_stamina() -> void:
 			if Global.player.stamina_level >= 10:
 				set_stamina_ui_maxxed()
 
-func upgrade_stamina_per_block() -> void:
-	if Global.player.stamina_block_level < 5:
-		var price: int = stamina_block_prices[Global.player.stamina_block_level]
+func upgrade_mobility() -> void:
+	if Global.player.mobility_level < 5:
+		var price: int = mobility_prices[Global.player.mobility_level]
 		if Global.player.gold >= price:
 			Global.player.gold -= price
-			Global.player.stamina_block_level += 1
+			Global.player.mobility_level += 1
 			update_texts()
-			if Global.player.stamina_block_level >= 5:
-				set_stamina_block_ui_maxxed()
+			if Global.player.mobility_level >= 5:
+				set_mobility_ui_maxxed()
 
 func set_stamina_ui_maxxed() -> void:
 	stamina_buy_button.text = "Maxed!"
 	stamina_buy_button.disabled = true
 
-func set_stamina_block_ui_maxxed() -> void:
-	stamina_mine_buy_button.text = "Maxed!"
-	stamina_mine_buy_button.disabled = true
+func set_mobility_ui_maxxed() -> void:
+	mobility_buy_button.text = "Maxed!"
+	mobility_buy_button.disabled = true
 
 func set_range_ui_maxxed() -> void:
 	range_buy_button.text = "Maxed!"
@@ -120,10 +120,10 @@ func update_texts() -> void:
 	else:
 		set_stamina_ui_maxxed()
 
-	# Stamina per Block
-	$HBoxContainer/UpgradesContainer/StaminaBlockText.text = "Less stamina to mine\nLevel: " + str(Global.player.stamina_block_level)
-	if Global.player.stamina_block_level < 5:
-		var price: int = stamina_block_prices[Global.player.stamina_block_level]
-		stamina_mine_buy_button.text = "Buy (" + str(price) + "G)"
+	# Mobility
+	$HBoxContainer/UpgradesContainer/MobilityText.text = "Mobility Level: " + str(Global.player.mobility_level)
+	if Global.player.mobility_level < 5:
+		var price: int = mobility_prices[Global.player.mobility_level]
+		mobility_buy_button.text = "Buy (" + str(price) + "G)"
 	else:
-		set_stamina_block_ui_maxxed()
+		set_mobility_ui_maxxed()

@@ -57,14 +57,14 @@ theme = ExtResource("3_bicuk")
 theme_type_variation = &"FlatButton"
 text = "Buy: 100G"
 
-[node name="StaminaBlockText" type="Label" parent="HBoxContainer/UpgradesContainer"]
+[node name="MobilityText" type="Label" parent="HBoxContainer/UpgradesContainer"]
 layout_mode = 2
-text = "Lose less stamina
-from mining"
+text = "Increase Speed 
+and Jump Height"
 label_settings = ExtResource("2_nie7a")
 horizontal_alignment = 1
 
-[node name="MineStaminaButton" type="Button" parent="HBoxContainer/UpgradesContainer"]
+[node name="MobilityButton" type="Button" parent="HBoxContainer/UpgradesContainer"]
 layout_mode = 2
 theme = ExtResource("3_bicuk")
 theme_type_variation = &"FlatButton"
@@ -171,7 +171,7 @@ text = "X"
 
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/BuyStaminaButton" to="." method="upgrade_stamina"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/BuyRangeButton" to="." method="upgrade_mining_range"]
-[connection signal="pressed" from="HBoxContainer/UpgradesContainer/MineStaminaButton" to="." method="upgrade_stamina_per_block"]
+[connection signal="pressed" from="HBoxContainer/UpgradesContainer/MobilityButton" to="." method="upgrade_mobility"]
 [connection signal="pressed" from="HBoxContainer/UpgradesContainer/JetpackButton" to="." method="upgrade_jump"]
 [connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyLadder1Button" to="." method="buy_ladder"]
 [connection signal="pressed" from="HBoxContainer/ItemsContainer/BuyLadder10Button" to="." method="buy_ladder" binds= [10]]

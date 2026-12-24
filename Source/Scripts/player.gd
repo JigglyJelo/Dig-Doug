@@ -1,8 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
-const SPEED: float = 175.0
-const JUMP_VELOCITY: float = -300.0
+const JUMP_VELOCITIES: Array[float] = [-300,-364,-400,-440,-480, -504]
+const MOVEMENT_SPEEDS: Array[float] = [175, 190, 225, 240, 265, 275]
 const GRAVITY: float = 1000.0
 const TERMINAL_VELOCITY = GRAVITY * 2
 const BASE_JETPACK_FUEL: float = 15.0  # Starting fuel at level 1
@@ -35,14 +35,13 @@ var tile_layer: TileMapLayer
 func get_max_jetpack_fuel() -> float:
 	return BASE_JETPACK_FUEL + float(jetpack_level - 1) * JETPACK_FUEL_PER_LEVEL
 const BASE_STAMINA_LOSS_PER_BLOCK: float = 2
-var stamina_loss_per_block : float = BASE_STAMINA_LOSS_PER_BLOCK
 var max_stamina: float = 100: set = update_max_stamina
 var stamina : float = max_stamina: set = update_stamina_bar
 
 # Upgrades
 var stamina_level: int = 0: set = upgrade_stamina_level
 var mining_range_level: int = 0: set = upgrade_mining_range_level
-var stamina_block_level: int = 0: set = upgrade_stamina_block_level
+var mobility_level: int = 0: set = upgrade_mobility_level
 var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
@@ -144,7 +143,7 @@ func _physics_process(delta: float) -> void:
 		jump_buffer_timer = JUMP_BUFFER_TIME
 
 	if jump_buffer_timer > 0.0 and coyote_timer > 0.0 and not on_ladder:
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITIES[mobility_level]
 		jump_buffer_timer = 0.0
 		has_jumped = true
 		jump_was_released_after_jump = false
@@ -183,9 +182,9 @@ func _physics_process(delta: float) -> void:
 	if on_ladder:
 		velocity.y = 0.0
 		if Input.is_action_pressed("Up"):
-			velocity.y = -SPEED
+			velocity.y = -MOVEMENT_SPEEDS[mobility_level]
 		elif Input.is_action_pressed("Down"):
-			velocity.y = SPEED
+			velocity.y = MOVEMENT_SPEEDS[mobility_level]
 	else:
 		if not is_on_floor() and not is_using_jetpack:
 			velocity.y += GRAVITY * delta
@@ -197,7 +196,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y *= 0.5
 
 	var direction := Input.get_action_strength("Move Right") - Input.get_action_strength("Move Left")
-	velocity.x = direction * SPEED
+	velocity.x = direction * MOVEMENT_SPEEDS[mobility_level]
 	
 	if Input.is_action_pressed("Down"):
 		drop_through()
@@ -263,7 +262,7 @@ func is_block_within_range(cell_world_pos: Vector2) -> bool:
 	return cell_world_pos.distance_squared_to(global_position) <= break_range * break_range
 
 func pickaxe_click() -> void:
-	if stamina <= stamina_loss_per_block:
+	if stamina <= BASE_STAMINA_LOSS_PER_BLOCK:
 		return
 	swing()
 	var mouse_pos: Vector2 = get_global_mouse_position()
@@ -305,7 +304,7 @@ func pickaxe_click() -> void:
 		if Global.world.ores.get_cell_source_id(ore) == World.GOLD_ORE_SOURCE_ID:
 			gold += World.get_gold_value(cell)
 		Global.world.ores.erase_cell(ore)
-	stamina -= stamina_loss_per_block
+	stamina -= BASE_STAMINA_LOSS_PER_BLOCK
 
 func place_ladder() -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
@@ -427,10 +426,9 @@ func update_shard_hud(new_shards: int) -> void:
 func update_strength_hud(new_strength: int) -> void:
 	pickaxe_strength = new_strength
 	
-func upgrade_stamina_block_level(_new_stamina_level : int) -> void:
-	stamina_block_level += 1
-	stamina_loss_per_block = BASE_STAMINA_LOSS_PER_BLOCK-(stamina_block_level*0.2)
-	print("Stamaina Level is now " + str(stamina_level))
+func upgrade_mobility_level(_new_mobility_level : int) -> void:
+	mobility_level += 1
+	print("Mobility Level is now " + str(stamina_level))
 
 func upgrade_stamina_level(_new_stamina_level : int) -> void:
 	stamina_level += 1
