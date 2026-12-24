@@ -66,7 +66,7 @@ var pickaxe_strength: int = 0: set = update_strength_hud
 var swing_tween: Tween
 
 # Ladder climbing
-var ladder_overlap_count: int = 0
+const LADDER_REACH := Vector2(16, 20)
 var on_ladder: bool = false
 var camera_move_speed: float = 200.0
 var camera_offset: Vector2 = Vector2.ZERO
@@ -118,6 +118,8 @@ func _physics_process(delta: float) -> void:
 	handle_camera_movement(delta)
 	if not player_controllable:
 		return
+
+	on_ladder = is_touching_ladder()
 
 	if Input.is_action_just_pressed("Escape") and player_controllable:
 		Global.hud.start_pause()
@@ -241,15 +243,12 @@ func _physics_process(delta: float) -> void:
 		pick_top.offset.x = pickaxe_offset_x * side
 	arrow_point_to_nearest_chest()
 
-func enter_ladder():
-	ladder_overlap_count += 1
-	on_ladder = true
-
-func exit_ladder():
-	ladder_overlap_count -= 1
-	if ladder_overlap_count <= 0:
-		ladder_overlap_count = 0
-		on_ladder = false
+func is_touching_ladder() -> bool:
+	for ladder in ladders_array:
+		var gap: Vector2 = (ladder.global_position - global_position).abs()
+		if gap.x < LADDER_REACH.x and gap.y < LADDER_REACH.y:
+			return true
+	return false
 
 # -- Tile breaking and placing --
 
