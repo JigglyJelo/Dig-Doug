@@ -6,4 +6,4 @@ func _ready() -> void:
 
 func interact() -> void:
 	Global.player.player_controllable = false
-	add_child(load("res://Source/Scenes/blacksmith_interface.tscn").instantiate())
+	add_child(load("res://Source/Scenes/Interfaces/blacksmith_interface.tscn").instantiate())
