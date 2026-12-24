@@ -16,9 +16,10 @@ offset_left = 119.0
 offset_top = 46.0
 offset_right = 551.0
 offset_bottom = 97.0
-text = "sususauusuaduadhadkjlasdjlkqadejkadd"
+text = "sususauusuaduadhadkjlasdjl"
 label_settings = ExtResource("2_vjydt")
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ProgressLabel" type="Label" parent="."]
 offset_left = 284.0

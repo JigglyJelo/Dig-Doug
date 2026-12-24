@@ -19,10 +19,18 @@ func _on_upgrade_button_pressed() -> void:
 func upgrade_pickaxe_level_visual() -> void:
 	match Global.player.pickaxe_strength:
 		0:
-			Global.hud.pickaxe_head.self_modulate = Color8(255,255,255,255)
+			const PICK_COLOR_ZERO: Color = Color8(255,255,255,255)
+			Global.hud.pickaxe_head.self_modulate = PICK_COLOR_ZERO
+			Player.player_node.pick_top.self_modulate = PICK_COLOR_ZERO
 		1:
-			Global.hud.pickaxe_head.self_modulate = Color8(255,255,9,255)
+			const PICK_COLOR_ONE: Color = Color8(255,255,9,255)
+			Global.hud.pickaxe_head.self_modulate = PICK_COLOR_ONE
+			Player.player_node.pick_top.self_modulate = PICK_COLOR_ONE
 		2:
-			Global.hud.pickaxe_head.self_modulate = Color8(0,255,255,255)
+			var PICK_COLOR_TWO: Color = Color8(0,255,255,255)
+			Global.hud.pickaxe_head.self_modulate = PICK_COLOR_TWO
+			Player.player_node.pick_top.self_modulate = PICK_COLOR_TWO
 		3:
-			Global.hud.pickaxe_head.self_modulate = Color8(0,0,0,255)
+			const PICK_COLOR_THREE: Color = Color8(0,0,0,255)
+			Global.hud.pickaxe_head.self_modulate = PICK_COLOR_THREE
+			Player.player_node.pick_top.self_modulate = PICK_COLOR_THREE

@@ -59,6 +59,12 @@ var pickaxe_shards_needed_to_upgrade: int = 3
 var pickaxe_shards: int = 0: set = update_shard_hud
 var pickaxe_strength: int = 0: set = update_strength_hud
 
+@onready var pick_top: Sprite2D = $Pickaxe/PickTop
+@onready var pickaxe_sprite: Sprite2D = $Pickaxe
+@onready var pickaxe_x: float = pickaxe_sprite.position.x
+@onready var pickaxe_offset_x: float = pickaxe_sprite.offset.x
+var swing_tween: Tween
+
 # Ladder climbing
 var ladder_overlap_count: int = 0
 var on_ladder: bool = false
@@ -77,6 +83,26 @@ func _ready() -> void:
 	Global.hud.inventory_slots[1].counter.text = str(ladders)
 	Global.hud.inventory_slots[2].counter.text = str(platforms)
 	Global.hud.inventory_slots[3].counter.text = str(dynamite)
+
+func swing() -> void:
+	if swing_tween:
+		swing_tween.kill()
+
+	var dir := -1.0 if hat.flip_h else 1.0
+	pickaxe_sprite.rotation_degrees = 0.0
+	swing_tween = create_tween()
+
+	# wind up
+	swing_tween.tween_property(pickaxe_sprite, "rotation_degrees", -4.0 * dir, 0.07)\
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	# strike
+	swing_tween.tween_property(pickaxe_sprite, "rotation_degrees", 110.0 * dir, 0.06)\
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	# impact pause
+	swing_tween.tween_interval(0.04)
+	# recover
+	swing_tween.tween_property(pickaxe_sprite, "rotation_degrees", 0.0, 0.1)\
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	
 
 func handle_camera_movement(delta: float) -> void:
@@ -199,8 +225,20 @@ func _physics_process(delta: float) -> void:
 
 	if jump_buffer_timer > 0.0:
 		jump_buffer_timer -= delta
+	#Flip player visuals
 	if velocity.x != 0:
-		hat.flip_h = true if velocity.x < 0 else false
+		var left := velocity.x < 0
+		if left != hat.flip_h and swing_tween:
+			swing_tween.kill()
+			pickaxe_sprite.rotation_degrees = 0.0
+		hat.flip_h = left
+		pickaxe_sprite.flip_h = left
+		pick_top.flip_h = left
+		var side := -1.0 if left else 1.0
+		pickaxe_sprite.position.x = pickaxe_x * side
+		pickaxe_sprite.offset.x = pickaxe_offset_x * side
+		pick_top.position.x = pickaxe_x * side
+		pick_top.offset.x = pickaxe_offset_x * side
 	arrow_point_to_nearest_chest()
 
 func enter_ladder():
@@ -221,6 +259,7 @@ func is_block_within_range(cell_world_pos: Vector2) -> bool:
 func pickaxe_click() -> void:
 	if stamina <= stamina_loss_per_block:
 		return
+	swing()
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
 	var ore: Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
