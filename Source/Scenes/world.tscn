@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://bdm5arlfxbgfl" path="res://Source/Scripts/music_areas.gd" id="12_7yui6"]
 [ext_resource type="Texture2D" uid="uid://cg6g5qd8ysunk" path="res://Assets/Sprites/Tilesets/Dirt.png" id="13_c5t2i"]
 [ext_resource type="PackedScene" uid="uid://cejhvtuppi6yx" path="res://Source/Scenes/funny_chest.tscn" id="18_pyn1s"]
-[ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Assets/Sprites/tile.png" id="20_no8kt"]
+[ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Assets/Sprites/Doug.png" id="20_no8kt"]
 [ext_resource type="Texture2D" uid="uid://ddsxc6i3jpaaw" path="res://Assets/Sprites/characters/cowboy_hat.png" id="21_xbk3s"]
 [ext_resource type="Texture2D" uid="uid://dsuicljqdr6rf" path="res://Assets/Sprites/Items/PickaxeStick.png" id="22_i4fjy"]
 [ext_resource type="Script" uid="uid://dro8ru7a8wetm" path="res://Source/Scripts/ghost_manager.gd" id="23_no8kt"]
@@ -501,6 +501,7 @@ visible = false
 z_index = 1
 position = Vector2(2475, -1737)
 texture = ExtResource("20_no8kt")
+flip_h = true
 
 [node name="Sprite2D" type="Sprite2D" parent="fake player"]
 position = Vector2(0, -5)

@@ -70,7 +70,7 @@ const LADDER_REACH := Vector2(16, 20)
 var on_ladder: bool = false
 var camera_move_speed: float = 200.0
 var camera_offset: Vector2 = Vector2.ZERO
-
+@onready var body: Sprite2D = $Body
 @onready var hat: Sprite2D = $Hat
 @onready var arrow: Sprite2D = $Arrow
 
@@ -245,13 +245,13 @@ func _physics_process(delta: float) -> void:
 		if left != hat.flip_h and swing_tween:
 			swing_tween.kill()
 			pickaxe_sprite.rotation_degrees = 0.0
+		body.flip_h = left
 		hat.flip_h = left
 		pickaxe_sprite.flip_h = left
 		pick_top.flip_h = left
 		var side := -1.0 if left else 1.0
 		pickaxe_sprite.position.x = pickaxe_x * side
 		pickaxe_sprite.offset.x = pickaxe_offset_x * side
-		pick_top.position.x = pickaxe_x * side
 		pick_top.offset.x = pickaxe_offset_x * side
 	arrow_point_to_nearest_chest()
 
