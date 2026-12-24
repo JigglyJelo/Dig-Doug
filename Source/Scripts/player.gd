@@ -290,8 +290,9 @@ func pickaxe_click() -> void:
 		return
 
 	tile_layer.erase_cell(cell)
-
-	if Global.world.ores.get_cell_tile_data(ore) != null and pickaxe_strength >= Global.world.ores.get_cell_source_id(ore):
+	if Global.world.ores.get_cell_tile_data(ore) == null:
+		gold += 1
+	elif pickaxe_strength >= Global.world.ores.get_cell_source_id(ore):
 		if Global.world.ores.get_cell_source_id(ore) == World.GOLD_ORE_SOURCE_ID:
 			gold += World.get_gold_value(cell)
 		Global.world.ores.erase_cell(ore)
