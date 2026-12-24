@@ -24,8 +24,6 @@ var chest_positions: Array[Vector2i] = []
 var falling_rock_positions: Array[Vector2i] = []
 var spawned_chests: Array[Chest] = []
 
-
-
 var chest_counter: int = 5
 var min_chest_distance: float = 50
 var gold_counter: int = 100
@@ -36,6 +34,9 @@ var layer_three_patterns: int = 4
 var soft_rock_patterns: int = 3
 var hard_rock_patterns: int = 5
 var molten_rock_patterns: int = 8
+
+static var beat_game: bool = false
+
 func _ready() -> void:
 	tile_map = $TileMapLayer
 	ores = $Ores
@@ -249,7 +250,7 @@ func generate_falling_rock() -> void:
 func reset_chests() -> void:
 	Global.player.pickaxe_shards = 0
 	for chest: Chest in spawned_chests:
-		if chest.layer == Global.player.pickaxe_strength:
+		if chest.layer == Global.player.pickaxe_strength and not beat_game:
 			chest.is_open = false
 	Global.ghost_manager.reset_ghosts()
 

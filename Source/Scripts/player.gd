@@ -58,6 +58,7 @@ var platforms_array: Array[Node2D]
 var pickaxe_shards_needed_to_upgrade: int = 3
 var pickaxe_shards: int = 0: set = update_shard_hud
 var pickaxe_strength: int = 0: set = update_strength_hud
+const MAX_PICK: int = 3
 
 @onready var pick_top: Sprite2D = $Pickaxe/PickTop
 @onready var pickaxe_sprite: Sprite2D = $Pickaxe
@@ -74,10 +75,7 @@ var camera_offset: Vector2 = Vector2.ZERO
 @onready var hat: Sprite2D = $Hat
 @onready var arrow: Sprite2D = $Arrow
 
-static var player_node: Player
-
 func _ready() -> void:
-	player_node = self
 	global_position = SPAWN_POINT
 	tile_layer = Global.world.tile_map
 	Global.hud.inventory_slots[1].counter.text = str(ladders)

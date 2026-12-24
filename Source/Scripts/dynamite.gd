@@ -49,7 +49,7 @@ func explode() -> void:
 					if world_ores.get_cell_source_id(current_tile_coords) == World.GOLD_ORE_SOURCE_ID:
 						var gold_amount: int = World.get_gold_value(current_tile_coords)
 						print("Dynamite got Gold: " + str(gold_amount))
-						Player.player_node.gold += gold_amount
+						Global.player.gold += gold_amount
 					world_ores.erase_cell(current_tile_coords)
 
 	var player_global_position = Global.player.global_position
