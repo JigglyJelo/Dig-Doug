@@ -1,7 +1,7 @@
 extends Interface
 
 var jetpack_prices: Array[int] = [300, 500, 600, 700, 800, 1000, 1300, 1700, 1900, 2000]
-var range_prices: Array[int] = [20, 50, 100, 200, 400, 500, 600, 700, 800, 1000]
+var range_prices: Array[int] = [50, 200, 300, 500, 1000]
 var stamina_prices: Array[int] = [100, 175, 250, 400, 600, 800, 1000, 1250, 1500, 2000]
 var stamina_block_prices: Array[int] = [200, 400, 700, 1000, 1500]
 
@@ -42,13 +42,13 @@ func upgrade_jump() -> void:
 				set_jetpack_ui_maxxed()
 
 func upgrade_mining_range() -> void:
-	if Global.player.mining_range_level < 10:
+	if Global.player.mining_range_level < 5:
 		var price: int = range_prices[Global.player.mining_range_level]
 		if Global.player.gold >= price:
 			Global.player.gold -= price
 			Global.player.mining_range_level += 1
 			update_texts()
-			if Global.player.mining_range_level >= 10:
+			if Global.player.mining_range_level >= 5:
 				set_range_ui_maxxed()
 
 func upgrade_stamina() -> void:
@@ -98,7 +98,7 @@ func update_texts() -> void:
 
 	# Mining Range
 	$UpgradeText/RangeText.text = "Range Level: " + str(Global.player.mining_range_level)
-	if Global.player.mining_range_level < 10:
+	if Global.player.mining_range_level < 5:
 		var price: int = range_prices[Global.player.mining_range_level]
 		$UpgradeText/RangeText/BuyButton.text = "Buy (" + str(price) + "G)"
 	else:

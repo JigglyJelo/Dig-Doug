@@ -11,7 +11,7 @@ const JETPACK_CONSUMPTION_RATE: float = 30.0
 const JETPACK_RECHARGE_RATE: float = 15.0
 const JETPACK_FORCE: float = -400.0
 const SPAWN_POINT: Vector2 = Vector2(864, -128-1)
-var BASE_BREAK_RANGE: float = 48
+var BASE_BREAK_RANGE: float = 54
 var break_range: float = BASE_BREAK_RANGE
 const MAX_POSITIONS: int = 1000
 const MAX_JETPACK_ASCENT_SPEED: float = -225.0
@@ -47,7 +47,7 @@ var can_run: bool = false
 var jetpack_level: int = 0
 var compass_level: int = 0
 
-var gold: int = 0: set = set_gold
+var gold: int = 111110: set = set_gold
 var ladders: int = 3: set = update_ladder_count
 var platforms: int = 3: set = update_platform_count
 var dynamite: int = 1: set = update_dynamite_count
@@ -388,7 +388,20 @@ func upgrade_stamina_level(_new_stamina_level : int) -> void:
 
 func upgrade_mining_range_level(_new_mining_level : int ) -> void:
 	mining_range_level += 1
-	break_range = BASE_BREAK_RANGE + mining_range_level * 32
+	var range_distance_increase := 0
+	match mining_range_level:
+		1:
+			range_distance_increase = 32
+		2:
+			range_distance_increase = 64
+		3:
+			range_distance_increase = 100
+		4:
+			range_distance_increase = 168
+		5:
+			range_distance_increase = 400
+		
+	break_range = BASE_BREAK_RANGE + range_distance_increase
 	print("Mining Level is now " + str(mining_range_level))
 
 func handle_fall_damage(falling_velocity: float) -> void:
