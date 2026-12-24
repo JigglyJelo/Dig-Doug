@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends RigidBody2D
 
 const EXPLOSION_RADIUS = 156
 

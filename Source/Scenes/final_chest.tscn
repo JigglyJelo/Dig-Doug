@@ -12,6 +12,7 @@ scale = Vector2(2, 2)
 script = ExtResource("1_30252")
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(0, 4.5)

@@ -357,7 +357,8 @@ func place_platform() -> void:
 	platforms -= 1
 
 func place_dynamite() -> void:
-	var new_dynamite: CharacterBody2D = load("res://Source/Scenes/dynamite.tscn").instantiate()
+	var new_dynamite: RigidBody2D = load("res://Source/Scenes/dynamite.tscn").instantiate()
+	new_dynamite.linear_velocity = ((get_global_mouse_position() - Global.player.global_position) * 3.0).limit_length(800)
 	new_dynamite.global_position = global_position
 	tile_layer.get_parent().add_child(new_dynamite)
 	dynamite -= 1

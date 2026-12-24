@@ -21,6 +21,7 @@ shape = SubResource("RectangleShape2D_oux33")
 debug_color = Color(0.968011, 0, 0.470605, 0.42)
 
 [node name="Area2D" type="Area2D" parent="."]
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(0, 0.5)

@@ -30,6 +30,7 @@ color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(45, 0, 45, -45, 88, -45, 88, 0)
 
 [node name="DoorArea" type="Area2D" parent="."]
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorArea"]
 position = Vector2(66.5, -22.5)

@@ -12,6 +12,7 @@ script = ExtResource("2_108wt")
 
 [node name="Area2D" type="Area2D" parent="."]
 visible = false
+collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_e3r4w")
