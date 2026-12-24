@@ -70,7 +70,7 @@ theme = ExtResource("3_bicuk")
 theme_type_variation = &"FlatButton"
 text = "Buy: 500G"
 
-[node name="JumpText" type="Label" parent="HBoxContainer/UpgradesContainer"]
+[node name="JetpackText" type="Label" parent="HBoxContainer/UpgradesContainer"]
 layout_mode = 2
 text = "Jetpack"
 label_settings = ExtResource("2_nie7a")

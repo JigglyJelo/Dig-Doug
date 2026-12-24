@@ -97,7 +97,7 @@ func set_jetpack_ui_maxxed() -> void:
 
 func update_texts() -> void:
 	# Jetpack
-	$HBoxContainer/UpgradesContainer/JumpText.text = "Jetpack Level: " + str(Global.player.jetpack_level)
+	$HBoxContainer/UpgradesContainer/JetpackText.text = "Jetpack Level: " + str(Global.player.jetpack_level)
 	if Global.player.jetpack_level < 10:
 		var price: int = jetpack_prices[Global.player.jetpack_level]
 		jetpack_buy_button.text = "Buy (" + str(price) + "G)"

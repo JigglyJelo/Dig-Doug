@@ -146,6 +146,11 @@ DEBUGCameraZoomIn={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="World"
+2d_physics/layer_2="Platforms"
+
 [physics]
 
 common/physics_jitter_fix=0.0

@@ -198,6 +198,9 @@ func _physics_process(delta: float) -> void:
 
 	var direction := Input.get_action_strength("Move Right") - Input.get_action_strength("Move Left")
 	velocity.x = direction * SPEED
+	
+	if Input.is_action_pressed("Down"):
+		drop_through()
 
 	if Input.is_action_just_released("Scroll Up"):
 		Global.hud.inventory_slot_selected += 1
@@ -247,6 +250,12 @@ func is_touching_ladder() -> bool:
 		if gap.x < LADDER_REACH.x and gap.y < LADDER_REACH.y:
 			return true
 	return false
+
+const ONEWAY_LAYER = 2
+func drop_through():
+	set_collision_mask_value(ONEWAY_LAYER, false)
+	await get_tree().create_timer(0.2).timeout
+	set_collision_mask_value(ONEWAY_LAYER, true)
 
 # -- Tile breaking and placing --
 
