@@ -21,6 +21,7 @@ text = "Do you want to recover your stamina?"
 horizontal_alignment = 1
 
 [node name="PriceLabel" type="Label" parent="."]
+visible = false
 offset_left = 247.0
 offset_top = 107.0
 offset_right = 409.0
