@@ -182,9 +182,9 @@ func _physics_process(delta: float) -> void:
 	if on_ladder:
 		velocity.y = 0.0
 		if Input.is_action_pressed("Up"):
-			velocity.y = -MOVEMENT_SPEEDS[mobility_level]
+			velocity.y = -MOVEMENT_SPEEDS[0]
 		elif Input.is_action_pressed("Down"):
-			velocity.y = MOVEMENT_SPEEDS[mobility_level]
+			velocity.y = MOVEMENT_SPEEDS[0]
 	else:
 		if not is_on_floor() and not is_using_jetpack:
 			velocity.y += GRAVITY * delta
@@ -195,8 +195,20 @@ func _physics_process(delta: float) -> void:
 	if jump_just_released and velocity.y < 0.0 and !jetpack_started:
 		velocity.y *= 0.5
 
-	var direction := Input.get_action_strength("Move Right") - Input.get_action_strength("Move Left")
-	velocity.x = direction * MOVEMENT_SPEEDS[mobility_level]
+	var speed: float = MOVEMENT_SPEEDS[mobility_level]
+	var direction := 0.0
+
+	if Input.is_action_pressed("Move Left"):
+		direction = -1.0
+	elif Input.is_action_pressed("Move Right"):
+		direction = 1.0
+
+	if direction != 0.0:
+		if velocity.x * direction < -speed / 2:
+			velocity.x = -direction * speed / 2
+		velocity.x = clamp(velocity.x + direction * speed * 0.1, -speed, speed)
+	else:
+		velocity.x = move_toward(velocity.x, 0, speed * 0.1)
 	
 	if Input.is_action_pressed("Down"):
 		drop_through()
