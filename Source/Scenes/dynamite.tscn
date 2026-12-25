@@ -86,6 +86,7 @@ _data = {
 }
 
 [node name="Dynamite" type="RigidBody2D"]
+z_index = 1
 collision_layer = 0
 collision_mask = 3
 can_sleep = false
