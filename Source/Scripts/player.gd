@@ -63,6 +63,15 @@ const MAX_PICK: int = 3
 @onready var pickaxe_sprite: Sprite2D = $Pickaxe
 @onready var pickaxe_x: float = pickaxe_sprite.position.x
 @onready var pickaxe_offset_x: float = pickaxe_sprite.offset.x
+@onready var held_ladder: Sprite2D = $Ladder
+@onready var held_ladder_x: float = held_ladder.position.x
+@onready var held_ladder_offset_x: float = held_ladder.offset.x
+@onready var held_platform: Sprite2D = $Platform
+@onready var held_platform_x: float = held_platform.position.x
+@onready var held_platform_offset_x: float = held_platform.offset.x
+@onready var held_dynamite: Sprite2D = $Dynamite
+@onready var held_dynamite_x: float = held_dynamite.position.x
+@onready var held_dynamite_offset_x: float = held_dynamite.offset.x
 var swing_tween: Tween
 
 # Ladder climbing
@@ -83,26 +92,26 @@ func _ready() -> void:
 	Global.hud.inventory_slots[2].counter.text = str(platforms)
 	Global.hud.inventory_slots[3].counter.text = str(dynamite)
 
-func swing() -> void:
+func swing(sprite_swung: Sprite2D, wind_up: float, strike: float) -> void:
 	if swing_tween:
 		swing_tween.kill()
+		sprite_swung.rotation_degrees = 0
 
 	var dir := -1.0 if hat.flip_h else 1.0
-	pickaxe_sprite.rotation_degrees = 0.0
+	sprite_swung.rotation_degrees = 0.0
 	swing_tween = create_tween()
 
 	# wind up
-	swing_tween.tween_property(pickaxe_sprite, "rotation_degrees", -4.0 * dir, 0.07)\
+	swing_tween.tween_property(sprite_swung, "rotation_degrees", wind_up * dir, 0.07)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	# strike
-	swing_tween.tween_property(pickaxe_sprite, "rotation_degrees", 110.0 * dir, 0.06)\
+	swing_tween.tween_property(sprite_swung, "rotation_degrees", strike * dir, 0.06)\
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	# impact pause
 	swing_tween.tween_interval(0.04)
 	# recover
-	swing_tween.tween_property(pickaxe_sprite, "rotation_degrees", 0.0, 0.1)\
+	swing_tween.tween_property(sprite_swung, "rotation_degrees", 0.0, 0.1)\
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	
 
 func handle_camera_movement(delta: float) -> void:
 	var cam_input := Input.get_vector("CameraLeft", "CameraRight", "CameraUp", "CameraDown")
@@ -246,16 +255,28 @@ func _physics_process(delta: float) -> void:
 		var left := velocity.x < 0
 		if left != hat.flip_h and swing_tween:
 			swing_tween.kill()
-			pickaxe_sprite.rotation_degrees = 0.0
+			pickaxe_sprite.rotation = 0
+			held_dynamite.rotation = 0
+			held_platform.rotation = 0
+			held_ladder.rotation = 0
 		body.flip_h = left
 		hat.flip_h = left
 		pickaxe_sprite.flip_h = left
 		pick_top.flip_h = left
 		jetpack_sprite.flip_h = left
+		held_ladder.flip_h = left
+		held_platform.flip_h = left
+		held_dynamite.flip_h = left
 		var side := -1.0 if left else 1.0
 		pickaxe_sprite.position.x = pickaxe_x * side
 		pickaxe_sprite.offset.x = pickaxe_offset_x * side
 		pick_top.offset.x = pickaxe_offset_x * side
+		held_ladder.position.x = held_ladder_x * side
+		held_ladder.offset.x = held_ladder_offset_x * side
+		held_platform.position.x = held_platform_x * side
+		held_platform.offset.x = held_platform_offset_x * side
+		held_dynamite.position.x = held_dynamite_x * side
+		held_dynamite.offset.x = held_dynamite_offset_x * side
 		jetpack_sprite.position.x = jetpack_sprite_x * side
 	arrow_point_to_nearest_chest()
 
@@ -280,7 +301,7 @@ func is_block_within_range(cell_world_pos: Vector2) -> bool:
 func pickaxe_click() -> void:
 	if stamina <= BASE_STAMINA_LOSS_PER_BLOCK:
 		return
-	swing()
+	swing(pickaxe_sprite,-4,110)
 	var mouse_pos: Vector2 = get_global_mouse_position()
 	var cell: Vector2i = tile_layer.local_to_map(tile_layer.to_local(mouse_pos))
 	var ore: Vector2i = Global.world.ores.local_to_map(Global.world.ores.to_local(mouse_pos))
@@ -334,12 +355,14 @@ func place_ladder() -> void:
 	for node in ladders_array:
 		if node.position.distance_to(cell_world_pos) < 1.0:
 			return
-
+	swing(held_ladder,-4,75)
 	var ladder: Node2D = load("res://Source/Scenes/ladder.tscn").instantiate()
 	ladder.global_position = cell_world_pos
 	ladders_array.push_back(ladder)
 	tile_layer.get_parent().add_child(ladder)
 	ladders -= 1
+	if ladders <= 0:
+		held_ladder.visible = false
 
 func place_platform() -> void:
 	var mouse_pos: Vector2 = get_global_mouse_position()
@@ -353,19 +376,24 @@ func place_platform() -> void:
 	for node in platforms_array:
 		if node.position.distance_to(cell_world_pos) < 1.0:
 			return
-
+	swing(held_platform,-4,75)
 	var platform: Node2D = load("res://Source/Scenes/platform.tscn").instantiate()
 	platform.global_position = cell_world_pos
 	platforms_array.push_back(platform)
 	tile_layer.get_parent().add_child(platform)
 	platforms -= 1
+	if platforms <= 0:
+		held_platform.visible = false
 
 func place_dynamite() -> void:
+	swing(held_dynamite,-4,75)
 	var new_dynamite: RigidBody2D = load("res://Source/Scenes/dynamite.tscn").instantiate()
 	new_dynamite.linear_velocity = ((get_global_mouse_position() - Global.player.global_position) * 3.0).limit_length(800)
 	new_dynamite.global_position = global_position
 	tile_layer.get_parent().add_child(new_dynamite)
 	dynamite -= 1
+	if dynamite <= 0:
+		held_dynamite.visible = false
 	
 func update_platform_count(new_platform_count: int) -> void:
 	platforms = new_platform_count

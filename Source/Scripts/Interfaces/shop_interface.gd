@@ -25,18 +25,24 @@ func buy_ladder(amount: int = 1) -> void:
 	if Global.player.gold >= cost:
 		Global.player.ladders += amount
 		Global.player.gold -= cost
+		if Global.hud.inventory_slot_selected == 1:
+			Global.player.held_ladder.visible = true
 
 func buy_platform(amount: int = 1) -> void:
 	var cost: int = amount * 10
 	if Global.player.gold >= cost:
 		Global.player.platforms += amount
 		Global.player.gold -= cost
+		if Global.hud.inventory_slot_selected == 2:
+			Global.player.held_platform.visible = true
 
 func buy_dynamite(amount: int = 1) -> void:
 	var cost: int = amount * 50
 	if Global.player.gold >= cost:
 		Global.player.dynamite += amount
 		Global.player.gold -= cost
+		if Global.hud.inventory_slot_selected == 3:
+			Global.player.held_dynamite.visible = true
 
 func upgrade_jump() -> void:
 	if Global.player.jetpack_level < 10:
