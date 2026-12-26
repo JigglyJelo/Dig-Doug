@@ -1,15 +1,46 @@
-[gd_scene load_steps=12 format=3 uid="uid://s3yajjgqia6w"]
+[gd_scene load_steps=16 format=3 uid="uid://s3yajjgqia6w"]
 
 [ext_resource type="Texture2D" uid="uid://cbipxocwqh27d" path="res://Assets/Sprites/Doug.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://yas34fknu781" path="res://Source/Scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://ddsxc6i3jpaaw" path="res://Assets/Sprites/characters/cowboy_hat.png" id="3_6t5aa"]
 [ext_resource type="Texture2D" uid="uid://b063f42q7vhxn" path="res://Assets/Sprites/Items/Jetpack.png" id="3_nryya"]
+[ext_resource type="Texture2D" uid="uid://bhgvi1s4n7ax8" path="res://Assets/Sprites/Items/JetpackFlightAnimation.png" id="4_prlqf"]
 [ext_resource type="Texture2D" uid="uid://b67exw8sss0lr" path="res://Assets/Sprites/arrow.png" id="4_vgqql"]
 [ext_resource type="Texture2D" uid="uid://cd6qr3asgrjyl" path="res://Assets/Sprites/Items/PlayerPickStick.png" id="4_yxiku"]
 [ext_resource type="Texture2D" uid="uid://dbuhlcdb56rcy" path="res://Assets/Sprites/Items/PlayerPickTop.png" id="5_nryya"]
 [ext_resource type="Texture2D" uid="uid://dskjo414wcxws" path="res://Assets/Sprites/Items/HeldLadder.png" id="8_nfrw5"]
 [ext_resource type="Texture2D" uid="uid://b6fyjjav6x2om" path="res://Assets/Sprites/Items/HeldPlatform.png" id="8_uh3a2"]
 [ext_resource type="Texture2D" uid="uid://l640uhglp4vj" path="res://Assets/Sprites/Items/HeldDynamite.png" id="9_prlqf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prlqf"]
+atlas = ExtResource("4_prlqf")
+region = Rect2(0, 0, 4, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3ci0"]
+atlas = ExtResource("4_prlqf")
+region = Rect2(4, 0, 4, 14)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sobmo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_nryya")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prlqf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3ci0")
+}],
+"loop": true,
+"name": &"flight",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(16, 16)
@@ -22,10 +53,10 @@ script = ExtResource("1_onrkg")
 [node name="Body" type="Sprite2D" parent="."]
 texture = ExtResource("1_4flbx")
 
-[node name="Jetpack" type="Sprite2D" parent="."]
+[node name="Jetpack" type="AnimatedSprite2D" parent="."]
 visible = false
-position = Vector2(-9, 1)
-texture = ExtResource("3_nryya")
+position = Vector2(-9, 2)
+sprite_frames = SubResource("SpriteFrames_sobmo")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 limit_left = 32

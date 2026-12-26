@@ -75,7 +75,7 @@ func generate_chests() -> void:
 		var local_positions: Array[Vector2i] = []
 		var relaxed_min_dist: float = max(min_chest_distance / 2.0, 8.0)
 		var relaxed_min_dist_sq: float = relaxed_min_dist * relaxed_min_dist
-		var spawn_area := Rect2i(COLUMN_X + 1, Y_START, X_END - 1, Y_END - Y_START)
+		var spawn_area := Rect2i(COLUMN_X + 1, Y_START, X_END - 2, Y_END - Y_START)
 		var max_attempts := count * 50
 		var attempts := 0
 
@@ -89,6 +89,7 @@ func generate_chests() -> void:
 			y_max = Y_END
 
 		while local_positions.size() < count and attempts < max_attempts:
+			attempts += 1
 			var x := randi_range(spawn_area.position.x, spawn_area.end.x - 1)
 			var y := randi_range(spawn_area.position.y, y_max - 1)
 			var candidate := Vector2i(x, y + y_offset)
@@ -113,8 +114,6 @@ func generate_chests() -> void:
 
 			if not too_close:
 				local_positions.append(candidate)
-
-			attempts += 1
 
 		# fallback positions (with same y_max limit)
 		while local_positions.size() < count:

@@ -82,7 +82,7 @@ var camera_offset: Vector2 = Vector2.ZERO
 @onready var body: Sprite2D = $Body
 @onready var hat: Sprite2D = $Hat
 @onready var arrow: Sprite2D = $Arrow
-@onready var jetpack_sprite: Sprite2D = $Jetpack
+@onready var jetpack_sprite: AnimatedSprite2D = $Jetpack
 @onready var jetpack_sprite_x: float = jetpack_sprite.position.x
 
 func _ready() -> void:
@@ -181,14 +181,19 @@ func _physics_process(delta: float) -> void:
 
 	if jetpack_started and jump_pressed and jetpack_fuel > 0.0:
 		is_using_jetpack = true
+		if jetpack_sprite.animation != "flight":
+			jetpack_sprite.play("flight")
 		velocity.y += JETPACK_FORCE * delta
 		if velocity.y < MAX_JETPACK_ASCENT_SPEED:
 			velocity.y = MAX_JETPACK_ASCENT_SPEED
 		update_jetpack_bar(jetpack_fuel - JETPACK_CONSUMPTION_RATE * delta)
-	elif is_on_floor():
-		var max_fuel: float = get_max_jetpack_fuel()
-		if jetpack_fuel < max_fuel:
-			update_jetpack_bar(jetpack_fuel + JETPACK_RECHARGE_RATE * delta)
+	else:
+		if jetpack_sprite.animation != "default":
+			jetpack_sprite.play("default")
+		if is_on_floor():
+			var max_fuel: float = get_max_jetpack_fuel()
+			if jetpack_fuel < max_fuel:
+				update_jetpack_bar(jetpack_fuel + JETPACK_RECHARGE_RATE * delta)
 
 	if on_ladder:
 		velocity.y = 0.0
