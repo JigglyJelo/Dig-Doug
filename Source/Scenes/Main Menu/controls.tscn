@@ -1,7 +1,8 @@
-[gd_scene load_steps=15 format=4 uid="uid://d25of5pa0nwqt"]
+[gd_scene load_steps=16 format=4 uid="uid://d25of5pa0nwqt"]
 
 [ext_resource type="Script" uid="uid://dm8roctdc0a7b" path="res://Source/Scripts/Main Menu/controls.gd" id="1_4yle7"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="1_ew65x"]
+[ext_resource type="Theme" uid="uid://cccabulbbsqqj" path="res://Source/Materials/theme.tres" id="1_ueqe2"]
 [ext_resource type="Texture2D" uid="uid://cd3006dmym4f2" path="res://Assets/Sprites/Backgrounds/Sky.png" id="2_xp61o"]
 [ext_resource type="Texture2D" uid="uid://g27fic63vaug" path="res://Assets/Sprites/Backgrounds/Dirt.png" id="3_ueqe2"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Source/Materials/LabelSetting.tres" id="3_yeh71"]
@@ -49,6 +50,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_ueqe2")
 script = ExtResource("1_4yle7")
 
 [node name="Background" type="TileMapLayer" parent="."]

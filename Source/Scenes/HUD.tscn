@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://wujct6w7tdwc"]
+[gd_scene load_steps=10 format=3 uid="uid://wujct6w7tdwc"]
 
 [ext_resource type="Script" uid="uid://do8xpmf33ajnr" path="res://Source/Scripts/hud.gd" id="1_jo1ms"]
 [ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Source/Materials/LabelSetting.tres" id="1_sd512"]
+[ext_resource type="Theme" uid="uid://cccabulbbsqqj" path="res://Source/Materials/theme.tres" id="2_38jp8"]
 [ext_resource type="PackedScene" uid="uid://ebxb1857awwa" path="res://Source/Scenes/InventorySlot.tscn" id="3_psnte"]
 [ext_resource type="Texture2D" uid="uid://dsuicljqdr6rf" path="res://Assets/Sprites/Items/PickaxeStick.png" id="4_c3eba"]
 [ext_resource type="Texture2D" uid="uid://didc6expnimia" path="res://Assets/Sprites/Items/PickaxeTop.png" id="5_g8s2e"]
@@ -13,19 +14,23 @@
 script = ExtResource("1_jo1ms")
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
+self_modulate = Color(0, 0.85098, 0.329412, 1)
 offset_left = 5.0
 offset_top = 7.0
 offset_right = 157.0
 offset_bottom = 34.0
+theme = ExtResource("2_38jp8")
 value = 100.0
 show_percentage = false
 
 [node name="JetpackBar" type="ProgressBar" parent="."]
 visible = false
+self_modulate = Color(0, 0, 0.521569, 1)
 offset_left = 5.0
 offset_top = 40.0
 offset_right = 157.0
 offset_bottom = 67.0
+theme = ExtResource("2_38jp8")
 value = 100.0
 show_percentage = false
 

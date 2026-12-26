@@ -1,5 +1,6 @@
-[gd_scene load_steps=47 format=4 uid="uid://b30sc437742gq"]
+[gd_scene load_steps=48 format=4 uid="uid://b30sc437742gq"]
 
+[ext_resource type="Theme" uid="uid://cccabulbbsqqj" path="res://Source/Materials/theme.tres" id="1_2rr0t"]
 [ext_resource type="Script" uid="uid://dvyop1k5yiy8j" path="res://Source/Scripts/Main Menu/main_menu.gd" id="1_armea"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="2_7xkbd"]
 [ext_resource type="Texture2D" uid="uid://cg6g5qd8ysunk" path="res://Assets/Sprites/Tilesets/Dirt.png" id="2_gpb03"]
@@ -214,6 +215,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_2rr0t")
 script = ExtResource("1_armea")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]

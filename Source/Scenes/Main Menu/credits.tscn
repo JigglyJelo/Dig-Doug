@@ -1,5 +1,6 @@
-[gd_scene load_steps=15 format=4 uid="uid://c8g6y1acqalwv"]
+[gd_scene load_steps=16 format=4 uid="uid://c8g6y1acqalwv"]
 
+[ext_resource type="Theme" uid="uid://cccabulbbsqqj" path="res://Source/Materials/theme.tres" id="1_6ldvu"]
 [ext_resource type="Script" uid="uid://drxcwifj62gr2" path="res://Source/Scripts/Main Menu/credits.gd" id="1_bsb8l"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="1_hk3y0"]
 [ext_resource type="Texture2D" uid="uid://cd3006dmym4f2" path="res://Assets/Sprites/Backgrounds/Sky.png" id="2_o7lgv"]
@@ -49,6 +50,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_6ldvu")
 script = ExtResource("1_bsb8l")
 
 [node name="Background" type="TileMapLayer" parent="."]
