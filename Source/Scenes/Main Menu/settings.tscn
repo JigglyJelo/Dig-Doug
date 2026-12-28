@@ -1,5 +1,6 @@
-[gd_scene load_steps=14 format=4 uid="uid://pav0i8w0h5ua"]
+[gd_scene load_steps=15 format=4 uid="uid://pav0i8w0h5ua"]
 
+[ext_resource type="Theme" uid="uid://cccabulbbsqqj" path="res://Source/Materials/theme.tres" id="1_1n8w3"]
 [ext_resource type="Texture2D" uid="uid://cd3006dmym4f2" path="res://Assets/Sprites/Backgrounds/Sky.png" id="1_bei13"]
 [ext_resource type="Script" uid="uid://cxkyg3p4g2kh1" path="res://Source/Scripts/Main Menu/settings.gd" id="1_ynq78"]
 [ext_resource type="Texture2D" uid="uid://g27fic63vaug" path="res://Assets/Sprites/Backgrounds/Dirt.png" id="2_ynq78"]
@@ -48,6 +49,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_1n8w3")
 script = ExtResource("1_ynq78")
 
 [node name="Background" type="TileMapLayer" parent="."]
@@ -91,9 +93,10 @@ theme_override_fonts/font = ExtResource("7_cnr77")
 theme_override_font_sizes/font_size = 16
 text = "Fullscreen"
 
-[node name="FullscreenCheck" type="CheckButton" parent="SettingsList/FullscreenRow"]
+[node name="FullscreenCheck" type="CheckBox" parent="SettingsList/FullscreenRow"]
 unique_name_in_owner = true
 layout_mode = 2
+theme = ExtResource("1_1n8w3")
 
 [node name="SoundRow" type="HBoxContainer" parent="SettingsList"]
 layout_mode = 2

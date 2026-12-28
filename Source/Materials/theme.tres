@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=22 format=3 uid="uid://cccabulbbsqqj"]
+[gd_resource type="Theme" load_steps=30 format=3 uid="uid://cccabulbbsqqj"]
 
 [ext_resource type="Texture2D" uid="uid://bn5uv7yxip585" path="res://Assets/Sprites/Circle.png" id="1_c81mh"]
 [ext_resource type="FontFile" uid="uid://wpl1pj0u6hke" path="res://Assets/Font/RasterForgeRegular-JpBgm.ttf" id="1_v45ig"]
@@ -97,6 +97,71 @@ bg_color = Color(0.737193, 0.737193, 0.737193, 1)
 corner_detail = 1
 anti_aliasing = false
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opt_hov"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.36, 0.36, 0.36, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opt_norm"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.239216, 0.239216, 0.239216, 0.784314)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.894922, 0.894922, 0.894922, 1)
+anti_aliasing = false
+
+[sub_resource type="Image" id="Image_c81mh"]
+data = {
+"data": PackedByteArray(255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255),
+"format": "RGBA8",
+"height": 5,
+"mipmaps": false,
+"width": 5
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_sq_on"]
+image = SubResource("Image_c81mh")
+
+[sub_resource type="Image" id="Image_b45o7"]
+data = {
+"data": PackedByteArray(228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 228, 228, 228, 255, 228, 228, 228, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 228, 228, 228, 255, 228, 228, 228, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255, 228, 228, 228, 255),
+"format": "RGBA8",
+"height": 5,
+"mipmaps": false,
+"width": 5
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_sq_off"]
+image = SubResource("Image_b45o7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pop_hov"]
+content_margin_left = 6.0
+content_margin_right = 6.0
+bg_color = Color(0.894922, 0.894922, 0.894922, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pop_panel"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.894922, 0.894922, 0.894922, 1)
+anti_aliasing = false
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v45ig"]
 bg_color = Color(0.568973, 0.568973, 0.568973, 1)
 corner_detail = 1
@@ -164,6 +229,19 @@ HSlider/icons/grabber_highlight = ExtResource("1_c81mh")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_gau16")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_f5syb")
 HSlider/styles/slider = SubResource("StyleBoxFlat_rdwc2")
+OptionButton/constants/arrow_margin = 6
+OptionButton/styles/disabled = SubResource("StyleBoxFlat_c81mh")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_opt_hov")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_opt_norm")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_gqcr4")
+PopupMenu/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+PopupMenu/colors/font_hover_color = Color(0, 0, 0, 1)
+PopupMenu/icons/checked = SubResource("ImageTexture_sq_on")
+PopupMenu/icons/radio_checked = SubResource("ImageTexture_sq_on")
+PopupMenu/icons/radio_unchecked = SubResource("ImageTexture_sq_off")
+PopupMenu/icons/unchecked = SubResource("ImageTexture_sq_off")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_pop_hov")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_pop_panel")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_v45ig")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_0qhsp")
 VScrollBar/styles/grabber = SubResource("StyleBoxFlat_i0a2y")

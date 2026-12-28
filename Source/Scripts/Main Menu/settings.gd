@@ -10,7 +10,7 @@ const RESOLUTIONS: Array[Vector2i] = [
 
 @onready var menu : Control = get_parent()
 @onready var resolution_option : OptionButton = %ResolutionOption
-@onready var fullscreen_check : CheckButton = %FullscreenCheck
+@onready var fullscreen_check : CheckBox = %FullscreenCheck
 @onready var sound_slider : HSlider = %SoundSlider
 
 var _loading : bool = false
