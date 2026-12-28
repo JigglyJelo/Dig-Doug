@@ -21,7 +21,10 @@ const WALL_SLIDE_MAX_SPEED : float = 100.0
 const WALL_JUMP_VELOCITY : Vector2 = Vector2(200, -400)
 const WALL_JUMP_LOCK_TIME : float = 0.15
 const CAN_WALL_JUMP : bool = true #const to debug test if we want wall-jumping or not
-
+const JUMP_SQUASH_X := 1.25
+const JUMP_SQUASH_Y := 0.75
+const JUMP_STRETCH_X := 0.80
+const JUMP_STRETCH_Y := 1.20
 
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
@@ -34,7 +37,6 @@ var player_controllable: bool = true
 
 var is_using_jetpack: bool = false
 var jetpack_fuel: float = 0.0: set = update_jetpack_bar
-
 
 var last_wall_normal_x : float = 0.0
 
@@ -82,6 +84,7 @@ const MAX_PICK: int = 3
 @onready var held_dynamite_x: float = held_dynamite.position.x
 @onready var held_dynamite_offset_x: float = held_dynamite.offset.x
 var swing_tween: Tween
+var jump_tween: Tween
 
 # Ladder climbing
 const LADDER_REACH := Vector2(16, 20)
@@ -157,6 +160,7 @@ func _physics_process(delta: float) -> void:
 		if was_in_air:
 			print("Landing velocity:", vertical_velocity)
 			handle_fall_damage(vertical_velocity)
+			play_jump_land(vertical_velocity)
 			has_jumped = false
 			jump_was_released_after_jump = false
 			jetpack_started = false
@@ -175,6 +179,7 @@ func _physics_process(delta: float) -> void:
 		jump_was_released_after_jump = false
 		jetpack_started = false
 		coyote_timer = 0.0
+		play_jump_start()
 	elif CAN_WALL_JUMP and jump_buffer_timer > 0.0 and not is_on_floor() and not on_ladder and is_on_wall():
 		var wall_normal := get_wall_normal()
 		var push_dir := wall_normal.x if absf(wall_normal.x) > 0.01 else last_wall_normal_x
@@ -553,3 +558,61 @@ func player_respawn() -> void:
 	global_position = SPAWN_POINT
 	velocity = Vector2.ZERO
 	Global.music.play_song(Music.MusicEnum.Spawn)
+
+func get_held_visual() -> Node2D:
+	match Global.hud.inventory_slot_selected:
+		0:
+			return pickaxe_sprite
+		1:
+			return held_ladder if ladders > 0 else null
+		2:
+			return held_platform if platforms > 0 else null
+		3:
+			return held_dynamite if dynamite > 0 else null
+		_:
+			return null
+
+
+func play_jump_start() -> void:
+	if jump_tween and jump_tween.is_valid(): jump_tween.kill()
+
+	var held := get_held_visual()
+	var squash_vec := Vector2(JUMP_SQUASH_X, JUMP_SQUASH_Y)
+	var stretch_vec := Vector2(JUMP_STRETCH_X, JUMP_STRETCH_Y)
+
+	body.scale = squash_vec
+	hat.scale = squash_vec
+	if held != null: held.scale = squash_vec
+
+	jump_tween = create_tween()
+	jump_tween.set_parallel(true)
+	jump_tween.tween_property(body, "scale", stretch_vec, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	jump_tween.tween_property(hat, "scale", stretch_vec, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if held != null: jump_tween.tween_property(held, "scale", stretch_vec, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	jump_tween.set_parallel(false)
+	jump_tween.tween_interval(0.08)
+	jump_tween.set_parallel(true)
+	jump_tween.tween_property(body, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	jump_tween.tween_property(hat, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if held != null: jump_tween.tween_property(held, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func play_jump_land(impact_speed: float = 300.0) -> void:
+	if jump_tween and jump_tween.is_valid(): jump_tween.kill()
+
+	const MIN_SPEED := 150.0
+	const MAX_SPEED := TERMINAL_VELOCITY
+	var t_ratio := clampf((impact_speed - MIN_SPEED) / (MAX_SPEED - MIN_SPEED), 0.0, 1.0)
+	var squash_vec := Vector2(lerpf(1.08, 1.45, t_ratio), lerpf(0.92, 0.58, t_ratio))
+	var duration := lerpf(0.10, 0.24, t_ratio)
+	var held := get_held_visual()
+
+	body.scale = squash_vec
+	hat.scale = squash_vec
+	if held != null: held.scale = squash_vec
+
+	jump_tween = create_tween()
+	jump_tween.set_parallel(true)
+	jump_tween.tween_property(body, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	jump_tween.tween_property(hat, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if held != null: jump_tween.tween_property(held, "scale", Vector2.ONE, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
