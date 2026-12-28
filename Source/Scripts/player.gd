@@ -17,9 +17,15 @@ const MAX_POSITIONS: int = 1000
 const MAX_JETPACK_ASCENT_SPEED: float = -225.0
 const COYOTE_TIME: float = 0.1
 const JUMP_BUFFER_TIME: float = 0.1
+const WALL_SLIDE_MAX_SPEED : float = 100.0
+const WALL_JUMP_VELOCITY : Vector2 = Vector2(200, -400)
+const WALL_JUMP_LOCK_TIME : float = 0.15
+const CAN_WALL_JUMP : bool = true #const to debug test if we want wall-jumping or not
+
 
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
+var wall_jump_timer : float = 0.0
 var was_in_air: bool = false
 var has_jumped: bool = false
 var jump_was_released_after_jump: bool = false
@@ -28,6 +34,9 @@ var player_controllable: bool = true
 
 var is_using_jetpack: bool = false
 var jetpack_fuel: float = 0.0: set = update_jetpack_bar
+
+
+var last_wall_normal_x : float = 0.0
 
 var vertical_velocity: float = 0.0
 var tile_layer: TileMapLayer
@@ -107,7 +116,7 @@ func swing(sprite_swung: Sprite2D, wind_up: float, strike: float) -> void:
 	# strike
 	swing_tween.tween_property(sprite_swung, "rotation_degrees", strike * dir, 0.06)\
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	# impact pause
+	# impact pausewall_jump_enabled
 	swing_tween.tween_interval(0.04)
 	# recover
 	swing_tween.tween_property(sprite_swung, "rotation_degrees", 0.0, 0.1)\
@@ -126,6 +135,10 @@ func _physics_process(delta: float) -> void:
 	handle_camera_movement(delta)
 	if not player_controllable:
 		return
+	if wall_jump_timer > 0.0:
+		wall_jump_timer -= delta
+	if is_on_wall_only():
+		last_wall_normal_x = get_wall_normal().x
 
 	on_ladder = is_touching_ladder()
 
@@ -152,6 +165,8 @@ func _physics_process(delta: float) -> void:
 
 	if jump_just_pressed:
 		jump_buffer_timer = JUMP_BUFFER_TIME
+	
+	var is_wall_sliding : bool = (CAN_WALL_JUMP and not is_on_floor() and not on_ladder and not is_using_jetpack and is_on_wall() and velocity.y > 0.0)
 
 	if jump_buffer_timer > 0.0 and coyote_timer > 0.0 and not on_ladder:
 		velocity.y = JUMP_VELOCITIES[mobility_level]
@@ -160,6 +175,18 @@ func _physics_process(delta: float) -> void:
 		jump_was_released_after_jump = false
 		jetpack_started = false
 		coyote_timer = 0.0
+	elif CAN_WALL_JUMP and jump_buffer_timer > 0.0 and not is_on_floor() and not on_ladder and is_on_wall():
+		var wall_normal := get_wall_normal()
+		var push_dir := wall_normal.x if absf(wall_normal.x) > 0.01 else last_wall_normal_x
+		if push_dir == 0.0:
+			push_dir = -1.0 if hat.flip_h else 1.0
+		velocity.x = push_dir * WALL_JUMP_VELOCITY.x
+		velocity.y = minf(WALL_JUMP_VELOCITY.y, JUMP_VELOCITIES[mobility_level])
+		wall_jump_timer = WALL_JUMP_LOCK_TIME
+		jump_buffer_timer = 0.0
+		has_jumped = true
+		jump_was_released_after_jump = false
+		jetpack_started = false
 
 	if has_jumped and jump_just_released:
 		jump_was_released_after_jump = true
@@ -207,6 +234,9 @@ func _physics_process(delta: float) -> void:
 
 	if velocity.y > TERMINAL_VELOCITY:
 		velocity.y = TERMINAL_VELOCITY
+	
+	if is_wall_sliding and velocity.y > WALL_SLIDE_MAX_SPEED:
+		velocity.y = WALL_SLIDE_MAX_SPEED
 
 	if jump_just_released and velocity.y < 0.0 and !jetpack_started:
 		velocity.y *= 0.5
@@ -219,12 +249,13 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_pressed("Move Right"):
 		direction = 1.0
 
-	if direction != 0.0:
-		if velocity.x * direction < -speed / 2:
-			velocity.x = -direction * speed / 2
-		velocity.x = clamp(velocity.x + direction * speed * 0.1, -speed, speed)
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed * 0.1)
+	if wall_jump_timer <= 0.0:
+		if direction != 0.0:
+			if velocity.x * direction < -speed / 2:
+				velocity.x = -direction * speed / 2
+			velocity.x = clamp(velocity.x + direction * speed * 0.1, -speed, speed)
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed * 0.1)
 	
 	if Input.is_action_pressed("Down"):
 		drop_through()
