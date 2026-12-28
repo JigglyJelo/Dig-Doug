@@ -7,6 +7,7 @@ enum world_id {
 }
 
 func _ready() -> void:
+	PersistentFileManager.load_settings()
 	current_world = load("res://Source/Scenes/Main Menu/menu.tscn").instantiate()
 	add_child(current_world)
 

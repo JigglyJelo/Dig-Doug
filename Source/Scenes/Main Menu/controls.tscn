@@ -10,38 +10,38 @@
 [ext_resource type="Texture2D" uid="uid://ce6btnx7wmfge" path="res://Assets/Sprites/Backgrounds/Core.png" id="5_mfswl"]
 [ext_resource type="Texture2D" uid="uid://dmmwo1fk176wu" path="res://Assets/Sprites/Backgrounds/BlackRock.png" id="6_gcc4i"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xp61o"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ueqe2"]
 texture = ExtResource("2_xp61o")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ueqe2"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qy2lf"]
 texture = ExtResource("3_ueqe2")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qy2lf"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mfswl"]
 texture = ExtResource("4_qy2lf")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mfswl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gcc4i"]
 texture = ExtResource("5_mfswl")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gcc4i"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_utvkj"]
 texture = ExtResource("6_gcc4i")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ulvs5"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_xp61o")
-sources/1 = SubResource("TileSetAtlasSource_ueqe2")
-sources/2 = SubResource("TileSetAtlasSource_qy2lf")
-sources/3 = SubResource("TileSetAtlasSource_mfswl")
-sources/4 = SubResource("TileSetAtlasSource_gcc4i")
+sources/0 = SubResource("TileSetAtlasSource_ueqe2")
+sources/1 = SubResource("TileSetAtlasSource_qy2lf")
+sources/2 = SubResource("TileSetAtlasSource_mfswl")
+sources/3 = SubResource("TileSetAtlasSource_gcc4i")
+sources/4 = SubResource("TileSetAtlasSource_utvkj")
 
 [node name="controls" type="Control"]
 layout_mode = 3
