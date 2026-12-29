@@ -458,36 +458,48 @@ shape = SubResource("WorldBoundaryShape2D_7yui6")
 script = ExtResource("12_7yui6")
 
 [node name="LayerOne" type="Area2D" parent="MusicAreas"]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerOne"]
 position = Vector2(1312, 1500)
 shape = SubResource("RectangleShape2D_c5t2i")
 
 [node name="LayerTwo" type="Area2D" parent="MusicAreas"]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerTwo"]
 position = Vector2(1312, 1885)
 shape = SubResource("RectangleShape2D_c5t2i")
 
 [node name="LayerTwoBottom" type="Area2D" parent="MusicAreas"]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerTwoBottom"]
 position = Vector2(1312, 3685)
 shape = SubResource("RectangleShape2D_c5t2i")
 
 [node name="LayerThreeTop" type="Area2D" parent="MusicAreas"]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerThreeTop"]
 position = Vector2(1312, 4235)
 shape = SubResource("RectangleShape2D_c5t2i")
 
 [node name="LayerThreeBottom" type="Area2D" parent="MusicAreas"]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/LayerThreeBottom"]
 position = Vector2(1312, 6235)
 shape = SubResource("RectangleShape2D_c5t2i")
 
 [node name="Final" type="Area2D" parent="MusicAreas"]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MusicAreas/Final"]
 position = Vector2(1312, 6735)
