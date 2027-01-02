@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://b30sc437742gq"]
+[gd_scene load_steps=49 format=4 uid="uid://b30sc437742gq"]
 
 [ext_resource type="Theme" uid="uid://cccabulbbsqqj" path="res://Source/Materials/theme.tres" id="1_2rr0t"]
 [ext_resource type="Script" uid="uid://dvyop1k5yiy8j" path="res://Source/Scripts/Main Menu/main_menu.gd" id="1_armea"]
@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://btx4w4lukuhcf" path="res://Assets/Music/Exploring a cave.ogg" id="5_46knf"]
 [ext_resource type="Texture2D" uid="uid://dadakkndds3iq" path="res://Assets/Sprites/Tilesets/BlackRock.png" id="5_nj162"]
 [ext_resource type="Texture2D" uid="uid://b8g6ifbdwg0i3" path="res://Assets/Sprites/Tilesets/Air.png" id="6_7blv2"]
+[ext_resource type="LabelSettings" uid="uid://c2yc1mvs22dxg" path="res://Source/Materials/LabelSetting.tres" id="9_wbvnl"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_7yui6"]
 tile_data = PackedInt32Array(131072, 7, 0, 196608, 7, 0, 65537, 7, 0, 131073, 7, 0, 196609, 7, 0, 262145, 7, 0, 65538, 7, 0, 131074, 7, 0, 196610, 7, 0, 262146, 7, 0, 65539, 7, 0, 262147, 7, 0, 327683, 7, 0, 4, 7, 0, 65540, 7, 0, 131076, 7, 0, 196612, 7, 0, 262148, 7, 0, 327684, 7, 0, 5, 7, 0, 65541, 7, 0, 131077, 7, 0, 196613, 7, 0, 327685, 7, 0, 6, 7, 0, 131078, 7, 0, 196614, 7, 0, 262150, 7, 0, 327686, 7, 0, 7, 7, 0, 65543, 7, 0, 131079, 7, 0, 196615, 7, 0, 262151, 7, 0, 8, 7, 0, 65544, 7, 0, 131080, 7, 0, 196616, 7, 0, 262152, 7, 0, 9, 7, 0, 65545, 7, 0, 131081, 7, 0, 196617, 7, 0, 262153, 7, 0, 10, 7, 0, 65546, 7, 0, 131082, 7, 0, 262154, 7, 0, 65547, 7, 0, 131083, 7, 0, 196619, 7, 0, 262155, 7, 0)
@@ -289,6 +290,19 @@ offset_right = 426.0
 offset_bottom = 261.0
 page = 49.0
 ticks_on_borders = true
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+offset_right = 14.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_7xkbd")
+theme_override_font_sizes/font_size = 32
+text = "V"
+label_settings = ExtResource("9_wbvnl")
 
 [node name="GhostSongLoader" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_fr3p2")
